@@ -1,52 +1,42 @@
-﻿# DG7ABL M17 App – Changelog
+# DG7ABL M17 App — Changelog
 
-## 1.5 · 12.12.2026
+## 1.6 · English edition · 2026-12-12
 
-- ARM64-Build aus dem rekonstruierten Smali-Projekt der getesteten Version 1.4.
-- Versionscode 6. Funkgeräteansicht, Bedienung und native Bibliotheken bleiben erhalten.
-- Automatischer Prüfbuild für GitHub Actions vorbereitet.
+- English radio controls, setup screens, audio settings, APRS notices, PTT guidance, accessibility labels and diagnostics.
+- Same radio layout, touch targets, reflector data and ARM64 libraries as 1.5.
+- Version code 7. A test build uses a different signing key from 1.4 and 1.5.
 
-## 1.4 · 12.12.2026
+## 1.5 · 2026-12-12
 
-- M17-Fenster öffnet direkt die Reflektorauswahl oben, mit Modul-Auswahl darunter.
-- EDIT oben links öffnet Server, Port, CAN und Codec-Einstellungen zur manuellen Bearbeitung.
-- Auswahl übernimmt Server/Port; eigene manuelle Ziele bleiben auswählbar.
-- Änderungen werden erst mit Speichern übernommen; Abbrechen verwirft die Auswahl.
+- Rebuilt the tested 1.4 APK as an editable Smali project. Version code 6.
+- Preserved the radio interface, controls and native libraries.
+- Added automated ARM64 test builds. Published the APK signed with the original 1.4 key.
 
-## 1.3 · 12.12.2026
+## 1.4 · 2026-12-12
 
-- Stern-PTT-Taste öffnet PTT-Einstellungen; breite PTT-Fläche bleibt zum Halten/Senden.
-- Standard für Neueinrichtung: M17-M17 C, m17.openquad.net:17000.
-- 4 DASH: eigenes WebView-Fenster mit Dashboard des gewählten Reflektors.
-- Zuordnung aus öffentlichem DVRef/M17-JSON-Export; beim Start aktualisiert, offline gecacht.
-- HFG bildschirmfüllend und proportional; Beschnitt nur an dekorativen Rändern/Antenne,
-  Display und Tasten bleiben sichtbar. Android-Leisten werden ausgeblendet.
+- Open the reflector list directly, with module selection below it.
+- Use EDIT to set the server, port, CAN and codec manually.
+- Selecting a reflector fills in the server and port. Custom destinations remain available.
+- Save applies the changes. Cancel discards them.
 
-## 1.2 · 12.12.2026
+## 1.3 · 2026-12-12
 
-- Bildschirmschoner erst nach 15 Minuten ohne Bedienung oder RX/TX.
-- FLAG_KEEP_SCREEN_ON verhindert, dass Android das Display vorher abschaltet.
-- Bei Ablauf wird die Bildschirmfreigabe aufgehoben; Android darf anschließend regulär abschalten.
-- Rückkehr in die App, Tastendruck, Berührung sowie RX/TX setzen die 15 Minuten zurück.
+- The star key opens PTT settings. Hold the wide blue button to transmit.
+- New configurations default to M17-M17 C at m17.openquad.net:17000.
+- Key 4 opens the reflector dashboard in its own window. DVRef mappings refresh at startup and are cached locally.
+- The full-screen radio keeps the display and buttons visible while scaling proportionally.
 
-## 1.1 · 12.12.2026
+## 1.2 · 2026-12-12
 
-- Neue fotorealistische, eigenständige Funkgerätefront ohne Herstellerlogo.
-- Ausschließlich transparente Bedienflächen über den sichtbaren Tasten; keine zusätzlich gezeichneten Tasten-Kästen.
-- Bildschirm und Touchziele verwenden dieselbe proportionale Skalierung.
-- APRS-Positionskommentar nur „DG7ABL M17 App“; getrenntes Statuspaket nur „QRV: Reflektor Modul“.
-- M17-/APRS-Indikatorfenster werden bei Aktivierung beleuchtet.
+- Keep the display awake for 15 minutes after the last interaction or RX/TX activity. Android may then turn off the screen.
+- Returning to the app, pressing a key or touching the screen resets the timer.
 
-## 1.0 · 12.12.2026
+## 1.1 · 2026-12-12
 
-- Eigenständige Android-App nur mit M17 und APRS, eigene Paketkennung und Einstellungen.
-- Logo-freie Handfunkgeräte-Oberfläche mit großem Display (ein Drittel der Front).
-- M17-Reflektorauswahl mit DVRef-Datenexport des M17-Projekts; Update bei jedem Start,
-  atomarer Offline-Cache und manuelle Eingabe.
-- APRS-Kommentar „DG7ABL M17 App | QRV: Reflektor Modul“ für Positions- und Statuspakete.
-- APRS bei jedem Start aus; neue APRS-Identität zunächst leer. Einrichtungsdialog nur einmal automatisch.
-- M17 Codec2 TX3200/1600, optionale FARGAN-RX3200-Verarbeitung; nur M17-Worker verknüpft.
-- Außenlautsprecher und RX-Pegel aus Android 3.3.10 übernommen; Signaltöne folgen live VOL und MUTE.
-- Roter Hörer beendet App und Dienste; Grün verbindet oder trennt M17; Pfeile wechseln das Modul.
-- Softwaretests und ARM64-Release-Build; noch kein Test auf einem Android-Telefon.
+- Introduced the photorealistic radio face with transparent touch targets and proportional scaling.
+- Send the app name as the APRS position comment and the reflector and module as a separate QRV status.
+- Illuminate M17 and APRS indicators when active.
 
+## 1.0
+
+- Initial standalone Android M17 release based on the shared MultiMApp codebase.
