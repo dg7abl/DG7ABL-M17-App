@@ -8,12 +8,17 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 **Android 10 or later · ARM64 (arm64-v8a)**
 
+> [!IMPORTANT]
+> **Uninstall version 1.5 before installing 1.6 on the same device.** Version 1.6 uses a different signing certificate, so Android cannot install it over 1.5 or 1.4. Save your settings first. Uninstalling the app removes its local data.
+
+**Version 1.6 was successfully tested on an Android phone.**
+
 | Version | Installation |
 | --- | --- |
-| [1.6 English edition — latest release](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | The original test certificate and filename are unchanged. This APK cannot update 1.4 or 1.5 in place. Use a separate device or emulator to keep your current installation and settings. |
+| [1.6 English edition — latest release](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | Install the APK after removing any existing 1.5 or 1.4 installation. |
 | [1.5 German edition — signed APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk) | Uses the same key as 1.4. Open the APK and choose **Update** if 1.4 is installed. |
 
-Version 1.4 was tested on a phone. Versions 1.5 and 1.6 have passed build and signature checks. On-device testing is still pending. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
+Versions 1.5 and 1.6 passed build and signature checks. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
 
 ## Your first M17 contact
 
