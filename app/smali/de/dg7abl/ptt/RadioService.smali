@@ -1570,7 +1570,7 @@
 
     sget-object v0, Lde/dg7abl/ptt/DprsCodec;->INSTANCE:Lde/dg7abl/ptt/DprsCodec;
 
-    const-string v5, "1.7"
+    const-string v5, "1.8"
 
     move-object v1, p3
 

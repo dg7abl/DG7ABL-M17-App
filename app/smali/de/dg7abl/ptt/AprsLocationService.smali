@@ -682,7 +682,7 @@
 
     invoke-direct {v2, p0}, Lde/dg7abl/ptt/AprsLocationService$$ExternalSyntheticLambda0;-><init>(Lde/dg7abl/ptt/AprsLocationService;)V
 
-    const-string v3, "1.7"
+    const-string v3, "1.8"
 
     invoke-direct {v0, v1, v3, v2}, Lde/dg7abl/ptt/AprsBeaconController;-><init>(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 

@@ -1229,7 +1229,7 @@
     const/4 v8, 0x0
 
     .line 103
-    const-string v2, "1.7"
+    const-string v2, "1.8"
 
     const/high16 v3, 0x443a0000    # 744.0f
 

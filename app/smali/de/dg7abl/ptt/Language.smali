@@ -1637,10 +1637,10 @@
     .locals 1
     sget-boolean v0, Lde/dg7abl/ptt/Language;->german:Z
     if-eqz v0, :english
-    const-string v0, "DG7ABL M17 App 1.7\nAndroid ARM64 \u00b7 Kein Support!\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: FARGAN optional f\u00fcr 3200 bit/s\nAu\u00dfenlautsprecher, VOL und Mute\nPTT halten; roter H\u00f6rer beendet die App\nAPRS-Kommentar: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS-Status: QRV: Reflektor Modul\nAPRS nach App-Start aus, eigenes Call zun\u00e4chst leer\n\nM17 Unterl\u00e4ufe: "
+    const-string v0, "DG7ABL M17 App 1.8\nAndroid ARM64 \u00b7 Kein Support!\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: FARGAN optional f\u00fcr 3200 bit/s\nAu\u00dfenlautsprecher, VOL und Mute\nPTT halten; roter H\u00f6rer beendet die App\nAPRS-Kommentar: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS-Status: QRV: Reflektor Modul\nAPRS nach App-Start aus, eigenes Call zun\u00e4chst leer\n\nM17 Unterl\u00e4ufe: "
     return-object v0
     :english
-    const-string v0, "DG7ABL M17 App 1.7\nAndroid ARM64 \u00b7 No support\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: optional FARGAN at 3200 bit/s\nLoudspeaker, volume and mute\nHold PTT to talk. Red handset exits the app.\nAPRS comment: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS status: QRV: reflector module\nAPRS starts off. Callsign initially blank.\n\nM17 underruns: "
+    const-string v0, "DG7ABL M17 App 1.8\nAndroid ARM64 \u00b7 No support\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: optional FARGAN at 3200 bit/s\nLoudspeaker, volume and mute\nHold PTT to talk. Red handset exits the app.\nAPRS comment: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS status: QRV: reflector module\nAPRS starts off. Callsign initially blank.\n\nM17 underruns: "
     return-object v0
 .end method
 

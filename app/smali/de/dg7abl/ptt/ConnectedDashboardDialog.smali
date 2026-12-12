@@ -527,7 +527,7 @@
 
     iget-object v2, p0, Lde/dg7abl/ptt/ConnectedDashboardDialog;->target:Lde/dg7abl/ptt/StationDashboard;
 
-    const-string v3, "DG7ABL-D-XMBE/1.7"
+    const-string v3, "DG7ABL-D-XMBE/1.8"
 
     new-instance v4, Lde/dg7abl/ptt/ConnectedDashboardDialog$$ExternalSyntheticLambda1;
 

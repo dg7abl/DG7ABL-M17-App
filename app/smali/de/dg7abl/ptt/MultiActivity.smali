@@ -1316,6 +1316,22 @@
     return-void
 
     :cond_0
+
+    iget-object v5, p0, Lde/dg7abl/ptt/MultiActivity;->config:Lorg/json/JSONObject;
+    const-string v6, "useWindowsLocation"
+    invoke-virtual {v5, v6, v3}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v5
+    if-eqz v5, :aprs_ready
+    const-string v5, "android.permission.ACCESS_FINE_LOCATION"
+    invoke-virtual {p0, v5}, Landroid/app/Activity;->checkSelfPermission(Ljava/lang/String;)I
+    move-result v6
+    if-eqz v6, :aprs_ready
+    const-string v6, "android.permission.ACCESS_COARSE_LOCATION"
+    filled-new-array {v5, v6}, [Ljava/lang/String;
+    move-result-object v5
+    const/16 v6, 0x192
+    invoke-virtual {p0, v5, v6}, Landroid/app/Activity;->requestPermissions([Ljava/lang/String;I)V
+    :aprs_ready
     const/4 v1, 0x3
 
     new-array v1, v1, [Lde/dg7abl/ptt/MultiActivity$F;
@@ -4535,6 +4551,10 @@
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v12
+
+    invoke-direct {v1}, Lde/dg7abl/ptt/MultiActivity;->aprsHealthText()Ljava/lang/String;
+    move-result-object v13
+    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-static {}, Lde/dg7abl/ptt/Language;->s76()Ljava/lang/String;
     move-result-object v13
@@ -9223,7 +9243,7 @@
 
     invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "DG7ABL M17 App 1.7"
+    const-string v2, "DG7ABL M17 App 1.8"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -10610,7 +10630,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "DG7ABL M17 App 1.7"
+    const-string v1, "DG7ABL M17 App 1.8"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -12249,4 +12269,29 @@
 
     :cond_3
     return-void
+.end method
+
+.method private final aprsHealthText()Ljava/lang/String;
+    .locals 7
+    iget-object v0, p0, Lde/dg7abl/ptt/MultiActivity;->config:Lorg/json/JSONObject;
+    sget-boolean v1, Lde/dg7abl/ptt/Language;->german:Z
+    const-string v2, "aprs"
+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+    move-result v2
+    const-string v3, "useWindowsLocation"
+    const/4 v6, 0x1
+    invoke-virtual {v0, v3, v6}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    const-string v4, "position"
+    invoke-virtual {v0, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+    move-result v4
+    const-string v5, "android.permission.ACCESS_FINE_LOCATION"
+    invoke-virtual {p0, v5}, Landroid/app/Activity;->checkSelfPermission(Ljava/lang/String;)I
+    move-result v5
+    if-eqz v5, :ok
+    const/4 v6, 0x0
+    :ok
+    invoke-static {v1, v2, v3, v4, v6}, Lde/dg7abl/ptt/AprsHealth;->status(ZZZZZ)Ljava/lang/String;
+    move-result-object v0
+    return-object v0
 .end method
