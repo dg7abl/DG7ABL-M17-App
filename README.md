@@ -4,6 +4,8 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 [Digital voice codec comparison (PDF, p. 7)](https://indico.rmham.org/event/5/contributions/8/attachments/9/13/RMHAM-U%20Nerdest%20Feb%202025%20-%20K0NGA%20-%20M17.pdf#page=7) · [Codec 2 source](https://github.com/drowe67/codec2)
 
+**[Download the bilingual website / Zweisprachige Webseite herunterladen](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.7/DG7ABL-M17-Website-1.7.html)** · Open the saved HTML file in your browser. The PTT demo works offline and never transmits.
+
 ## Download for Android
 
 **Android 10 or later · ARM64 (arm64-v8a)**
