@@ -1,7 +1,5 @@
 # DG7ABL M17 App
 
-**[English edition 1.6 is now available for testing](https://github.com/dg7abl/DG7ABL-M17-App/releases/tag/v1.6).** Use a separate device or emulator. The test APK cannot update an existing 1.4 or 1.5 installation.
-
 I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur digital voice because their usual voice modes rely on proprietary AMBE-family codecs. I also avoid TETRA because its ACELP reference codec does not offer the same freedom to reuse and share code as Codec 2. I want radio amateurs to be able to study, modify and share the speech codec they use. That is one reason I built this app around M17 and the open-source Codec 2.
 
 [Digital voice codec comparison (PDF, p. 7)](https://indico.rmham.org/event/5/contributions/8/attachments/9/13/RMHAM-U%20Nerdest%20Feb%202025%20-%20K0NGA%20-%20M17.pdf#page=7) · [Codec 2 source](https://github.com/drowe67/codec2)
@@ -12,7 +10,7 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 | Version | Installation |
 | --- | --- |
-| [1.6 English edition — test APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | For a separate test device or emulator. The test certificate differs from 1.4 and 1.5. Keep your existing installation and settings. |
+| [1.6 English edition — latest release](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | The original test certificate and filename are unchanged. This APK cannot update 1.4 or 1.5 in place. Use a separate device or emulator to keep your current installation and settings. |
 | [1.5 German edition — signed APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk) | Uses the same key as 1.4. Open the APK and choose **Update** if 1.4 is installed. |
 
 Version 1.4 was tested on a phone. Versions 1.5 and 1.6 have passed build and signature checks. On-device testing is still pending. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
