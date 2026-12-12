@@ -1,6 +1,6 @@
 # DG7ABL M17 App
 
-English version in progress. Please be patient – it will be available soon!
+**[English edition 1.6 is now available for testing](https://github.com/dg7abl/DG7ABL-M17-App/releases/tag/v1.6).** Use a separate device or emulator. The test APK cannot update an existing 1.4 or 1.5 installation.
 
 I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur digital voice because their usual voice modes rely on proprietary AMBE-family codecs. I also avoid TETRA because its ACELP reference codec does not offer the same freedom to reuse and share code as Codec 2. I want radio amateurs to be able to study, modify and share the speech codec they use. That is one reason I built this app around M17 and the open-source Codec 2.
 
