@@ -27,15 +27,16 @@ jobs:
 
           [Download 1.6 in English](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) · [Download 1.5 in German](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk)
 
-          **Installation:** Version 1.6 uses a different signing certificate and cannot update 1.4 or 1.5 in place. To keep your current installation and settings, use a separate device or emulator. The APK retains its original filename and test signature. Version 1.5 remains available for users updating from 1.4.
+          > [!IMPORTANT]
+          > **Uninstall version 1.5 before installing 1.6 on the same device.** Version 1.6 uses a different signing certificate, so Android cannot install it over 1.5 or 1.4. Save your settings first. Uninstalling the app removes its local data.
 
           - English setup, radio controls, accessibility labels, audio, Bluetooth PTT and APRS messages.
           - Same touch targets, radio artwork and native libraries as version 1.5.
-          - Build, alignment and signature verified. On-device testing is pending.
+          - Build, alignment and signature verified. **Version 1.6 was successfully tested on an Android phone.**
 
           [English operating guide](https://github.com/dg7abl/DG7ABL-M17-App#your-first-m17-contact) · No support provided.
           EOF
           gh release edit v1.6 --prerelease=false --latest --title 'DG7ABL M17 App 1.6 – English Edition (ARM64)' --notes-file notes.md
-          gh release view v1.6 --json url,isDraft,isPrerelease,assets
+          gh release view v1.6 --json url,isDraft,isPrerelease,body,assets
           gh release view v1.5 --json url,isDraft,assets
           gh api repos/{owner}/{repo}/releases/latest --jq .tag_name
