@@ -92,7 +92,8 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Bluetooth scan failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s435()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -180,7 +181,8 @@
 
     if-nez p1, :cond_3
 
-    const-string p1, "BLE device"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s436()Ljava/lang/String;
+    move-result-object p1
 
     .line 134
     :cond_3

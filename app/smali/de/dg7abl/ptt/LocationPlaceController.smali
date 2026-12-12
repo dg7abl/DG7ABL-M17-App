@@ -561,7 +561,8 @@
 
     iget-object v4, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v6, "Finding new location\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s437()Ljava/lang/String;
+    move-result-object v6
 
     invoke-interface {v4, v8, v6}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -645,7 +646,8 @@
     .line 108
     iget-object v2, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v3, "Looking up place name\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s438()Ljava/lang/String;
+    move-result-object v3
 
     invoke-interface {v2, v8, v3}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -742,7 +744,8 @@
 
     iget-object v0, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Place name disabled or unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s439()Ljava/lang/String;
+    move-result-object v1
 
     invoke-interface {v0, v8, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -798,7 +801,8 @@
     .line 95
     iget-object v0, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Position too imprecise \u00b7 no place name"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s440()Ljava/lang/String;
+    move-result-object v1
 
     invoke-interface {v0, v8, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -897,7 +901,8 @@
 
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v0, "Location unavailable \u00b7 no place name"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s441()Ljava/lang/String;
+    move-result-object v0
 
     invoke-interface {p0, p1, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -997,7 +1002,8 @@
 
     iget-object p2, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string p3, "Position changed \u00b7 updating place name"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s442()Ljava/lang/String;
+    move-result-object p3
 
     invoke-interface {p2, p1, p3}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1152,7 +1158,8 @@
     goto :goto_4
 
     :cond_9
-    const-string p2, "No current place name \u00b7 no location sent"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s443()Ljava/lang/String;
+    move-result-object p2
 
     :goto_4
     invoke-interface {p0, p1, p2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -1374,7 +1381,8 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "Finding current location\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s229()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -1391,7 +1399,8 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "Enable location on your phone."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s228()Ljava/lang/String;
+    move-result-object v2
 
     invoke-interface {v0, v3, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1419,7 +1428,8 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "No Android geocoder available"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s444()Ljava/lang/String;
+    move-result-object v2
 
     invoke-interface {v0, v3, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1471,7 +1481,8 @@
     .line 69
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v0, "Location permission required."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s445()Ljava/lang/String;
+    move-result-object v0
 
     invoke-interface {p0, v3, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1636,7 +1647,8 @@
     .line 81
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "No permitted location provider"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s446()Ljava/lang/String;
+    move-result-object v1
 
     invoke-interface {v0, v3, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1740,7 +1752,8 @@
     :goto_0
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Off \u00b7 place name only, no coordinates"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s447()Ljava/lang/String;
+    move-result-object v1
 
     invoke-interface {p0, v0, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

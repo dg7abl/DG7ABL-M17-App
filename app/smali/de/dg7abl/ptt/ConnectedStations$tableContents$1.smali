@@ -407,7 +407,8 @@
     :cond_4
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Too many dashboard tables"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s271()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

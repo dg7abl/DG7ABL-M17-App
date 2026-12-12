@@ -203,7 +203,8 @@
 
     aput-object v1, v0, v2
 
-    const-string v1, "Callsign"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s326()Ljava/lang/String;
+    move-result-object v1
 
     const-string v2, "call"
 
@@ -1068,7 +1069,8 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Could not save setup status"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s526()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1927,7 +1929,8 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Could not save settings"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s527()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

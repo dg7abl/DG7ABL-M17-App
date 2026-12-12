@@ -197,7 +197,8 @@
 
     if-eqz p12, :cond_1
 
-    const-string p2, "DISCONNECTED"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s272()Ljava/lang/String;
+    move-result-object p2
 
     :cond_1
     and-int/lit8 p12, p11, 0x4
@@ -211,7 +212,8 @@
 
     if-eqz p12, :cond_3
 
-    const-string p4, "GPS OFF"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s273()Ljava/lang/String;
+    move-result-object p4
 
     :cond_3
     and-int/lit8 p12, p11, 0x10

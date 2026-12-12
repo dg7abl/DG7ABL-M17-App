@@ -284,7 +284,8 @@
     .line 38
     iget-object p0, p0, Lde/dg7abl/ptt/ConnectionRecovery;->waiting:Lkotlin/jvm/functions/Function1;
 
-    const-string p1, "Waiting for internet\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s489()Ljava/lang/String;
+    move-result-object p1
 
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -335,7 +336,8 @@
     if-eqz p4, :cond_0
 
     .line 33
-    const-string p3, "Network changed \u00b7 reconnecting\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s490()Ljava/lang/String;
+    move-result-object p3
 
     :cond_0
     invoke-direct {p0, p1, p2, p3}, Lde/dg7abl/ptt/ConnectionRecovery;->restart(JLjava/lang/String;)V
@@ -464,7 +466,8 @@
 
     move-result-object p1
 
-    const-string p2, " \u00b7 retry in "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s491()Ljava/lang/String;
+    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

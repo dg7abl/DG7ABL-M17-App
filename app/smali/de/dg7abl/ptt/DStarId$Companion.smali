@@ -170,7 +170,8 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Select a D-STAR terminal ID."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s503()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -230,7 +231,8 @@
     :cond_5
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter callsign without terminal ID (3\u20137 characters)."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s504()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -364,7 +366,8 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter your amateur radio callsign (3\u20138 characters, e.g. DG7ABL)."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s505()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -458,7 +461,8 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter D-STAR ID as a number"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s506()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

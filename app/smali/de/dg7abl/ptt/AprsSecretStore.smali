@@ -449,7 +449,8 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Could not save passcode"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s279()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

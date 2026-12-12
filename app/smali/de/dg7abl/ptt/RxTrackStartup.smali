@@ -199,7 +199,8 @@
     :cond_2
     new-instance p0, Ljava/lang/StringBuilder;
 
-    const-string p2, "Invalid AudioTrack buffer: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s282()Ljava/lang/String;
+    move-result-object p2
 
     invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

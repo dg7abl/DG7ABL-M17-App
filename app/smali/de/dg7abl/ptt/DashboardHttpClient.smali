@@ -279,7 +279,8 @@
 
     cmp-long p2, v1, v3
 
-    const-string v1, "Dashboard response too large"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s215()Ljava/lang/String;
+    move-result-object v1
 
     if-gtz p2, :cond_7
 
@@ -496,7 +497,8 @@
     .line 24
     :cond_6
     :try_start_6
-    const-string p0, "Cancelled"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s528()Ljava/lang/String;
+    move-result-object p0
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -541,7 +543,8 @@
 
     .line 18
     :cond_8
-    const-string p0, "No HTML dashboard received"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s529()Ljava/lang/String;
+    move-result-object p0
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -595,7 +598,8 @@
     :cond_a
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Dashboard requires HTTPS"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s530()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

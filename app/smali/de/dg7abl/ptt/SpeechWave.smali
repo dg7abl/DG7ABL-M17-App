@@ -405,7 +405,8 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Only uncompressed PCM supported"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s510()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -472,7 +473,8 @@
     :cond_4
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Missing WAV padding"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s511()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -486,7 +488,8 @@
     :cond_5
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Truncated WAV block"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s512()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -974,7 +977,8 @@
     :cond_10
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Speech output empty or too short"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s513()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -996,7 +1000,8 @@
     :cond_12
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Announcement must be between 0.1 and 90 seconds"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s514()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1010,7 +1015,8 @@
     :cond_13
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Invalid PCM block size"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s515()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1024,7 +1030,8 @@
     :cond_14
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Unsupported WAV format"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s516()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1038,7 +1045,8 @@
     :cond_15
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Incomplete WAV"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s517()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1052,7 +1060,8 @@
     :cond_16
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Speech output is not PCM"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s518()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1066,7 +1075,8 @@
     :cond_17
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Voice file missing or too short"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s507()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

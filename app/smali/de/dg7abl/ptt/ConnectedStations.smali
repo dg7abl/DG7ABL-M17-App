@@ -1622,7 +1622,8 @@
     :cond_d
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "Too many stations in dashboard"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s213()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1673,7 +1674,8 @@
     new-instance v0, Ljava/lang/IllegalStateException;
 
     .line 81
-    const-string v1, "Station list format not recognized"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s214()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1687,7 +1689,8 @@
     :cond_13
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Dashboard response too large"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s215()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

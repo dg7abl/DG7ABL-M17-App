@@ -924,7 +924,8 @@
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "Transmission failed \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s5()Ljava/lang/String;
+    move-result-object v13
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1157,14 +1158,16 @@
 
     if-nez v0, :cond_f
 
-    const-string v0, "Audio error"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s6()Ljava/lang/String;
+    move-result-object v0
 
     :cond_f
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "Microphone unavailable \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s7()Ljava/lang/String;
+    move-result-object v6
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1487,7 +1490,8 @@
 
     invoke-direct {v2, p0, v0}, Lde/dg7abl/ptt/RadioAudio$$ExternalSyntheticLambda5;-><init>(Lde/dg7abl/ptt/RadioAudio;I)V
 
-    const-string p0, "Microphone"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s8()Ljava/lang/String;
+    move-result-object p0
 
     invoke-direct {v1, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
@@ -1668,7 +1672,8 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Audio output \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s9()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1676,7 +1681,8 @@
 
     move-result-object p0
 
-    const-string v0, " \u00b7 retry in "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s10()Ljava/lang/String;
+    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1740,10 +1746,12 @@
 
     move-object/from16 v6, p0
 
-    const-string v0, "Invalid minimum buffer size: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s11()Ljava/lang/String;
+    move-result-object v0
 
     .line 257
-    const-string v1, "Create AudioTrack"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s12()Ljava/lang/String;
+    move-result-object v1
 
     const/4 v2, 0x2
 
@@ -1841,7 +1849,8 @@
     if-ne v0, v10, :cond_2a
 
     .line 273
-    const-string v1, "Start threshold"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s13()Ljava/lang/String;
+    move-result-object v1
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_12
     .catchall {:try_start_1 .. :try_end_1} :catchall_11
@@ -2043,7 +2052,8 @@
     if-eqz v0, :cond_29
 
     .line 297
-    const-string v16, "Playback status"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s14()Ljava/lang/String;
+    move-result-object v16
 
     move/from16 v24, v12
 
@@ -2475,7 +2485,8 @@
     .line 331
     :cond_d
     :try_start_15
-    const-string v8, "Reset decoder"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s15()Ljava/lang/String;
+    move-result-object v8
     :try_end_15
     .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_15} :catch_7
     .catchall {:try_start_15 .. :try_end_15} :catchall_8
@@ -2579,7 +2590,8 @@
     move-result-wide v25
 
     .line 338
-    const-string v16, "Decode AMBE"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s16()Ljava/lang/String;
+    move-result-object v16
 
     .line 339
     invoke-virtual {v10}, Lde/dg7abl/ptt/VoiceBuffer$Frame;->getAmbe()[B
@@ -2788,7 +2800,8 @@
     if-eqz v10, :cond_1f
 
     .line 350
-    const-string v9, "Audio focus"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s17()Ljava/lang/String;
+    move-result-object v9
     :try_end_1b
     .catch Ljava/lang/Exception; {:try_start_1b .. :try_end_1b} :catch_5
     .catchall {:try_start_1b .. :try_end_1b} :catchall_7
@@ -2839,7 +2852,8 @@
     monitor-exit v10
 
     .line 354
-    const-string v9, "Write AudioTrack"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s18()Ljava/lang/String;
+    move-result-object v9
 
     if-eqz v4, :cond_19
 
@@ -2898,7 +2912,8 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "AudioTrack write error: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s19()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2924,7 +2939,8 @@
 
     .line 363
     :cond_1b
-    const-string v16, "Start AudioTrack"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s20()Ljava/lang/String;
+    move-result-object v16
     :try_end_1e
     .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_1e} :catch_4
     .catchall {:try_start_1e .. :try_end_1e} :catchall_7
@@ -3127,7 +3143,8 @@
 
     .line 368
     :try_start_22
-    const-string v16, "Drain AudioTrack"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s21()Ljava/lang/String;
+    move-result-object v16
 
     .line 369
     invoke-virtual {v1}, Landroid/media/AudioTrack;->getPlaybackHeadPosition()I
@@ -3700,7 +3717,8 @@
 
     if-nez v5, :cond_2c
 
-    const-string v5, "Audio error"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s6()Ljava/lang/String;
+    move-result-object v5
 
     :cond_2c
     new-instance v7, Ljava/lang/StringBuilder;
@@ -4823,7 +4841,8 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 missing frames: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s22()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4833,7 +4852,8 @@
 
     move-result-object v0
 
-    const-string v2, "\nLate: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s23()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4843,7 +4863,8 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 duplicates: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s24()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4853,7 +4874,8 @@
 
     move-result-object v0
 
-    const-string v2, "\nAudio underruns: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s25()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4863,7 +4885,8 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 rebuffering: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s26()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4873,7 +4896,8 @@
 
     move-result-object v0
 
-    const-string v2, "\nBuffer corrections: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s27()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4885,7 +4909,8 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 playback starts: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s28()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4897,7 +4922,8 @@
 
     move-result-object v0
 
-    const-string v2, "\nAudio reserve: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s29()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4917,7 +4943,8 @@
 
     move-result-object v0
 
-    const-string v1, " ms \u00b7 network target: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s30()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4929,7 +4956,8 @@
 
     move-result-object v0
 
-    const-string v1, " ms\nDecoder maximum: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s31()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4941,7 +4969,8 @@
 
     move-result-object v0
 
-    const-string v1, " ms\nOutput error: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s32()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4953,7 +4982,8 @@
 
     move-result-object v0
 
-    const-string v1, "\nLast error: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s33()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5139,7 +5169,8 @@
 
     invoke-direct {v1, p0}, Lde/dg7abl/ptt/RadioAudio$$ExternalSyntheticLambda3;-><init>(Lde/dg7abl/ptt/RadioAudio;)V
 
-    const-string p0, "D-STAR playback"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s34()Ljava/lang/String;
+    move-result-object p0
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
@@ -5765,7 +5796,8 @@
 
     .line 145
     :try_start_8
-    const-string v0, "DExtra transmitter not ready"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s35()Ljava/lang/String;
+    move-result-object v0
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -5781,7 +5813,8 @@
     move-object v6, v3
 
     .line 144
-    const-string v0, "Tone sequence cancelled before transmission"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s36()Ljava/lang/String;
+    move-result-object v0
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -5797,7 +5830,8 @@
     move-object v6, v3
 
     .line 141
-    const-string v0, "Transmitter not ready"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s37()Ljava/lang/String;
+    move-result-object v0
 
     new-instance v1, Ljava/lang/IllegalStateException;
 

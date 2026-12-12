@@ -74,7 +74,8 @@
 
     move-result-object p0
 
-    const-string p1, "\n\nCODEC \u00b7 TRANSMIT AND RECEIVE\nxombe 0.1.0 \u00b7 D-STAR AMBE 2400\nVoice: 2,400 bit/s, 3,600 bit/s with FEC\n9 bytes per 20 ms frame, 50 frames/s\nEncoder lookahead: 4 frames / 80 ms, plus network and audio buffering\n\nAUDIO\nPCM: 8 kHz, 16-bit mono, 160 samples/frame, 128 kbit/s\nTX EQ before encoding, RX EQ after decoding\n\nD-STAR AND NETWORK\nDV: 4,800 bit/s including 1,200 bit/s slow data (3 bytes/frame including sync), excluding UDP/IP overhead\nDExtra, DCS and DPlus over UDP \u00b7 suffix XMBE\nOptional: QTH, D-PRS and APRS-IS (TCP 14580)\n\nPLATFORM\nAndroid 10+ (API 29) \u00b7 ARM64\nKotlin, C++ / JNI and xombe (C)\nApp: GPL-3.0-or-later \u00b7 xombe: MIT\n"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s502()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

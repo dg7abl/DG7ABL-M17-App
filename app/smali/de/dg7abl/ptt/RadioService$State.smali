@@ -228,7 +228,8 @@
     if-eqz v1, :cond_0
 
     .line 21
-    const-string v1, "Disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s267()Ljava/lang/String;
+    move-result-object v1
 
     goto :goto_0
 

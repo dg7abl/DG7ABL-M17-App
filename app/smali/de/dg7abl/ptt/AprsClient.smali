@@ -427,7 +427,8 @@
     :cond_1
     new-instance p0, Ljava/io/IOException;
 
-    const-string p1, "APRS line too long"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s197()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -437,7 +438,8 @@
     :cond_2
     new-instance p0, Ljava/io/EOFException;
 
-    const-string p1, "APRS server disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s198()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/io/EOFException;-><init>(Ljava/lang/String;)V
 
@@ -447,7 +449,8 @@
     :cond_3
     new-instance p0, Ljava/net/SocketTimeoutException;
 
-    const-string p1, "No APRS response"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s199()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/net/SocketTimeoutException;-><init>(Ljava/lang/String;)V
 
@@ -457,7 +460,8 @@
     :cond_4
     new-instance p0, Ljava/io/IOException;
 
-    const-string p1, "APRS connection closed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s200()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
@@ -713,7 +717,8 @@
 
     invoke-direct {p2, p0}, Lde/dg7abl/ptt/AprsClient$$ExternalSyntheticLambda2;-><init>(Lde/dg7abl/ptt/AprsClient;)V
 
-    const-string v0, "APRS reception"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s201()Ljava/lang/String;
+    move-result-object v0
 
     .line 47
     invoke-direct {p1, p2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
@@ -733,7 +738,8 @@
 
     .line 37
     :cond_2
-    const-string p1, "Invalid APRS greeting"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s202()Ljava/lang/String;
+    move-result-object p1
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -991,7 +997,8 @@
     :cond_4
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "APRS unverified"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s203()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

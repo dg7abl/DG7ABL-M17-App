@@ -325,11 +325,13 @@
 
     sput-object v0, Lde/dg7abl/ptt/MultiService;->lastError:Ljava/lang/String;
 
-    const-string v0, "Android speaker level: inactive"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s415()Ljava/lang/String;
+    move-result-object v0
 
     sput-object v0, Lde/dg7abl/ptt/MultiService;->speakerVolumeStatus:Ljava/lang/String;
 
-    const-string v0, "Not run yet"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s416()Ljava/lang/String;
+    move-result-object v0
 
     sput-object v0, Lde/dg7abl/ptt/MultiService;->selfTest:Ljava/lang/String;
 
@@ -979,7 +981,8 @@
 .method private final maximizeSpeakerVolume()V
     .locals 8
 
-    const-string v0, "Android speaker level: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s417()Ljava/lang/String;
+    move-result-object v0
 
     .line 29
     iget-boolean v1, p0, Lde/dg7abl/ptt/MultiService;->alive:Z
@@ -1068,12 +1071,14 @@
 
     if-ne p0, v1, :cond_4
 
-    const-string v2, " \u00b7 maximum"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s418()Ljava/lang/String;
+    move-result-object v2
 
     goto :goto_1
 
     :cond_4
-    const-string v2, " \u00b7 limited by system"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s419()Ljava/lang/String;
+    move-result-object v2
 
     :goto_1
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1143,7 +1148,8 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Android level: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s420()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1314,7 +1320,8 @@
     return-void
 
     :cond_2
-    const-string p0, "Audio not ready"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s421()Ljava/lang/String;
+    move-result-object p0
 
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -1337,7 +1344,8 @@
 
     if-nez p0, :cond_3
 
-    const-string p0, "Connection failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s422()Ljava/lang/String;
+    move-result-object p0
 
     :cond_3
     sput-object p0, Lde/dg7abl/ptt/MultiService;->lastError:Ljava/lang/String;
@@ -2005,7 +2013,7 @@
 
     move-result-object v0
 
-    const-string v3, " vers DG7ABLM17 1.6\r\n"
+    const-string v3, " vers DG7ABLM17 1.7\r\n"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2199,7 +2207,7 @@
 
     move-result-object p2
 
-    const-string v0, "[DG7ABL M17 App\r\n"
+    const-string v0, "[https://github.com/dg7abl/DG7ABL-M17-App\r\n"
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2715,7 +2723,8 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Microphone input "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s423()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2835,7 +2844,8 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Audio input: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s424()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3179,7 +3189,8 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "Speaker output "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s425()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3339,7 +3350,8 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Audio output: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s426()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3577,6 +3589,7 @@
 
     .line 42
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
+    invoke-static {p0}, Lde/dg7abl/ptt/Language;->init(Landroid/content/Context;)V
 
     sput-object p0, Lde/dg7abl/ptt/MultiService;->instance:Lde/dg7abl/ptt/MultiService;
 
@@ -3660,7 +3673,7 @@
 
     move-result-object v3
 
-    const-string v5, "DG7ABL M17 App 1.6"
+    const-string v5, "DG7ABL M17 App 1.7"
 
     check-cast v5, Ljava/lang/CharSequence;
 
@@ -3668,7 +3681,8 @@
 
     move-result-object v3
 
-    const-string v5, "M17 / APRS \u00b7 in-app PTT"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s427()Ljava/lang/String;
+    move-result-object v5
 
     check-cast v5, Ljava/lang/CharSequence;
 
@@ -3682,7 +3696,8 @@
 
     new-instance v3, Landroid/app/Notification$Action$Builder;
 
-    const-string v5, "Exit"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s370()Ljava/lang/String;
+    move-result-object v5
 
     check-cast v5, Ljava/lang/CharSequence;
 
@@ -3862,7 +3877,8 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "Foreground service: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s428()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -5085,7 +5101,8 @@
     goto :goto_a
 
     :cond_14
-    const-string v2, "Android rejected speaker selection"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s429()Ljava/lang/String;
+    move-result-object v2
 
     new-instance v3, Ljava/lang/IllegalStateException;
 
@@ -5099,7 +5116,8 @@
 
     .line 70
     :cond_15
-    const-string v2, "Speaker unavailable for communication"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s430()Ljava/lang/String;
+    move-result-object v2
 
     new-instance v3, Ljava/lang/IllegalArgumentException;
 
@@ -5178,7 +5196,8 @@
     .line 75
     sget-object v2, Lde/dg7abl/ptt/MultiService;->lastError:Ljava/lang/String;
 
-    const-string v3, "Speaker:"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s431()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v2, v3, v0, v4, v1}, Lkotlin/text/StringsKt;->startsWith$default(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z
 
@@ -5203,7 +5222,8 @@
 
     .line 73
     :cond_1c
-    const-string v2, "Speaker rejected for audio output"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s432()Ljava/lang/String;
+    move-result-object v2
 
     new-instance v3, Ljava/lang/IllegalStateException;
 
@@ -5217,7 +5237,8 @@
 
     .line 68
     :cond_1d
-    const-string v2, "Built-in speaker unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s433()Ljava/lang/String;
+    move-result-object v2
 
     new-instance v3, Ljava/lang/IllegalArgumentException;
 
@@ -5307,7 +5328,8 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Speaker: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s434()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

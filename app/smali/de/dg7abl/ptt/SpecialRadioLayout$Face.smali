@@ -1162,7 +1162,7 @@
 
     .line 134
     :cond_d
-    const-string v0, "1.6"
+    const-string v0, "1.7"
 
     const-string v1, "-"
 

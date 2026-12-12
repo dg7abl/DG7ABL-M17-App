@@ -202,7 +202,8 @@
 
     .line 45
     :cond_0
-    const-string p0, "Voice file missing or too short"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s507()Ljava/lang/String;
+    move-result-object p0
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -309,7 +310,8 @@
 
     if-nez p1, :cond_1
 
-    const-string p1, "Could not read voice file"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s508()Ljava/lang/String;
+    move-result-object p1
 
     :cond_1
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
@@ -346,7 +348,8 @@
     :goto_0
     if-eqz v0, :cond_1
 
-    const-string p1, "Speech synthesis failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s509()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, v0, p1}, Lde/dg7abl/ptt/SosSpeech;->access$fail(Lde/dg7abl/ptt/SosSpeech;Lde/dg7abl/ptt/SosSpeech$Job;Ljava/lang/String;)V
 

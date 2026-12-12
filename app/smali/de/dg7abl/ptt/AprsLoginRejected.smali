@@ -30,7 +30,8 @@
     .locals 1
 
     .line 8
-    const-string v0, "APRS login unverified"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s216()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 

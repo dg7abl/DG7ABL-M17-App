@@ -270,7 +270,8 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Learn PTT button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s217()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -279,7 +280,8 @@
     move-result-object v0
 
     .line 42
-    const-string v1, "Press and release the desired button once"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s218()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -288,7 +290,8 @@
     move-result-object v0
 
     .line 43
-    const-string v1, "Save"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s53()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -301,7 +304,8 @@
     move-result-object v0
 
     .line 44
-    const-string v1, "Cancel"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s54()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -422,7 +426,8 @@
 
     move-result-object p0
 
-    const-string v2, " detected. Release now."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s219()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -474,7 +479,8 @@
 
     move-result-object p0
 
-    const-string p1, " detected. Save to use this button for PTT."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s220()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -784,7 +790,8 @@
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "Hardware PTT"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s221()Ljava/lang/String;
+    move-result-object v2
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -795,7 +802,8 @@
     if-gez v0, :cond_0
 
     .line 34
-    const-string v0, "No button configured. Only keys passed to the app by Android can be used."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s222()Ljava/lang/String;
+    move-result-object v0
 
     goto :goto_0
 
@@ -806,7 +814,8 @@
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "Saved: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s223()Ljava/lang/String;
+    move-result-object v3
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -814,7 +823,8 @@
 
     move-result-object v0
 
-    const-string v2, ". Hold to transmit, release to stop."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s224()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -832,7 +842,8 @@
     move-result-object v0
 
     .line 35
-    const-string v1, "Learn button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s225()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -845,7 +856,8 @@
     move-result-object v0
 
     .line 36
-    const-string v1, "Remove"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s226()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -858,7 +870,8 @@
     move-result-object p0
 
     .line 37
-    const-string v0, "Back"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s227()Ljava/lang/String;
+    move-result-object v0
 
     check-cast v0, Ljava/lang/CharSequence;
 

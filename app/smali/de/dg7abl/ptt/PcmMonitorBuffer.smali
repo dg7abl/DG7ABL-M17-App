@@ -256,7 +256,8 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Speaker output failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s280()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -349,7 +350,8 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Speaker cannot keep up"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s281()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

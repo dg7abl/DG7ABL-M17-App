@@ -119,7 +119,8 @@
 
     aput-object v2, v1, v7
 
-    const-string v2, "five"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s256()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v8, 0x5
 
@@ -381,12 +382,14 @@
     if-gez p1, :cond_0
 
     .line 18
-    const-string p1, "South"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s257()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "North"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s258()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_0
 
@@ -398,7 +401,8 @@
     goto :goto_0
 
     :cond_2
-    const-string p1, "East"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s259()Ljava/lang/String;
+    move-result-object p1
 
     .line 19
     :goto_0
@@ -624,7 +628,8 @@
     if-ne v1, v2, :cond_2
 
     .line 13
-    const-string v1, "slash"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s260()Ljava/lang/String;
+    move-result-object v1
 
     goto :goto_1
 
@@ -764,7 +769,8 @@
 
     new-instance p4, Ljava/lang/StringBuilder;
 
-    const-string v0, "My GPS position in decimal degrees"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s261()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p4, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -790,7 +796,8 @@
 
     .line 23
     :cond_0
-    const-string p2, "GPS position unavailable."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s262()Ljava/lang/String;
+    move-result-object p2
 
     .line 24
     :goto_0
@@ -804,7 +811,8 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    const-string p4, "S. O. S. S. O. S. S. O. S. This is "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s263()Ljava/lang/String;
+    move-result-object p4
 
     invoke-direct {p1, p4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -812,7 +820,8 @@
 
     move-result-object p1
 
-    const-string p3, ". I am in distress. "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s264()Ljava/lang/String;
+    move-result-object p3
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -822,7 +831,8 @@
 
     move-result-object p1
 
-    const-string p2, " I need help. This is "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s265()Ljava/lang/String;
+    move-result-object p2
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -832,7 +842,8 @@
 
     move-result-object p0
 
-    const-string p1, ". End of message."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s266()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

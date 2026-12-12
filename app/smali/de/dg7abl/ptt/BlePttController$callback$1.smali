@@ -112,7 +112,8 @@
     if-ne p3, v0, :cond_1
 
     .line 82
-    const-string p2, "Checking protocol\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s477()Ljava/lang/String;
+    move-result-object p2
 
     invoke-static {p0, p2}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -125,7 +126,8 @@
 
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Could not start device check"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s478()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -193,12 +195,14 @@
 
     if-eqz p1, :cond_5
 
-    const-string p1, "Button detected and disconnected / sleeping"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s479()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_2
 
     :cond_5
-    const-string p1, "Disconnected before test completed. Reconnect to try again."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s480()Ljava/lang/String;
+    move-result-object p1
 
     :goto_2
     check-cast p1, Ljava/lang/CharSequence;
@@ -207,7 +211,8 @@
 
     .line 87
     :cond_6
-    const-string p1, "Button disconnected / sleeping \u00b7 reconnect"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s481()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -248,7 +253,8 @@
     .line 106
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "PTT subscription rejected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s482()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -293,17 +299,20 @@
 
     if-eqz p2, :cond_2
 
-    const-string p2, "PTT active"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s483()Ljava/lang/String;
+    move-result-object p2
 
     goto :goto_0
 
     :cond_2
-    const-string p2, "open button test now and save"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s484()Ljava/lang/String;
+    move-result-object p2
 
     :goto_0
     new-instance p3, Ljava/lang/StringBuilder;
 
-    const-string v0, "Connected: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s485()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -417,7 +426,8 @@
 
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Could not display notification"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s486()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -463,7 +473,8 @@
     .line 102
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "PTT subscription failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s487()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -476,7 +487,8 @@
     :goto_3
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Unsupported: no FFE0/FFE1 BLE PTT profile. This button requires another interface."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s488()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 

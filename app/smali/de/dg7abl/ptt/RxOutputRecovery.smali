@@ -217,7 +217,8 @@
     :cond_1
     new-instance v1, Ljava/lang/IllegalStateException;
 
-    const-string v2, "Playback stopped unexpectedly"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s302()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

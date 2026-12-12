@@ -115,7 +115,8 @@
     if-ne v0, v1, :cond_0
 
     .line 23
-    const-string v0, "GPS: disabled or precise location unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s253()Ljava/lang/String;
+    move-result-object v0
 
     goto :goto_0
 
@@ -129,13 +130,15 @@
 
     .line 22
     :cond_1
-    const-string v0, "GPS: searching for current position"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s254()Ljava/lang/String;
+    move-result-object v0
 
     goto :goto_0
 
     .line 21
     :cond_2
-    const-string v0, "GPS: current satellite fix, "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s255()Ljava/lang/String;
+    move-result-object v0
 
     .line 20
     :goto_0

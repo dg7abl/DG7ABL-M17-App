@@ -53,12 +53,14 @@
     sput-object v0, Lde/dg7abl/ptt/AprsRuntime;->INSTANCE:Lde/dg7abl/ptt/AprsRuntime;
 
     .line 5
-    const-string v0, "QRT - no D-STAR server connected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s186()Ljava/lang/String;
+    move-result-object v0
 
     sput-object v0, Lde/dg7abl/ptt/AprsRuntime;->radioStatus:Ljava/lang/String;
 
     .line 6
-    const-string v0, "APRS off \u00b7 position not transmitted"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s187()Ljava/lang/String;
+    move-result-object v0
 
     sput-object v0, Lde/dg7abl/ptt/AprsRuntime;->status:Ljava/lang/String;
 

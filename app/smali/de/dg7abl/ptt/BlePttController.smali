@@ -455,7 +455,8 @@
     iput-object p1, p0, Lde/dg7abl/ptt/BlePttController;->candidateName:Ljava/lang/String;
 
     .line 31
-    const-string p1, "No button connected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s449()Ljava/lang/String;
+    move-result-object p1
 
     iput-object p1, p0, Lde/dg7abl/ptt/BlePttController;->status:Ljava/lang/String;
 
@@ -751,7 +752,8 @@
     if-eqz p3, :cond_2
 
     .line 66
-    const-string p2, "Ready to connect \u00b7 press and hold button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s450()Ljava/lang/String;
+    move-result-object p2
 
     goto :goto_0
 
@@ -766,7 +768,8 @@
 
     move-result-object p2
 
-    const-string v0, " \u00b7 keep holding the button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s451()Ljava/lang/String;
+    move-result-object v0
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -831,7 +834,8 @@
     :cond_3
     new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string p2, "Bluetooth unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s452()Ljava/lang/String;
+    move-result-object p2
 
     invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -871,7 +875,8 @@
 
     new-instance p2, Ljava/lang/StringBuilder;
 
-    const-string v0, "Connection failed: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s453()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -920,7 +925,8 @@
 
     invoke-direct {p0}, Lde/dg7abl/ptt/BlePttController;->disconnect()V
 
-    const-string p1, "Not connected. Hold the button while scanning and connecting."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s454()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1202,19 +1208,22 @@
 
     if-eqz v0, :cond_1
 
-    const-string p1, "Press and release detected."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s455()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_0
 
     :cond_1
     if-eqz p1, :cond_2
 
-    const-string p1, "PRESSED \u00b7 release now"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s456()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_0
 
     :cond_2
-    const-string p1, "RELEASED \u00b7 press and release once"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s457()Ljava/lang/String;
+    move-result-object p1
 
     :goto_0
     check-cast p1, Ljava/lang/CharSequence;
@@ -1385,7 +1394,8 @@
     :catch_0
     invoke-virtual {p0}, Lde/dg7abl/ptt/BlePttController;->cancel()V
 
-    const-string p1, "Could not start PTT"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s458()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1395,7 +1405,8 @@
     :cond_a
     invoke-virtual {p0}, Lde/dg7abl/ptt/BlePttController;->cancel()V
 
-    const-string p1, "Unknown button signal \u2013 no transmission"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s459()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1713,7 +1724,8 @@
 
     .line 144
     :cond_2
-    const-string v1, "Scanning for 15 seconds\u2026 Hold PTT button."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s460()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {p0, v1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1788,7 +1800,8 @@
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "Cannot scan: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s461()Ljava/lang/String;
+    move-result-object v3
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1823,7 +1836,8 @@
 
     check-cast v0, Lde/dg7abl/ptt/BlePttController;
 
-    const-string v0, "BLE scan unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s462()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1831,7 +1845,8 @@
 
     .line 141
     :cond_5
-    const-string v0, "Turn on Bluetooth in system settings"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s463()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -1856,12 +1871,14 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "No BLE devices found. Hold the button while scanning."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s464()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "Scan complete \u00b7 select a button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s465()Ljava/lang/String;
+    move-result-object p1
 
     :goto_0
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
@@ -1982,7 +1999,8 @@
 
     invoke-direct {p0}, Lde/dg7abl/ptt/BlePttController;->disconnect()V
 
-    const-string v0, "Saved button removed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s466()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -2086,7 +2104,8 @@
 
     if-nez v0, :cond_0
 
-    const-string v0, "Find and connect a button first"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s467()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -2111,7 +2130,8 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "PTT button test \u2013 no transmission"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s468()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2120,7 +2140,8 @@
     move-result-object v0
 
     .line 153
-    const-string v1, "Press and release the button once"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s469()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2129,7 +2150,8 @@
     move-result-object v0
 
     .line 154
-    const-string v1, "Cancel"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s54()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2139,7 +2161,8 @@
 
     move-result-object v0
 
-    const-string v1, "Save"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s53()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2283,7 +2306,8 @@
     invoke-virtual {p1}, Landroid/app/AlertDialog;->dismiss()V
 
     :cond_0
-    const-string p1, "PTT saved \u00b7 press to transmit, release to stop"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s470()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/BlePttController;->update(Ljava/lang/String;)V
 
@@ -2293,7 +2317,8 @@
 
     .line 164
     :cond_1
-    const-string p0, "Save failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s471()Ljava/lang/String;
+    move-result-object p0
 
     check-cast p0, Ljava/lang/CharSequence;
 
@@ -2437,7 +2462,8 @@
 
     check-cast p0, Landroid/content/Context;
 
-    const-string v0, "Bluetooth scan permission denied"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s472()Ljava/lang/String;
+    move-result-object v0
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -2563,7 +2589,8 @@
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "BLE PTT FFE0/FFE1 (test)"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s473()Ljava/lang/String;
+    move-result-object v3
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -2582,7 +2609,8 @@
 
     invoke-direct {v2, p0}, Lde/dg7abl/ptt/BlePttController$$ExternalSyntheticLambda0;-><init>(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string v3, "Scan for BLE button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s474()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, p0, v3, v2}, Lde/dg7abl/ptt/BlePttController;->show$button(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
@@ -2591,7 +2619,8 @@
 
     invoke-direct {v2, p0}, Lde/dg7abl/ptt/BlePttController$$ExternalSyntheticLambda5;-><init>(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string v3, "Connect saved button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s475()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, p0, v3, v2}, Lde/dg7abl/ptt/BlePttController;->show$button(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
@@ -2609,7 +2638,8 @@
 
     invoke-direct {v2, p0}, Lde/dg7abl/ptt/BlePttController$$ExternalSyntheticLambda7;-><init>(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string v3, "Remove button"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s476()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, p0, v3, v2}, Lde/dg7abl/ptt/BlePttController;->show$button(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
@@ -2661,7 +2691,8 @@
 
     invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "Bluetooth PTT"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s366()Ljava/lang/String;
+    move-result-object v2
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -2675,7 +2706,8 @@
 
     move-result-object v0
 
-    const-string v1, "Close"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s59()Ljava/lang/String;
+    move-result-object v1
 
     check-cast v1, Ljava/lang/CharSequence;
 

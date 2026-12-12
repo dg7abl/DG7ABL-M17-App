@@ -97,7 +97,8 @@
     sput-object v0, Lde/dg7abl/ptt/M17Directory;->INSTANCE:Lde/dg7abl/ptt/M17Directory;
 
     .line 14
-    const-string v0, "Bundled / last saved list"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s521()Ljava/lang/String;
+    move-result-object v0
 
     sput-object v0, Lde/dg7abl/ptt/M17Directory;->status:Ljava/lang/String;
 
@@ -418,7 +419,8 @@
     goto :goto_0
 
     :cond_0
-    const-string p0, "List too large"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s522()Ljava/lang/String;
+    move-result-object p0
 
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
@@ -511,7 +513,8 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DVRef list updated: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s523()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -521,7 +524,8 @@
 
     move-result-object p0
 
-    const-string v0, " reflectors"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s84()Ljava/lang/String;
+    move-result-object v0
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -552,7 +556,8 @@
 
     .line 33
     :cond_2
-    const-string p0, "Invalid reflector list"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s524()Ljava/lang/String;
+    move-result-object p0
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -636,7 +641,8 @@
     :catch_2
     :goto_1
     :try_start_9
-    const-string p0, "Offline / update failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s525()Ljava/lang/String;
+    move-result-object p0
 
     sput-object p0, Lde/dg7abl/ptt/M17Directory;->status:Ljava/lang/String;
     :try_end_9

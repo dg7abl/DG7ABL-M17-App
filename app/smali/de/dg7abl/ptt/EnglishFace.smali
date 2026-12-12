@@ -4,6 +4,10 @@
 # Draw English legends on a private bitmap before the original viewport scales it.
 .method public static localize(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
     .locals 10
+    sget-boolean v0, Lde/dg7abl/ptt/Language;->german:Z
+    if-eqz v0, :english
+    return-object p0
+    :english
     sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
     const/4 v1, 0x1
     invoke-virtual {p0, v0, v1}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;

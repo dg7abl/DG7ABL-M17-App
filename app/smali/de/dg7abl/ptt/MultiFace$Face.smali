@@ -649,7 +649,8 @@
     .line 87
     const-string v0, "status"
 
-    const-string v1, "DISCONNECTED"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s272()Ljava/lang/String;
+    move-result-object v1
 
     invoke-virtual {v12, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1165,12 +1166,14 @@
 
     if-eqz v1, :cond_c
 
-    const-string v1, "APRS ON"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s274()Ljava/lang/String;
+    move-result-object v1
 
     goto :goto_8
 
     :cond_c
-    const-string v1, "APRS OFF"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s275()Ljava/lang/String;
+    move-result-object v1
 
     :goto_8
     move-object v2, v1
@@ -1226,7 +1229,7 @@
     const/4 v8, 0x0
 
     .line 103
-    const-string v2, "1.6"
+    const-string v2, "1.7"
 
     const/high16 v3, 0x443a0000    # 744.0f
 

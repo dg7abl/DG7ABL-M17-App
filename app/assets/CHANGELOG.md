@@ -1,10 +1,17 @@
 # DG7ABL M17 App — Changelog
 
+## 1.7 · English and German · 2026-12-13
+
+- Start in German on German-language devices and English elsewhere. Switch languages in MENU. The app remembers your choice.
+- The APRS panel shows a clickable repository link. When you enable position reporting, the position comment contains that URL. The QRV status remains separate.
+- ARM64, version code 8. Back up your settings and uninstall any earlier version before installing this differently signed APK.
+
 ## 1.6 · English edition · 2026-12-12
 
 - English radio controls, setup screens, audio settings, APRS notices, PTT guidance, accessibility labels and diagnostics.
 - Same radio layout, touch targets, reflector data and ARM64 libraries as 1.5.
-- Version code 7. A test build uses a different signing key from 1.4 and 1.5.
+- Version code 7. Uninstall 1.5 or 1.4 before installing 1.6 on the same device. Save your settings first. The signing key changed.
+- Version 1.6 was successfully tested on an Android phone.
 
 ## 1.5 · 2026-12-12
 

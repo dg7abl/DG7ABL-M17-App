@@ -529,7 +529,8 @@
 
     invoke-direct {v1, v0}, Lde/dg7abl/ptt/M17DashboardWindow$$ExternalSyntheticLambda1;-><init>(Landroid/webkit/WebView;)V
 
-    const-string v2, "Back"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s227()Ljava/lang/String;
+    move-result-object v2
 
     invoke-static {p2, p1, v2, v1}, Lde/dg7abl/ptt/M17DashboardWindow;->show$button(Landroid/widget/LinearLayout;Landroid/app/Activity;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
@@ -537,7 +538,8 @@
 
     invoke-direct {v1, v0}, Lde/dg7abl/ptt/M17DashboardWindow$$ExternalSyntheticLambda2;-><init>(Landroid/webkit/WebView;)V
 
-    const-string v2, "Reload"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s520()Ljava/lang/String;
+    move-result-object v2
 
     invoke-static {p2, p1, v2, v1}, Lde/dg7abl/ptt/M17DashboardWindow;->show$button(Landroid/widget/LinearLayout;Landroid/app/Activity;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 
@@ -545,7 +547,8 @@
 
     invoke-direct {v1, p0}, Lde/dg7abl/ptt/M17DashboardWindow$$ExternalSyntheticLambda3;-><init>(Lde/dg7abl/ptt/M17DashboardWindow$show$dialog$1;)V
 
-    const-string v2, "Close"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s59()Ljava/lang/String;
+    move-result-object v2
 
     invoke-static {p2, p1, v2, v1}, Lde/dg7abl/ptt/M17DashboardWindow;->show$button(Landroid/widget/LinearLayout;Landroid/app/Activity;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
 

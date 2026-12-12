@@ -365,7 +365,8 @@
     move-result-object p1
 
     .line 35
-    const-string p2, "Close"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s59()Ljava/lang/String;
+    move-result-object p2
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -375,7 +376,8 @@
 
     move-result-object p1
 
-    const-string p2, "Refresh"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s307()Ljava/lang/String;
+    move-result-object p2
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -472,14 +474,16 @@
 
     if-nez v1, :cond_1
 
-    const-string v1, "Loading connected stations\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s308()Ljava/lang/String;
+    move-result-object v1
 
     goto :goto_0
 
     :cond_1
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "Refreshing\u2026 \u00b7 last update "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s309()Ljava/lang/String;
+    move-result-object v3
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -523,7 +527,7 @@
 
     iget-object v2, p0, Lde/dg7abl/ptt/ConnectedDashboardDialog;->target:Lde/dg7abl/ptt/StationDashboard;
 
-    const-string v3, "DG7ABL-D-XMBE/1.6"
+    const-string v3, "DG7ABL-D-XMBE/1.7"
 
     new-instance v4, Lde/dg7abl/ptt/ConnectedDashboardDialog$$ExternalSyntheticLambda1;
 
@@ -678,7 +682,8 @@
 
     move-result-object v1
 
-    const-string v3, " connected stations \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s310()Ljava/lang/String;
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -688,7 +693,8 @@
 
     move-result-object v1
 
-    const-string v2, "\nRefreshes every 30 s while open"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s311()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -721,12 +727,14 @@
 
     if-nez v0, :cond_2
 
-    const-string v0, "Network error"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s312()Ljava/lang/String;
+    move-result-object v0
 
     :cond_2
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "Dashboard unavailable \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s313()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -739,7 +747,8 @@
     :cond_3
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v2, "Refresh failed \u00b7 showing data from "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s314()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -847,13 +856,15 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "Type"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s315()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v9, 0x2
 
     aput-object v2, v1, v9
 
-    const-string v2, "Duration"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s316()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v10, 0x3
 
@@ -1027,7 +1038,8 @@
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "No stations connected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s317()Ljava/lang/String;
+    move-result-object v3
 
     check-cast v3, Ljava/lang/CharSequence;
 

@@ -85,7 +85,8 @@
     :goto_0
     new-instance p3, Ljava/lang/StringBuilder;
 
-    const-string v0, "Overall microphone level: "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s47()Ljava/lang/String;
+    move-result-object v0
 
     invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

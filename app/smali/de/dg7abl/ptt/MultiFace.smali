@@ -215,7 +215,8 @@
     .line 28
     const-string v7, "SERVER"
 
-    const-string v2, "Server / reflector list"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s230()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x434f0000    # 207.0f
 
@@ -240,7 +241,8 @@
 
     const-string v7, "MENU"
 
-    const-string v2, "Menu"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s231()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x441f8000    # 638.0f
 
@@ -251,7 +253,8 @@
     .line 30
     const-string v7, "CONNECT"
 
-    const-string v2, "Connect / disconnect M17"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s149()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x434f0000    # 207.0f
 
@@ -268,7 +271,8 @@
     .line 31
     const-string v7, "APRS"
 
-    const-string v2, "Set up APRS"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s232()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x441f4000    # 637.0f
 
@@ -285,7 +289,8 @@
     .line 32
     const-string v7, "CONNECT"
 
-    const-string v2, "Green handset: connect / disconnect"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s233()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x434d0000    # 205.0f
 
@@ -298,7 +303,8 @@
     .line 33
     const-string v7, "QUIT"
 
-    const-string v2, "Red handset: exit app"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s234()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x44270000    # 668.0f
 
@@ -311,7 +317,8 @@
     .line 34
     const-string v7, "VOL+"
 
-    const-string v2, "Volume up"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s235()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x43dc8000    # 441.0f
 
@@ -326,7 +333,8 @@
     .line 35
     const-string v7, "PREV"
 
-    const-string v2, "Previous module"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s236()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x43c10000    # 386.0f
 
@@ -341,7 +349,8 @@
     .line 36
     const-string v7, "SERVER"
 
-    const-string v2, "Select module / reflector"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s237()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x43e68000    # 461.0f
 
@@ -356,7 +365,8 @@
     .line 37
     const-string v7, "NEXT"
 
-    const-string v2, "Next module"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s238()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x440fc000    # 575.0f
 
@@ -371,7 +381,8 @@
     .line 38
     const-string v7, "VOL-"
 
-    const-string v2, "Volume down"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s239()Ljava/lang/String;
+    move-result-object v2
 
     const v3, 0x43db8000    # 439.0f
 
@@ -394,7 +405,8 @@
 
     const/4 v0, 0x1
 
-    const-string v2, "2 Callsign"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s240()Ljava/lang/String;
+    move-result-object v2
 
     aput-object v2, v10, v0
 
@@ -424,13 +436,15 @@
 
     const/4 v0, 0x6
 
-    const-string v4, "7 Connect"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s241()Ljava/lang/String;
+    move-result-object v4
 
     aput-object v4, v10, v0
 
     const/4 v0, 0x7
 
-    const-string v4, "8 Mute"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s242()Ljava/lang/String;
+    move-result-object v4
 
     aput-object v4, v10, v0
 
@@ -442,19 +456,22 @@
 
     const/16 v0, 0x9
 
-    const-string v4, "Star: PTT settings"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s243()Ljava/lang/String;
+    move-result-object v4
 
     aput-object v4, v10, v0
 
     const/16 v0, 0xa
 
-    const-string v4, "0 Menu"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s244()Ljava/lang/String;
+    move-result-object v4
 
     aput-object v4, v10, v0
 
     const/16 v0, 0xb
 
-    const-string v4, "Hash: Info"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s245()Ljava/lang/String;
+    move-result-object v4
 
     aput-object v4, v10, v0
 
@@ -517,7 +534,8 @@
     .line 42
     const-string v7, "PTT"
 
-    const-string v2, "Hold PTT to transmit"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s246()Ljava/lang/String;
+    move-result-object v2
 
     const/high16 v3, 0x43810000    # 258.0f
 
@@ -1036,7 +1054,8 @@
     move-object v1, v0
 
     :cond_1
-    const-string v2, "off"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s247()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v3, 0x1
 
@@ -1050,7 +1069,8 @@
 
     if-ne v4, v3, :cond_2
 
-    const-string v4, "active"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s248()Ljava/lang/String;
+    move-result-object v4
 
     goto :goto_1
 
@@ -1068,7 +1088,8 @@
 
     move-result-object v4
 
-    const-string v5, "; connect / disconnect"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s249()Ljava/lang/String;
+    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1100,7 +1121,8 @@
 
     if-eqz p2, :cond_4
 
-    const-string v2, "on"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s250()Ljava/lang/String;
+    move-result-object v2
 
     :cond_4
     new-instance p2, Ljava/lang/StringBuilder;
@@ -1113,7 +1135,8 @@
 
     move-result-object p2
 
-    const-string v2, "; configure"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s251()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1152,12 +1175,14 @@
 
     if-ne p0, v3, :cond_6
 
-    const-string p0, "Transmitting. Release PTT to stop."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s252()Ljava/lang/String;
+    move-result-object p0
 
     goto :goto_3
 
     :cond_6
-    const-string p0, "Hold PTT to transmit"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s246()Ljava/lang/String;
+    move-result-object p0
 
     :goto_3
     check-cast p0, Ljava/lang/CharSequence;

@@ -169,7 +169,8 @@
     iput-object p2, p0, Lde/dg7abl/ptt/SosSpeech;->cache:Ljava/io/File;
 
     .line 25
-    const-string v0, "Loading speech engine\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s188()Ljava/lang/String;
+    move-result-object v0
 
     iput-object v0, p0, Lde/dg7abl/ptt/SosSpeech;->problem:Ljava/lang/String;
 
@@ -441,12 +442,14 @@
     if-eqz p1, :cond_1
 
     .line 35
-    const-string p1, "German offline female voice"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s189()Ljava/lang/String;
+    move-result-object p1
 
     goto :goto_1
 
     :cond_1
-    const-string p1, "Android speech synthesis unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s190()Ljava/lang/String;
+    move-result-object p1
 
     :goto_1
     iput-object p1, p0, Lde/dg7abl/ptt/SosSpeech;->problem:Ljava/lang/String;
@@ -463,7 +466,8 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "Speech synthesis timed out"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s191()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {p0, v0, v1}, Lde/dg7abl/ptt/SosSpeech;->fail(Lde/dg7abl/ptt/SosSpeech$Job;Ljava/lang/String;)V
 
@@ -759,7 +763,8 @@
     invoke-virtual {v0, p0}, Landroid/speech/tts/TextToSpeech;->setPitch(F)I
 
     .line 79
-    const-string p0, "This is a local audio preview."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s192()Ljava/lang/String;
+    move-result-object p0
 
     check-cast p0, Ljava/lang/CharSequence;
 
@@ -784,7 +789,8 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Could not start preview"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s193()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -931,7 +937,8 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string p0, "Selected voice unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s194()Ljava/lang/String;
+    move-result-object p0
 
     invoke-interface {p3, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1016,7 +1023,8 @@
 
     if-ne p1, v2, :cond_2
 
-    const-string p1, "Could not create voice file"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s195()Ljava/lang/String;
+    move-result-object p1
 
     invoke-direct {p0, v3, p1}, Lde/dg7abl/ptt/SosSpeech;->fail(Lde/dg7abl/ptt/SosSpeech$Job;Ljava/lang/String;)V
 
@@ -1028,7 +1036,8 @@
     move-object v8, p3
 
     .line 85
-    const-string p0, "Install a German offline voice first"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s196()Ljava/lang/String;
+    move-result-object p0
 
     invoke-interface {v8, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 

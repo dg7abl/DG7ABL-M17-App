@@ -936,7 +936,8 @@
     move-object/from16 v1, p0
 
     .line 42
-    const-string v2, "Disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s267()Ljava/lang/String;
+    move-result-object v2
 
     const/4 v3, 0x0
 
@@ -962,7 +963,8 @@
 
     move-result-object v6
 
-    const-string v7, " login in progress\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s492()Ljava/lang/String;
+    move-result-object v7
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1292,7 +1294,8 @@
 
     move-result-object v0
 
-    const-string v7, " connection lost"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s493()Ljava/lang/String;
+    move-result-object v7
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1332,7 +1335,8 @@
 
     move-result-object v0
 
-    const-string v8, " response from "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s494()Ljava/lang/String;
+    move-result-object v8
 
     invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1797,7 +1801,8 @@
 
     invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v14, "Connected \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s495()Ljava/lang/String;
+    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1807,7 +1812,8 @@
 
     move-result-object v12
 
-    const-string v13, " \u00b7 receive only (check D-STAR registration)"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s496()Ljava/lang/String;
+    move-result-object v13
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1831,7 +1837,8 @@
 
     invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v14, "Connected \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s495()Ljava/lang/String;
+    move-result-object v14
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1921,7 +1928,8 @@
 
     move-result-object v0
 
-    const-string v3, " is busy \u00b7 try again later"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s497()Ljava/lang/String;
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1954,7 +1962,8 @@
 
     move-result-object v0
 
-    const-string v3, " rejected login (check D-STAR registration)"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s498()Ljava/lang/String;
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2004,7 +2013,8 @@
 
     move-result-object v0
 
-    const-string v3, " disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s499()Ljava/lang/String;
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2395,7 +2405,8 @@
 
     move-result-object v0
 
-    const-string v2, " disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s499()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2431,7 +2442,8 @@
 
     move-result-object v0
 
-    const-string v2, " rejected login"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s500()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2739,7 +2751,8 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "Connected \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s495()Ljava/lang/String;
+    move-result-object v9
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2853,7 +2866,8 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "Connected \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s495()Ljava/lang/String;
+    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2939,7 +2953,8 @@
 
     move-result-object v0
 
-    const-string v2, " rejected login"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s500()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3071,7 +3086,8 @@
 
     move-result-object v0
 
-    const-string v2, " disconnected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s499()Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3578,7 +3594,8 @@
 
     move-result-object v0
 
-    const-string v3, " error \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s501()Ljava/lang/String;
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

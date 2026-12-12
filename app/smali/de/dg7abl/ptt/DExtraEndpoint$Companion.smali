@@ -604,7 +604,8 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter a module letter from A to Z"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s303()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -618,7 +619,8 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Reflector ID such as XLX271 or DCS001"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s304()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -632,7 +634,8 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter a UDP port from 1 to 65535"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s305()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -646,7 +649,8 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Enter a valid IP address or hostname"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s306()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

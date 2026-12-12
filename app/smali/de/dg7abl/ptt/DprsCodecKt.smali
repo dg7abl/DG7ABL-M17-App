@@ -128,12 +128,14 @@
 
     if-nez p3, :cond_1
 
-    const-string p3, "\u2014 own position fix missing"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s276()Ljava/lang/String;
+    move-result-object p3
 
     :cond_1
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "Distance to received position"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s277()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -166,7 +168,8 @@
 
     new-instance p3, Ljava/lang/StringBuilder;
 
-    const-string v1, "D-PRS comment\n"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s278()Ljava/lang/String;
+    move-result-object v1
 
     invoke-direct {p3, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

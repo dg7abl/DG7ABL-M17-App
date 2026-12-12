@@ -1,5 +1,5 @@
 version: 2.12.1
-apkFileName: DG7ABL-M17-App-Android-1.6-ARM64.apk
+apkFileName: DG7ABL-M17-App-Android-1.7-ARM64.apk
 doNotCompress:
 - arsc
 - dex

@@ -347,7 +347,8 @@
     const-string v10, " s"
 
     .line 0
-    const-string v3, "APRS: connecting to "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s204()Ljava/lang/String;
+    move-result-object v3
 
     .line 42
     iget-object v5, v0, Lde/dg7abl/ptt/AprsBeaconController;->epoch:Ljava/util/concurrent/atomic/AtomicInteger;
@@ -372,7 +373,8 @@
 
     if-eqz v5, :cond_1
 
-    const-string v3, "APRS: login rejected \u2013 check passcode and callsign"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s205()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, v11, v3}, Lde/dg7abl/ptt/AprsBeaconController;->configure$lambda$6$status(Lde/dg7abl/ptt/AprsBeaconController;ILjava/lang/String;)V
 
@@ -423,7 +425,8 @@
     if-nez v5, :cond_4
 
     .line 50
-    const-string v3, "APRS: location permission required"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s206()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, v11, v3}, Lde/dg7abl/ptt/AprsBeaconController;->configure$lambda$6$status(Lde/dg7abl/ptt/AprsBeaconController;ILjava/lang/String;)V
 
@@ -436,7 +439,8 @@
     if-nez v5, :cond_5
 
     .line 52
-    const-string v3, "APRS: waiting for internet\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s207()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, v11, v3}, Lde/dg7abl/ptt/AprsBeaconController;->configure$lambda$6$status(Lde/dg7abl/ptt/AprsBeaconController;ILjava/lang/String;)V
 
@@ -709,7 +713,8 @@
 
     move-result-object v3
 
-    const-string v4, ": next beacon in "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s208()Ljava/lang/String;
+    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -810,7 +815,8 @@
 
     move-result-object v3
 
-    const-string v4, ": position sent \u00b7 1-minute interval"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s209()Ljava/lang/String;
+    move-result-object v4
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -827,7 +833,8 @@
     .line 71
     :cond_10
     :goto_3
-    const-string v3, "APRS status active \u00b7 waiting for a fresh GPS fix (\u2264200 m)"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s210()Ljava/lang/String;
+    move-result-object v3
 
     invoke-static {v0, v11, v3}, Lde/dg7abl/ptt/AprsBeaconController;->configure$lambda$6$status(Lde/dg7abl/ptt/AprsBeaconController;ILjava/lang/String;)V
 
@@ -914,7 +921,8 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "APRS: connection lost \u00b7 retry in "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s211()Ljava/lang/String;
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -953,7 +961,8 @@
     invoke-virtual {v1}, Lde/dg7abl/ptt/AprsClient;->close()V
 
     :cond_14
-    const-string v1, "APRS: check passcode and callsign \u2013 no position sent"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s212()Ljava/lang/String;
+    move-result-object v1
 
     invoke-static {v0, v11, v1}, Lde/dg7abl/ptt/AprsBeaconController;->configure$lambda$6$status(Lde/dg7abl/ptt/AprsBeaconController;ILjava/lang/String;)V
 
@@ -1237,7 +1246,8 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/AprsBeaconController;->changed:Lkotlin/jvm/functions/Function1;
 
-    const-string v1, "APRS off \u00b7 position not transmitted"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s187()Ljava/lang/String;
+    move-result-object v1
 
     invoke-interface {v0, v1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 

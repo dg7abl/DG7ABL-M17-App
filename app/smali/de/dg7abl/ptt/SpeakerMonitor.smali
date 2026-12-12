@@ -298,7 +298,8 @@
 
     .line 28
     :cond_2
-    const-string p0, "Cannot select phone speaker"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s0()Ljava/lang/String;
+    move-result-object p0
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -335,7 +336,8 @@
     new-instance p0, Ljava/lang/IllegalStateException;
 
     .line 20
-    const-string p1, "Phone speaker unavailable"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s1()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -589,7 +591,8 @@
     goto :goto_0
 
     :cond_1
-    const-string p1, "Android rejected the phone speaker"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s2()Ljava/lang/String;
+    move-result-object p1
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -637,7 +640,8 @@
 
     if-nez p1, :cond_3
 
-    const-string p1, "Local playback failed"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s3()Ljava/lang/String;
+    move-result-object p1
 
     :cond_3
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;

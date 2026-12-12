@@ -142,7 +142,8 @@
 
     move-result-object p0
 
-    const-string p1, "Enable location on your phone."
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s228()Ljava/lang/String;
+    move-result-object p1
 
     invoke-interface {p0, v0, p1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -182,7 +183,8 @@
 
     const/4 p1, 0x0
 
-    const-string v0, "Finding current location\u2026"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s229()Ljava/lang/String;
+    move-result-object v0
 
     invoke-interface {p0, p1, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

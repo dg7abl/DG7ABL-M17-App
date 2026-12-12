@@ -119,7 +119,8 @@
 
     new-instance p2, Ljava/lang/StringBuilder;
 
-    const-string p3, "Dashboard unreachable \u00b7 "
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s519()Ljava/lang/String;
+    move-result-object p3
 
     invoke-direct {p2, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

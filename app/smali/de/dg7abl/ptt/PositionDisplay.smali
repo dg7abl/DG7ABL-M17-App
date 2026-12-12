@@ -144,7 +144,8 @@
 
     move-result-object p0
 
-    const-string p1, " m straight-line distance"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s531()Ljava/lang/String;
+    move-result-object p1
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -179,7 +180,8 @@
 
     move-result-object p0
 
-    const-string p1, "\u2248 %.1f km straight-line distance"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s532()Ljava/lang/String;
+    move-result-object p1
 
     invoke-static {p2, p1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 

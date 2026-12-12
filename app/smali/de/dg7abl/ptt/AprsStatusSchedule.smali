@@ -58,7 +58,8 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 61
-    const-string v0, "QRT - no D-STAR server connected"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s186()Ljava/lang/String;
+    move-result-object v0
 
     iput-object v0, p0, Lde/dg7abl/ptt/AprsStatusSchedule;->desired:Ljava/lang/String;
 

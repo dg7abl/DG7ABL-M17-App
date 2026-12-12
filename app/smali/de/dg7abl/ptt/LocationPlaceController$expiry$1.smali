@@ -134,7 +134,8 @@
 
     move-result-object v0
 
-    const-string v2, "Location text expired \u00b7 waiting for update"
+    invoke-static {}, Lde/dg7abl/ptt/Language;->s185()Ljava/lang/String;
+    move-result-object v2
 
     invoke-interface {v0, v1, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
