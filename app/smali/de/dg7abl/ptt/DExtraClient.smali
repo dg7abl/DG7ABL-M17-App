@@ -936,7 +936,7 @@
     move-object/from16 v1, p0
 
     .line 42
-    const-string v2, "Nicht verbunden"
+    const-string v2, "Disconnected"
 
     const/4 v3, 0x0
 
@@ -962,7 +962,7 @@
 
     move-result-object v6
 
-    const-string v7, "-Anmeldung l\u00e4uft \u2026"
+    const-string v7, " login in progress\u2026"
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1292,7 +1292,7 @@
 
     move-result-object v0
 
-    const-string v7, "-Verbindung verloren"
+    const-string v7, " connection lost"
 
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1332,7 +1332,7 @@
 
     move-result-object v0
 
-    const-string v8, "-Antwort von "
+    const-string v8, " response from "
 
     invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1797,7 +1797,7 @@
 
     invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v14, "Verbunden \u00b7 "
+    const-string v14, "Connected \u00b7 "
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1807,7 +1807,7 @@
 
     move-result-object v12
 
-    const-string v13, " \u00b7 Nur Empfang (D-STAR-Registrierung pr\u00fcfen)"
+    const-string v13, " \u00b7 receive only (check D-STAR registration)"
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1831,7 +1831,7 @@
 
     invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v14, "Verbunden \u00b7 "
+    const-string v14, "Connected \u00b7 "
 
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1921,7 +1921,7 @@
 
     move-result-object v0
 
-    const-string v3, " ist belegt \u00b7 sp\u00e4ter erneut versuchen"
+    const-string v3, " is busy \u00b7 try again later"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1954,7 +1954,7 @@
 
     move-result-object v0
 
-    const-string v3, " hat die Anmeldung abgelehnt (D-STAR-Registrierung pr\u00fcfen)"
+    const-string v3, " rejected login (check D-STAR registration)"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2004,7 +2004,7 @@
 
     move-result-object v0
 
-    const-string v3, " hat die Verbindung getrennt"
+    const-string v3, " disconnected"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2395,7 +2395,7 @@
 
     move-result-object v0
 
-    const-string v2, " hat die Verbindung getrennt"
+    const-string v2, " disconnected"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2431,7 +2431,7 @@
 
     move-result-object v0
 
-    const-string v2, " hat die Anmeldung abgelehnt"
+    const-string v2, " rejected login"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2739,7 +2739,7 @@
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "Verbunden \u00b7 "
+    const-string v9, "Connected \u00b7 "
 
     invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2853,7 +2853,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "Verbunden \u00b7 "
+    const-string v5, "Connected \u00b7 "
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2939,7 +2939,7 @@
 
     move-result-object v0
 
-    const-string v2, " hat die Anmeldung abgelehnt"
+    const-string v2, " rejected login"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3071,7 +3071,7 @@
 
     move-result-object v0
 
-    const-string v2, " hat die Verbindung getrennt"
+    const-string v2, " disconnected"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3578,7 +3578,7 @@
 
     move-result-object v0
 
-    const-string v3, "-Fehler \u00b7 "
+    const-string v3, " error \u00b7 "
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -561,7 +561,7 @@
 
     iget-object v4, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v6, "Ermittle neuen Ort \u2026"
+    const-string v6, "Finding new location\u2026"
 
     invoke-interface {v4, v8, v6}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -645,7 +645,7 @@
     .line 108
     iget-object v2, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v3, "Ortsname wird ermittelt \u2026"
+    const-string v3, "Looking up place name\u2026"
 
     invoke-interface {v2, v8, v3}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -742,7 +742,7 @@
 
     iget-object v0, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Ortsname aus oder nicht verf\u00fcgbar"
+    const-string v1, "Place name disabled or unavailable"
 
     invoke-interface {v0, v8, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -798,7 +798,7 @@
     .line 95
     iget-object v0, v0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Position zu ungenau \u00b7 keine Ortsdaten senden"
+    const-string v1, "Position too imprecise \u00b7 no place name"
 
     invoke-interface {v0, v8, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -897,7 +897,7 @@
 
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v0, "Ort nicht verf\u00fcgbar \u00b7 keine Ortsdaten senden"
+    const-string v0, "Location unavailable \u00b7 no place name"
 
     invoke-interface {p0, p1, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -997,7 +997,7 @@
 
     iget-object p2, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string p3, "Position ge\u00e4ndert \u00b7 Ort wird neu ermittelt \u2026"
+    const-string p3, "Position changed \u00b7 updating place name"
 
     invoke-interface {p2, p1, p3}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1152,7 +1152,7 @@
     goto :goto_4
 
     :cond_9
-    const-string p2, "Kein aktueller Ortsname \u00b7 keine Ortsdaten senden"
+    const-string p2, "No current place name \u00b7 no location sent"
 
     :goto_4
     invoke-interface {p0, p1, p2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -1374,7 +1374,7 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "Suche aktuellen Ort \u2026"
+    const-string v2, "Finding current location\u2026"
 
     const/4 v3, 0x0
 
@@ -1391,7 +1391,7 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "Standort am Handy einschalten."
+    const-string v2, "Enable location on your phone."
 
     invoke-interface {v0, v3, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1419,7 +1419,7 @@
 
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v2, "Kein Android-Ortsdienst verf\u00fcgbar; APRS-GPS bleibt m\u00f6glich."
+    const-string v2, "No Android geocoder available"
 
     invoke-interface {v0, v3, v2}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1471,7 +1471,7 @@
     .line 69
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v0, "Standortfreigabe erforderlich."
+    const-string v0, "Location permission required."
 
     invoke-interface {p0, v3, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1636,7 +1636,7 @@
     .line 81
     iget-object v0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Kein freigegebener Standortanbieter verf\u00fcgbar."
+    const-string v1, "No permitted location provider"
 
     invoke-interface {v0, v3, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1740,7 +1740,7 @@
     :goto_0
     iget-object p0, p0, Lde/dg7abl/ptt/LocationPlaceController;->changed:Lkotlin/jvm/functions/Function2;
 
-    const-string v1, "Aus \u00b7 Nur Ortsname, keine Koordinaten"
+    const-string v1, "Off \u00b7 place name only, no coordinates"
 
     invoke-interface {p0, v0, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

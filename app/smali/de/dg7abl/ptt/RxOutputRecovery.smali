@@ -217,7 +217,7 @@
     :cond_1
     new-instance v1, Ljava/lang/IllegalStateException;
 
-    const-string v2, "Wiedergabe unerwartet beendet"
+    const-string v2, "Playback stopped unexpectedly"
 
     invoke-direct {v1, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

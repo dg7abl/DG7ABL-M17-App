@@ -256,7 +256,7 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Lautsprecher-Ausgabe fehlgeschlagen"
+    const-string p1, "Speaker output failed"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -349,7 +349,7 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Lautsprecher kommt nicht nach"
+    const-string p1, "Speaker cannot keep up"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

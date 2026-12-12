@@ -215,7 +215,7 @@
     .line 28
     const-string v7, "SERVER"
 
-    const-string v2, "Server / Reflektorliste"
+    const-string v2, "Server / reflector list"
 
     const/high16 v3, 0x434f0000    # 207.0f
 
@@ -240,7 +240,7 @@
 
     const-string v7, "MENU"
 
-    const-string v2, "Men\u00fc"
+    const-string v2, "Menu"
 
     const v3, 0x441f8000    # 638.0f
 
@@ -251,7 +251,7 @@
     .line 30
     const-string v7, "CONNECT"
 
-    const-string v2, "M17 verbinden / trennen"
+    const-string v2, "Connect / disconnect M17"
 
     const/high16 v3, 0x434f0000    # 207.0f
 
@@ -268,7 +268,7 @@
     .line 31
     const-string v7, "APRS"
 
-    const-string v2, "APRS einrichten"
+    const-string v2, "Set up APRS"
 
     const v3, 0x441f4000    # 637.0f
 
@@ -285,7 +285,7 @@
     .line 32
     const-string v7, "CONNECT"
 
-    const-string v2, "Gr\u00fcner H\u00f6rer: verbinden / trennen"
+    const-string v2, "Green handset: connect / disconnect"
 
     const/high16 v3, 0x434d0000    # 205.0f
 
@@ -298,7 +298,7 @@
     .line 33
     const-string v7, "QUIT"
 
-    const-string v2, "Roter H\u00f6rer: App vollst\u00e4ndig beenden"
+    const-string v2, "Red handset: exit app"
 
     const/high16 v3, 0x44270000    # 668.0f
 
@@ -311,7 +311,7 @@
     .line 34
     const-string v7, "VOL+"
 
-    const-string v2, "Lauter"
+    const-string v2, "Volume up"
 
     const v3, 0x43dc8000    # 441.0f
 
@@ -326,7 +326,7 @@
     .line 35
     const-string v7, "PREV"
 
-    const-string v2, "Vorheriges Modul"
+    const-string v2, "Previous module"
 
     const/high16 v3, 0x43c10000    # 386.0f
 
@@ -341,7 +341,7 @@
     .line 36
     const-string v7, "SERVER"
 
-    const-string v2, "Modul / Reflektor einstellen"
+    const-string v2, "Select module / reflector"
 
     const v3, 0x43e68000    # 461.0f
 
@@ -356,7 +356,7 @@
     .line 37
     const-string v7, "NEXT"
 
-    const-string v2, "N\u00e4chstes Modul"
+    const-string v2, "Next module"
 
     const v3, 0x440fc000    # 575.0f
 
@@ -371,7 +371,7 @@
     .line 38
     const-string v7, "VOL-"
 
-    const-string v2, "Leiser"
+    const-string v2, "Volume down"
 
     const v3, 0x43db8000    # 439.0f
 
@@ -394,7 +394,7 @@
 
     const/4 v0, 0x1
 
-    const-string v2, "2 Rufzeichen"
+    const-string v2, "2 Callsign"
 
     aput-object v2, v10, v0
 
@@ -424,13 +424,13 @@
 
     const/4 v0, 0x6
 
-    const-string v4, "7 Verbinden"
+    const-string v4, "7 Connect"
 
     aput-object v4, v10, v0
 
     const/4 v0, 0x7
 
-    const-string v4, "8 Stumm"
+    const-string v4, "8 Mute"
 
     aput-object v4, v10, v0
 
@@ -442,19 +442,19 @@
 
     const/16 v0, 0x9
 
-    const-string v4, "Stern PTT-Einstellungen"
+    const-string v4, "Star: PTT settings"
 
     aput-object v4, v10, v0
 
     const/16 v0, 0xa
 
-    const-string v4, "0 Men\u00fc"
+    const-string v4, "0 Menu"
 
     aput-object v4, v10, v0
 
     const/16 v0, 0xb
 
-    const-string v4, "Raute Info"
+    const-string v4, "Hash: Info"
 
     aput-object v4, v10, v0
 
@@ -517,7 +517,7 @@
     .line 42
     const-string v7, "PTT"
 
-    const-string v2, "PTT halten zum Senden"
+    const-string v2, "Hold PTT to transmit"
 
     const/high16 v3, 0x43810000    # 258.0f
 
@@ -1068,7 +1068,7 @@
 
     move-result-object v4
 
-    const-string v5, "; verbinden / trennen"
+    const-string v5, "; connect / disconnect"
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1113,7 +1113,7 @@
 
     move-result-object p2
 
-    const-string v2, "; konfigurieren"
+    const-string v2, "; configure"
 
     invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1152,12 +1152,12 @@
 
     if-ne p0, v3, :cond_6
 
-    const-string p0, "PTT sendet; loslassen zum Beenden"
+    const-string p0, "Transmitting. Release PTT to stop."
 
     goto :goto_3
 
     :cond_6
-    const-string p0, "PTT halten zum Senden"
+    const-string p0, "Hold PTT to transmit"
 
     :goto_3
     check-cast p0, Ljava/lang/CharSequence;

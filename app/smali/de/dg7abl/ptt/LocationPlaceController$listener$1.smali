@@ -142,7 +142,7 @@
 
     move-result-object p0
 
-    const-string p1, "Standort am Handy einschalten."
+    const-string p1, "Enable location on your phone."
 
     invoke-interface {p0, v0, p1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -182,7 +182,7 @@
 
     const/4 p1, 0x0
 
-    const-string v0, "Suche aktuellen Ort \u2026"
+    const-string v0, "Finding current location\u2026"
 
     invoke-interface {p0, p1, v0}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

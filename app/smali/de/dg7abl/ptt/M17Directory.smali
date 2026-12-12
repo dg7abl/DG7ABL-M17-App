@@ -97,7 +97,7 @@
     sput-object v0, Lde/dg7abl/ptt/M17Directory;->INSTANCE:Lde/dg7abl/ptt/M17Directory;
 
     .line 14
-    const-string v0, "Mitgelieferte / zuletzt gespeicherte Liste"
+    const-string v0, "Bundled / last saved list"
 
     sput-object v0, Lde/dg7abl/ptt/M17Directory;->status:Ljava/lang/String;
 
@@ -418,7 +418,7 @@
     goto :goto_0
 
     :cond_0
-    const-string p0, "Liste zu gro\u00df"
+    const-string p0, "List too large"
 
     new-instance v1, Ljava/lang/IllegalArgumentException;
 
@@ -511,7 +511,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "DVRef-Liste aktualisiert: "
+    const-string v1, "DVRef list updated: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -521,7 +521,7 @@
 
     move-result-object p0
 
-    const-string v0, " Reflektoren"
+    const-string v0, " reflectors"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -552,7 +552,7 @@
 
     .line 33
     :cond_2
-    const-string p0, "Ung\u00fcltige Reflektorliste"
+    const-string p0, "Invalid reflector list"
 
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -636,7 +636,7 @@
     :catch_2
     :goto_1
     :try_start_9
-    const-string p0, "Offline / Update fehlgeschlagen: gespeicherte Liste bleibt verf\u00fcgbar"
+    const-string p0, "Offline / update failed"
 
     sput-object p0, Lde/dg7abl/ptt/M17Directory;->status:Ljava/lang/String;
     :try_end_9

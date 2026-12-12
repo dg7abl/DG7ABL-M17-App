@@ -196,7 +196,7 @@
     invoke-virtual {p0, v0}, Lde/dg7abl/ptt/VolumeKnob;->setKeyProgressIncrement(I)V
 
     .line 52
-    const-string p1, "Empfangslautst\u00e4rke"
+    const-string p1, "Receive volume"
 
     check-cast p1, Ljava/lang/CharSequence;
 
@@ -1651,12 +1651,12 @@
     if-eqz p1, :cond_0
 
     .line 29
-    const-string p1, "Empfangslautst\u00e4rke, stumm"
+    const-string p1, "Receive volume, muted"
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "Empfangslautst\u00e4rke"
+    const-string p1, "Receive volume"
 
     :goto_0
     check-cast p1, Ljava/lang/CharSequence;

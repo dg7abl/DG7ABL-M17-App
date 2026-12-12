@@ -1114,7 +1114,7 @@
     return-void
 
     :cond_f
-    const-string v1, "Zuerst verbinden und Audio freigeben."
+    const-string v1, "Connect first and grant audio access."
 
     invoke-direct {p0, v1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -1327,7 +1327,7 @@
 
     const-string v6, "aprsCall"
 
-    const-string v7, "Eigenes APRS-Rufzeichen mit SSID"
+    const-string v7, "Your APRS callsign with SSID"
 
     const/4 v8, 0x0
 
@@ -1345,7 +1345,7 @@
 
     const-string v7, "pass"
 
-    const-string v8, "Eigener APRS-IS-Passcode"
+    const-string v8, "Your APRS-IS passcode"
 
     const-string v9, "password"
 
@@ -1363,7 +1363,7 @@
 
     const-string v8, "aprs"
 
-    const-string v9, "Position alle 60 Sekunden \u00f6ffentlich senden"
+    const-string v9, "Share your position publicly every 60 seconds"
 
     const-string v10, "bool"
 
@@ -1383,7 +1383,7 @@
 
     const/4 v8, 0x0
 
-    const-string v1, "APRS \u00b7 \u00f6ffentliche Standortsendung"
+    const-string v1, "APRS \u00b7 public location sharing"
 
     const/4 v3, 0x0
 
@@ -1542,7 +1542,7 @@
 
     invoke-virtual {v0, v7, v8, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    const-string v7, "Audioeingang"
+    const-string v7, "Audio input"
 
     const-string v8, "inputDevice"
 
@@ -1564,7 +1564,7 @@
 
     new-instance v11, Ljava/lang/StringBuilder;
 
-    const-string v12, "Audioausgang: immer eingebauter Au\u00dfenlautsprecher\n"
+    const-string v12, "Audio output: built-in loudspeaker only\n"
 
     invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1592,7 +1592,7 @@
 
     invoke-direct {v8, v4}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
 
-    const-string v11, "Andere Medien bei RX/PTT absenken (Audiofokus)"
+    const-string v11, "Lower other media during RX/PTT (audio focus)"
 
     check-cast v11, Ljava/lang/CharSequence;
 
@@ -1618,7 +1618,7 @@
 
     invoke-direct {v11, v4}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
 
-    const-string v12, "Lokale Connect-/PTT-/RX-Signalt\u00f6ne"
+    const-string v12, "Local connection, PTT and RX tones"
 
     check-cast v12, Ljava/lang/CharSequence;
 
@@ -1696,7 +1696,7 @@
 
     new-instance v13, Ljava/lang/StringBuilder;
 
-    const-string v14, "Gesamt-Mikrofonpegel: "
+    const-string v14, "Overall microphone level: "
 
     invoke-direct {v13, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1789,7 +1789,7 @@
 
     move-result-object v9
 
-    const-string v15, " Tiefen"
+    const-string v15, " Bass"
 
     invoke-virtual {v14, v15}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1815,7 +1815,7 @@
 
     move-result-object v9
 
-    const-string v15, " Mitten"
+    const-string v15, " Midrange"
 
     invoke-virtual {v14, v15}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1841,7 +1841,7 @@
 
     move-result-object v9
 
-    const-string v12, " H\u00f6hen"
+    const-string v12, " Treble"
 
     invoke-virtual {v14, v12}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1858,7 +1858,7 @@
 
     invoke-direct {v6, v4}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
 
-    const-string v9, "Lokaler PTT-Endton / Roger-Beep"
+    const-string v9, "Local end-of-transmission tone / roger beep"
 
     check-cast v9, Ljava/lang/CharSequence;
 
@@ -1885,7 +1885,7 @@
 
     invoke-direct {v5, v4}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v9, "Audio \u00b7 im Betrieb \u00e4nderbar"
+    const-string v9, "Audio \u00b7 adjustable while connected"
 
     check-cast v9, Ljava/lang/CharSequence;
 
@@ -1907,7 +1907,7 @@
 
     move-result-object v9
 
-    const-string v0, "Speichern"
+    const-string v0, "Save"
 
     move-object v12, v0
 
@@ -1933,7 +1933,7 @@
 
     move-result-object v0
 
-    const-string v2, "Abbrechen"
+    const-string v2, "Cancel"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -2153,7 +2153,7 @@
 
     if-nez p1, :cond_2
 
-    const-string p1, "Audio pr\u00fcfen"
+    const-string p1, "Check audio"
 
     :cond_2
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -2281,7 +2281,7 @@
     if-nez v3, :cond_1
 
     :cond_0
-    const-string v3, "System-Standardger\u00e4t"
+    const-string v3, "System default device"
 
     .line 241
     :cond_1
@@ -2685,7 +2685,7 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "Changelog \u00b7 gesamter Projektverlauf"
+    const-string v3, "Changelog \u00b7 project history"
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -2707,7 +2707,7 @@
 
     move-result-object p0
 
-    const-string v0, "Schlie\u00dfen"
+    const-string v0, "Close"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -2775,7 +2775,7 @@
 
     if-eqz v7, :cond_1
 
-    const-string p1, "W\u00e4hrend PTT kein TG-/Reflektorwechsel."
+    const-string p1, "Release PTT before changing talkgroups or reflectors."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -2899,7 +2899,7 @@
 
     if-nez v2, :cond_4
 
-    const-string p1, "Keine Reflektoren in der Hostliste."
+    const-string p1, "No reflectors in the host list."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -3137,7 +3137,7 @@
 
     .line 75
     :pswitch_5
-    const-string p1, "YSF: DE-Funkfreunde ist der einzige eingerichtete Reflektor."
+    const-string p1, "YSF: DE-Funkfreunde is the only configured reflector."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -3255,7 +3255,7 @@
 
     if-nez p1, :cond_b
 
-    const-string p1, "Kanalwechsel pr\u00fcfen"
+    const-string p1, "Check channel selection"
 
     :cond_b
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -3525,7 +3525,7 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "Kanalwechsel fehlgeschlagen"
+    const-string p1, "Channel change failed"
 
     :cond_0
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -3686,7 +3686,7 @@
 
     if-eqz v0, :cond_1
 
-    const-string p1, "Der Funkdienst wird noch beendet. Bitte kurz warten."
+    const-string p1, "The radio service is shutting down. Please wait."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -3824,7 +3824,7 @@
 
     if-nez p1, :cond_4
 
-    const-string p1, "Verbindung konnte nicht gestartet werden"
+    const-string p1, "Unable to start connection"
 
     :cond_4
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -3866,7 +3866,7 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "F\u00fcr "
+    const-string v2, "For "
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -3874,7 +3874,7 @@
 
     move-result-object v0
 
-    const-string v1, " ist keine Dashboard-Adresse ver\u00f6ffentlicht. Der Funkserver und seine Dashboard-Webseite k\u00f6nnen unterschiedliche Adressen haben."
+    const-string v1, " there is no published dashboard URL. The radio server and dashboard may have different addresses."
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3931,7 +3931,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Internationale Rufzeichenliste"
+    const-string v1, "International callsign directory"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -3939,7 +3939,7 @@
 
     move-result-object v0
 
-    const-string v1, "Die \u00f6ffentliche RadioID-CSV herunterladen? Es werden keine pers\u00f6nlichen Zugangsdaten \u00fcbertragen."
+    const-string v1, "Download the public RadioID CSV? No personal credentials will be sent."
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -3947,7 +3947,7 @@
 
     move-result-object v0
 
-    const-string v1, "Herunterladen"
+    const-string v1, "Download"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -3959,7 +3959,7 @@
 
     move-result-object p0
 
-    const-string v0, "Abbrechen"
+    const-string v0, "Cancel"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -4232,7 +4232,7 @@
     .locals 1
 
     .line 168
-    const-string v0, "Rufzeichenliste aktualisiert."
+    const-string v0, "Callsign directory updated."
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -4249,7 +4249,7 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Download fehlgeschlagen: "
+    const-string v1, "Download failed: "
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -4373,7 +4373,7 @@
 
     if-nez p1, :cond_0
 
-    const-string p1, "Trennen fehlgeschlagen"
+    const-string p1, "Disconnect failed"
 
     :cond_0
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -4497,7 +4497,7 @@
 
     move-result-object v12
 
-    const-string v13, "\n\nApp-Name im Positionskommentar; QRV separat als APRS-Status."
+    const-string v13, "\n\nThe position comment contains the app name. QRV is sent separately as APRS status."
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4873,7 +4873,7 @@
 
     move-result-object v0
 
-    const-string v2, "Speichern"
+    const-string v2, "Save"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -4883,12 +4883,12 @@
 
     if-eqz v5, :cond_f
 
-    const-string v2, "\u00dcberspringen"
+    const-string v2, "Skip"
 
     goto :goto_8
 
     :cond_f
-    const-string v2, "Abbrechen"
+    const-string v2, "Cancel"
 
     :goto_8
     check-cast v2, Ljava/lang/CharSequence;
@@ -4903,7 +4903,7 @@
 
     if-eqz p4, :cond_10
 
-    const-string v2, "TG-Server suchen"
+    const-string v2, "Find TG server"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -4912,7 +4912,7 @@
     :cond_10
     if-eqz p5, :cond_11
 
-    const-string v2, "Reflektorliste"
+    const-string v2, "Reflector list"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -4927,7 +4927,7 @@
 
     if-eqz v2, :cond_12
 
-    const-string v2, "DVRef-Liste"
+    const-string v2, "DVRef list"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -5487,7 +5487,7 @@
     goto :goto_4
 
     :cond_9
-    const-string p1, "Eigene ID, TG und Reflektor eingeben."
+    const-string p1, "Enter your ID, talkgroup and reflector."
 
     new-instance p2, Ljava/lang/IllegalArgumentException;
 
@@ -5553,7 +5553,7 @@
 
     if-nez p1, :cond_c
 
-    const-string p1, "Eingaben pr\u00fcfen"
+    const-string p1, "Check your settings"
 
     :cond_c
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -5592,7 +5592,7 @@
 
     if-eqz v1, :cond_0
 
-    const-string p1, "Keine gespeicherte Liste. Server manuell eingeben."
+    const-string p1, "No saved list. Enter the server manually."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -5617,7 +5617,7 @@
 
     move-result-object v0
 
-    const-string v2, " Reflektoren"
+    const-string v2, " reflectors"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5746,7 +5746,7 @@
 
     move-result-object p1
 
-    const-string p2, "Quelle / Stand"
+    const-string p2, "Source / last updated"
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -5758,7 +5758,7 @@
 
     move-result-object p0
 
-    const-string p1, "Abbrechen"
+    const-string p1, "Cancel"
 
     check-cast p1, Ljava/lang/CharSequence;
 
@@ -5858,7 +5858,7 @@
 
     new-instance p2, Ljava/lang/StringBuilder;
 
-    const-string v0, "Reflektordaten: DVRef \u00b7 dvref.com \u00b7 CC BY 4.0; Export: M17 Project\n"
+    const-string v0, "Reflector data: DVRef \u00b7 dvref.com \u00b7 CC BY 4.0. Export: M17 Project\n"
 
     invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -6013,7 +6013,7 @@
 
     move-result-object v1
 
-    const-string v3, " Reflektoren"
+    const-string v3, " reflectors"
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6039,7 +6039,7 @@
 
     move-result-object p1
 
-    const-string p2, "Abbrechen"
+    const-string p2, "Cancel"
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -6060,7 +6060,7 @@
     goto :goto_1
 
     :cond_2
-    const-string p1, "Reflektorliste ist leer. Manuelle Eingabe bleibt m\u00f6glich."
+    const-string p1, "The reflector list is empty. You can still enter a server manually."
 
     new-instance p2, Ljava/lang/IllegalArgumentException;
 
@@ -6100,7 +6100,7 @@
 
     if-nez p1, :cond_3
 
-    const-string p1, "Reflektorliste pr\u00fcfen"
+    const-string p1, "Check reflector list"
 
     :cond_3
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -6288,7 +6288,7 @@
     goto :goto_0
 
     :cond_0
-    const-string p1, "TG nicht in der Hostliste; Server manuell eintragen."
+    const-string p1, "TG missing from host list. Enter the server manually."
 
     new-instance p2, Ljava/lang/IllegalArgumentException;
 
@@ -6328,7 +6328,7 @@
 
     if-nez p1, :cond_1
 
-    const-string p1, "Hostliste pr\u00fcfen"
+    const-string p1, "Check host list"
 
     :cond_1
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -6394,7 +6394,7 @@
 
     if-ne v4, v5, :cond_1
 
-    const-string v1, "Diesen Modus vor \u00c4nderungen bitte trennen. Audio und GPS k\u00f6nnen im Betrieb ge\u00e4ndert werden."
+    const-string v1, "Disconnect this mode before making changes. Audio and GPS can be adjusted while connected."
 
     invoke-direct {v0, v1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -6431,7 +6431,7 @@
 
     const-string v14, "svxCall"
 
-    const-string v15, "Zugewiesene FM-Funknetz-Kennung (CALL-HS)"
+    const-string v15, "Assigned FM network ID (CALL-HS)"
 
     const/16 v16, 0x0
 
@@ -6449,7 +6449,7 @@
 
     const-string v15, "svxPass"
 
-    const-string v16, "Eigener AUTH_KEY"
+    const-string v16, "Your AUTH_KEY"
 
     const-string v17, "password"
 
@@ -6467,7 +6467,7 @@
 
     const-string v16, "svxDomain"
 
-    const-string v17, "DNS-SRV-Domain"
+    const-string v17, "DNS SRV domain"
 
     const/16 v19, 0x0
 
@@ -6483,7 +6483,7 @@
 
     const-string v17, "svxManual"
 
-    const-string v18, "Manuellen Server statt DNS-SRV verwenden"
+    const-string v18, "Use a manual server instead of DNS SRV"
 
     const-string v19, "bool"
 
@@ -6501,7 +6501,7 @@
 
     const-string v18, "svxHost"
 
-    const-string v19, "Manueller Server"
+    const-string v19, "Manual server"
 
     const/16 v21, 0x0
 
@@ -6517,7 +6517,7 @@
 
     const-string v19, "svxPort"
 
-    const-string v20, "TCP- und UDP-Port"
+    const-string v20, "TCP and UDP port"
 
     const-string v21, "int"
 
@@ -6553,7 +6553,7 @@
 
     const-string v21, "svxTgs"
 
-    const-string v22, "TG-Liste f\u00fcr Pfeile, mit Komma"
+    const-string v22, "Comma-separated TG list for arrow keys"
 
     const/16 v24, 0x0
 
@@ -6579,7 +6579,7 @@
 
     const-string v14, "p25Id"
 
-    const-string v15, "Eigene P25 / Radio-ID (24 Bit)"
+    const-string v15, "Your P25 / Radio ID (24-bit)"
 
     const-string v16, "id"
 
@@ -6597,7 +6597,7 @@
 
     const-string v15, "p25Tg"
 
-    const-string v16, "Ziel-Talkgroup"
+    const-string v16, "Target talkgroup"
 
     const-string v17, "id"
 
@@ -6615,7 +6615,7 @@
 
     const-string v16, "p25Host"
 
-    const-string v17, "Reflektorhost"
+    const-string v17, "Reflector host"
 
     const/16 v19, 0x0
 
@@ -6631,7 +6631,7 @@
 
     const-string v17, "p25Port"
 
-    const-string v18, "UDP-Port des Reflektors"
+    const-string v18, "Reflector UDP port"
 
     const-string v19, "int"
 
@@ -6659,7 +6659,7 @@
 
     const-string v14, "tetraHost"
 
-    const-string v15, "Brew-Server"
+    const-string v15, "Brew server"
 
     const/16 v16, 0x0
 
@@ -6677,7 +6677,7 @@
 
     const-string v15, "tetraPort"
 
-    const-string v16, "TLS-Port"
+    const-string v16, "TLS port"
 
     const-string v17, "int"
 
@@ -6695,7 +6695,7 @@
 
     const-string v16, "tetraUser"
 
-    const-string v17, "Brew-Anmelde-ID / RadioID mit SSID"
+    const-string v17, "Brew login ID / RadioID with SSID"
 
     const-string v18, "id"
 
@@ -6713,7 +6713,7 @@
 
     const-string v17, "tetraId"
 
-    const-string v18, "Eigene ISSI / RadioID"
+    const-string v18, "Your ISSI / RadioID"
 
     const-string v19, "id"
 
@@ -6731,7 +6731,7 @@
 
     const-string v18, "tetraPass"
 
-    const-string v19, "Eigenes Hotspot-Security-Passwort"
+    const-string v19, "Your hotspot security password"
 
     const-string v20, "password"
 
@@ -6767,7 +6767,7 @@
 
     const-string v20, "tetraTgs"
 
-    const-string v21, "TG-Liste f\u00fcr Pfeile, mit Komma"
+    const-string v21, "Comma-separated TG list for arrow keys"
 
     const/16 v23, 0x0
 
@@ -6793,7 +6793,7 @@
 
     const-string v14, "zelloUser"
 
-    const-string v15, "Eigenes Zello-Konto"
+    const-string v15, "Your Zello account"
 
     const/16 v16, 0x0
 
@@ -6811,7 +6811,7 @@
 
     const-string v15, "zelloPass"
 
-    const-string v16, "Zello-Passwort"
+    const-string v16, "Zello password"
 
     const-string v17, "password"
 
@@ -6829,7 +6829,7 @@
 
     const-string v16, "zelloToken"
 
-    const-string v17, "Eigener g\u00fcltiger Channel-API-Token"
+    const-string v17, "Your valid Channel API token"
 
     const-string v18, "password"
 
@@ -6847,7 +6847,7 @@
 
     const-string v17, "zelloChannel"
 
-    const-string v18, "Kanal: Funk G\u00f6ttingen / Gross-Ellershausen"
+    const-string v18, "Channel: Funk G\u00f6ttingen / Gross-Ellershausen"
 
     const/16 v20, 0x0
 
@@ -6873,7 +6873,7 @@
 
     const-string v14, "nxdnId"
 
-    const-string v15, "Eigene NXDN-ID"
+    const-string v15, "Your NXDN ID"
 
     const-string v16, "int"
 
@@ -6909,7 +6909,7 @@
 
     const-string v16, "nxdnHost"
 
-    const-string v17, "Reflektorhost \u00b7 \u00fcber TG zuordnen"
+    const-string v17, "Reflector host \u00b7 assign by TG"
 
     const/16 v19, 0x0
 
@@ -6925,7 +6925,7 @@
 
     const-string v17, "nxdnPort"
 
-    const-string v18, "UDP-Port"
+    const-string v18, "UDP port"
 
     const-string v19, "int"
 
@@ -6971,7 +6971,7 @@
 
     const-string v14, "m17Name"
 
-    const-string v15, "M17-Reflektorname"
+    const-string v15, "M17 reflector name"
 
     const/16 v16, 0x0
 
@@ -7005,7 +7005,7 @@
 
     const-string v16, "m17Port"
 
-    const-string v17, "UDP-Port"
+    const-string v17, "UDP port"
 
     const-string v18, "int"
 
@@ -7023,7 +7023,7 @@
 
     const-string v17, "m17Module"
 
-    const-string v18, "Modul A\u2013Z"
+    const-string v18, "Module A\u2013Z"
 
     const-string v19, "module"
 
@@ -7059,7 +7059,7 @@
 
     const-string v19, "m17Rate1600"
 
-    const-string v20, "1600 bit/s statt 3200 bit/s senden"
+    const-string v20, "Transmit at 1600 instead of 3200 bit/s"
 
     const-string v21, "bool"
 
@@ -7077,7 +7077,7 @@
 
     const-string v20, "m17Neural"
 
-    const-string v21, "FARGAN f\u00fcr RX3200 \u00b7 nach Neuverbinden"
+    const-string v21, "FARGAN for RX3200 \u00b7 reconnect to apply"
 
     const-string v22, "bool"
 
@@ -7113,7 +7113,7 @@
 
     const-string v14, "dmrId"
 
-    const-string v15, "Eigene DMR-ID"
+    const-string v15, "Your DMR ID"
 
     const-string v16, "id"
 
@@ -7131,7 +7131,7 @@
 
     const-string v15, "dmrSsid"
 
-    const-string v16, "Eindeutige Hotspot-SSID (0\u201399)"
+    const-string v16, "Unique hotspot SSID (0\u201399)"
 
     const-string v17, "int"
 
@@ -7149,7 +7149,7 @@
 
     const-string v16, "dmrPass"
 
-    const-string v17, "Eigenes BrandMeister Hotspot-Security-Passwort"
+    const-string v17, "Your BrandMeister hotspot security password"
 
     const-string v18, "password"
 
@@ -7167,7 +7167,7 @@
 
     const-string v17, "dmrHost"
 
-    const-string v18, "BrandMeister-Server"
+    const-string v18, "BrandMeister server"
 
     const/16 v20, 0x0
 
@@ -7183,7 +7183,7 @@
 
     const-string v18, "dmrPort"
 
-    const-string v19, "UDP-Port"
+    const-string v19, "UDP port"
 
     const-string v20, "int"
 
@@ -7275,7 +7275,7 @@
 
     const-string v9, "server"
 
-    const-string v13, "D-STAR-Reflektor"
+    const-string v13, "D-STAR reflector"
 
     invoke-direct {v7, v9, v13, v6, v8}, Lde/dg7abl/ptt/MultiActivity$F;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 
@@ -7301,7 +7301,7 @@
 
     move-result-object v0
 
-    const-string v1, "DE-Funkfreunde \u00b7 26271 \u00b7 #26271\nDN/VD2 \u00b7 AMBE+2\nFestes Ziel wie in der Desktop-Ausgabe."
+    const-string v1, "DE-Funkfreunde \u00b7 26271 \u00b7 #26271\nDN/VD2 \u00b7 AMBE+2\nFixed destination as in the desktop edition."
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -7309,7 +7309,7 @@
 
     move-result-object v0
 
-    const-string v1, "Weiter"
+    const-string v1, "Next"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -7321,7 +7321,7 @@
 
     move-result-object v0
 
-    const-string v1, "Schlie\u00dfen"
+    const-string v1, "Close"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -7457,7 +7457,7 @@
 
     const-string v2, "tx0"
 
-    const-string v3, "TX Tiefen \u221212\u202612"
+    const-string v3, "TX bass \u221212\u202612"
 
     const-string v4, "int"
 
@@ -7477,7 +7477,7 @@
 
     const-string v4, "tx1"
 
-    const-string v5, "TX Mitten \u221212\u202612"
+    const-string v5, "TX midrange \u221212\u202612"
 
     const-string v6, "int"
 
@@ -7495,7 +7495,7 @@
 
     const-string v5, "tx2"
 
-    const-string v6, "TX H\u00f6hen \u221212\u202612"
+    const-string v6, "TX treble \u221212\u202612"
 
     const-string v7, "int"
 
@@ -7515,7 +7515,7 @@
 
     const-string v6, "rx0"
 
-    const-string v7, "RX Tiefen \u221212\u202612"
+    const-string v7, "RX bass \u221212\u202612"
 
     const-string v8, "int"
 
@@ -7535,7 +7535,7 @@
 
     const-string v7, "rx1"
 
-    const-string v8, "RX Mitten \u221212\u202612"
+    const-string v8, "RX midrange \u221212\u202612"
 
     const-string v9, "int"
 
@@ -7555,7 +7555,7 @@
 
     const-string v8, "rx2"
 
-    const-string v9, "RX H\u00f6hen \u221212\u202612"
+    const-string v9, "RX treble \u221212\u202612"
 
     const-string v10, "int"
 
@@ -7575,7 +7575,7 @@
 
     const/16 v16, 0x0
 
-    const-string v9, "TX-/RX-Klangregelung \u00b7 dB"
+    const-string v9, "TX/RX tone controls \u00b7 dB"
 
     const/4 v12, 0x0
 
@@ -7671,7 +7671,7 @@
 
     const-string v2, "call"
 
-    const-string v3, "Eigenes Rufzeichen"
+    const-string v3, "Your callsign"
 
     const/4 v4, 0x0
 
@@ -7691,7 +7691,7 @@
 
     const-string v4, "qth"
 
-    const-string v5, "QTH / Ort \u00b7 max. 15 ASCII-Zeichen"
+    const-string v5, "QTH / location \u00b7 up to 15 ASCII characters"
 
     const/4 v6, 0x0
 
@@ -7709,7 +7709,7 @@
 
     const/4 v12, 0x0
 
-    const-string v5, "Eigene Daten"
+    const-string v5, "Station details"
 
     const/4 v8, 0x0
 
@@ -7787,7 +7787,7 @@
 
     const-string v7, "useWindowsLocation"
 
-    const-string v8, "Android-Standortdienst verwenden"
+    const-string v8, "Use Android location services"
 
     const-string v9, "bool"
 
@@ -7805,7 +7805,7 @@
 
     const-string v8, "position"
 
-    const-string v9, "Manuelle Position verwenden (GPS aus)"
+    const-string v9, "Use manual position (GPS off)"
 
     const-string v10, "bool"
 
@@ -7823,7 +7823,7 @@
 
     const-string v9, "latitude"
 
-    const-string v10, "Breitengrad dezimal"
+    const-string v10, "Latitude in decimal degrees"
 
     const-string v11, "double"
 
@@ -7841,7 +7841,7 @@
 
     const-string v10, "longitude"
 
-    const-string v11, "L\u00e4ngengrad dezimal"
+    const-string v11, "Longitude in decimal degrees"
 
     const-string v12, "double"
 
@@ -7861,7 +7861,7 @@
 
     const/4 v8, 0x0
 
-    const-string v1, "GPS / Position"
+    const-string v1, "GPS / position"
 
     const/4 v3, 0x0
 
@@ -7925,7 +7925,7 @@
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "DG7ABL M17 App 1.5\nAndroid ARM64 \u00b7 Kein Support!\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: FARGAN optional f\u00fcr 3200 bit/s\nAu\u00dfenlautsprecher, VOL und Mute\nPTT halten; roter H\u00f6rer beendet die App\nAPRS-Kommentar: DG7ABL M17 App\nAPRS-Status: QRV: Reflektor Modul\nAPRS nach App-Start aus, eigenes Call zun\u00e4chst leer\n\nM17 Unterl\u00e4ufe: "
+    const-string v3, "DG7ABL M17 App 1.6\nAndroid ARM64 \u00b7 No support\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: optional FARGAN at 3200 bit/s\nLoudspeaker, volume and mute\nHold PTT to talk. Red handset exits the app.\nAPRS comment: DG7ABL M17 App\nAPRS status: QRV: reflector module\nAPRS starts off. Callsign initially blank.\n\nM17 underruns: "
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -8098,7 +8098,7 @@
 
     if-ne v2, v3, :cond_0
 
-    const-string v0, "M17 vor dem Reflektorwechsel bitte trennen."
+    const-string v0, "Disconnect M17 before changing reflectors."
 
     invoke-direct {v1, v0}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -8257,7 +8257,7 @@
 
     invoke-virtual {v9, v10}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    const-string v10, "Reflektor, Server, Port, CAN und Codec manuell bearbeiten"
+    const-string v10, "Edit reflector, server, port, CAN and codec manually"
 
     check-cast v10, Ljava/lang/CharSequence;
 
@@ -8275,7 +8275,7 @@
 
     invoke-direct {v10, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v11, "M17 \u00b7 Reflektorauswahl"
+    const-string v11, "M17 \u00b7 Select reflector"
 
     check-cast v11, Ljava/lang/CharSequence;
 
@@ -8311,7 +8311,7 @@
 
     invoke-direct {v3, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v10, "Reflektor \u00b7 DVRef-Liste"
+    const-string v10, "Reflector \u00b7 DVRef list"
 
     check-cast v10, Ljava/lang/CharSequence;
 
@@ -8446,7 +8446,7 @@
 
     invoke-direct {v8, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v11, "Modul A\u2013Z"
+    const-string v11, "Module A\u2013Z"
 
     check-cast v11, Ljava/lang/CharSequence;
 
@@ -8556,7 +8556,7 @@
 
     invoke-direct {v10, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v11, "Server und Port werden aus der Auswahl \u00fcbernommen. Weitere Einstellungen \u00fcber EDIT."
+    const-string v11, "The list sets the server and port. Tap EDIT for more settings."
 
     check-cast v11, Ljava/lang/CharSequence;
 
@@ -8593,7 +8593,7 @@
 
     move-result-object v0
 
-    const-string v4, "Speichern"
+    const-string v4, "Save"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -8605,12 +8605,12 @@
 
     if-eqz v6, :cond_5
 
-    const-string v4, "\u00dcberspringen"
+    const-string v4, "Skip"
 
     goto :goto_3
 
     :cond_5
-    const-string v4, "Abbrechen"
+    const-string v4, "Cancel"
 
     :goto_3
     check-cast v4, Ljava/lang/CharSequence;
@@ -8737,7 +8737,7 @@
 
     move-result-object p1
 
-    const-string v0, "\nUDP-Port: "
+    const-string v0, "\nUDP port: "
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8966,7 +8966,7 @@
 
     if-nez p1, :cond_1
 
-    const-string p1, "Reflektorauswahl pr\u00fcfen"
+    const-string p1, "Check reflector selection"
 
     :cond_1
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -8987,73 +8987,73 @@
 
     new-array v1, v1, [Ljava/lang/String;
 
-    const-string v2, "M17 verbinden / trennen"
+    const-string v2, "Connect / disconnect M17"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x1
 
-    const-string v2, "M17-Reflektor / Modul"
+    const-string v2, "M17 reflector / module"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x2
 
-    const-string v2, "Rufzeichen / QTH"
+    const-string v2, "Callsign / QTH"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x3
 
-    const-string v2, "Audio / Signalt\u00f6ne"
+    const-string v2, "Audio / tones"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x4
 
-    const-string v2, "TX-/RX-Klangregelung"
+    const-string v2, "TX/RX tone controls"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x5
 
-    const-string v2, "GPS / manuelle Position"
+    const-string v2, "GPS / manual position"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x6
 
-    const-string v2, "APRS konfigurieren"
+    const-string v2, "Configure APRS"
 
     aput-object v2, v1, v0
 
     const/4 v0, 0x7
 
-    const-string v2, "Hardware- und Bluetooth-PTT"
+    const-string v2, "Hardware and Bluetooth PTT"
 
     aput-object v2, v1, v0
 
     const/16 v0, 0x8
 
-    const-string v2, "INI importieren"
+    const-string v2, "Import INI"
 
     aput-object v2, v1, v0
 
     const/16 v0, 0x9
 
-    const-string v2, "INI ohne Passw\u00f6rter exportieren"
+    const-string v2, "Export INI without passwords"
 
     aput-object v2, v1, v0
 
     const/16 v0, 0xa
 
-    const-string v2, "Ersteinrichtung"
+    const-string v2, "Initial setup"
 
     aput-object v2, v1, v0
 
     const/16 v0, 0xb
 
-    const-string v2, "Lokaler M17-Codec-Selbsttest"
+    const-string v2, "Local M17 codec self-test"
 
     aput-object v2, v1, v0
 
@@ -9071,7 +9071,7 @@
 
     const/16 v0, 0xe
 
-    const-string v2, "App beenden"
+    const-string v2, "Exit app"
 
     aput-object v2, v1, v0
 
@@ -9084,7 +9084,7 @@
 
     invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "DG7ABL M17 App 1.5"
+    const-string v2, "DG7ABL M17 App 1.6"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -9598,7 +9598,7 @@
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "PTT einrichten"
+    const-string v2, "Set up PTT"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -9610,19 +9610,19 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
-    const-string v3, "Hardwaretaste am Telefon / Bluetooth-HID"
+    const-string v3, "Phone button / Bluetooth HID"
 
     aput-object v3, v2, v0
 
     const/4 v0, 0x1
 
-    const-string v3, "Bluetooth-LE-PTT koppeln / anlernen"
+    const-string v3, "Pair / learn Bluetooth LE PTT"
 
     aput-object v3, v2, v0
 
     const/4 v0, 0x2
 
-    const-string v3, "Touch-PTT verwenden"
+    const-string v3, "Use touch PTT"
 
     aput-object v3, v2, v0
 
@@ -9653,7 +9653,7 @@
     if-eq p2, v0, :cond_0
 
     .line 89
-    const-string p1, "Zum Senden die gro\u00dfe PTT-Fl\u00e4che halten. Loslassen, Fokusverlust oder Abbruch beendet PTT. Hardware-/BLE-PTT nur bei ge\u00f6ffneter App."
+    const-string p1, "Hold the large PTT button to transmit. Transmission stops on release, loss of focus or cancellation. Hardware and BLE PTT require the app to be open."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -9941,7 +9941,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    const-string v1, "Empfangslautst\u00e4rke aller Betriebsarten, 0 bis 100 Prozent"
+    const-string v1, "Receive volume for all modes, 0 to 100 percent"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -9994,7 +9994,7 @@
 
     invoke-direct {v2, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Empfangslautst\u00e4rke \u00b7 alle Modi"
+    const-string v1, "Receive volume \u00b7 all modes"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10008,7 +10008,7 @@
 
     move-result-object v0
 
-    const-string v1, "Fertig"
+    const-string v1, "Done"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10333,7 +10333,7 @@
 
     if-nez p1, :cond_4
 
-    const-string p1, "RX-Lautst\u00e4rke konnte nicht ge\u00e4ndert werden"
+    const-string p1, "Could not change RX volume"
 
     :cond_4
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -10461,7 +10461,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "DG7ABL M17 App 1.5"
+    const-string v1, "DG7ABL M17 App 1.6"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10469,7 +10469,7 @@
 
     move-result-object v0
 
-    const-string v1, "Ersteinrichtung: eigenes Rufzeichen und M17-Reflektor eingeben. M17 und APRS werden mit eigenen Daten eingerichtet. Es wird nicht automatisch verbunden oder gesendet.\n\nKein Support!"
+    const-string v1, "Enter your callsign and M17 reflector. M17 and APRS use your own settings. The app will not connect or transmit automatically.\n\nNo support."
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10477,7 +10477,7 @@
 
     move-result-object v0
 
-    const-string v1, "Assistent starten"
+    const-string v1, "Start setup"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10489,7 +10489,7 @@
 
     move-result-object v0
 
-    const-string v1, "INI laden"
+    const-string v1, "Load INI"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10501,7 +10501,7 @@
 
     move-result-object p0
 
-    const-string v0, "Sp\u00e4ter"
+    const-string v0, "Later"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -10618,7 +10618,7 @@
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/MultiActivity;->save(Lorg/json/JSONObject;)V
 
-    const-string v0, "Einrichtung gespeichert. Gr\u00fcn verbindet M17, Rot beendet die App. APRS bei Bedarf \u00fcber Taste 6 einrichten und bewusst einschalten."
+    const-string v0, "Settings saved. Green connects M17. Red exits the app. To use APRS, set it up with key 6 and enable it explicitly."
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
@@ -10873,7 +10873,7 @@
     :try_start_3
     invoke-static {p3, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    const-string p1, "INI ohne Passw\u00f6rter und API-Token exportiert."
+    const-string p1, "INI exported without passwords or API tokens."
 
     :goto_1
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -10950,7 +10950,7 @@
     goto :goto_2
 
     :cond_6
-    const-string p2, "INI zu gro\u00df"
+    const-string p2, "INI file too large"
 
     new-instance p3, Ljava/lang/IllegalArgumentException;
 
@@ -11051,7 +11051,7 @@
     goto :goto_3
 
     :cond_a
-    const-string p1, "Vor einem INI-Import bitte alle Modi trennen."
+    const-string p1, "Disconnect all modes before importing an INI file."
 
     new-instance p2, Ljava/lang/IllegalArgumentException;
 
@@ -11097,7 +11097,7 @@
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->save(Lorg/json/JSONObject;)V
 
-    const-string p1, "INI \u00fcbernommen. Betriebssystemgesch\u00fctzte Windows-Passw\u00f6rter werden nicht entschl\u00fcsselt; Zugangsdaten gegebenenfalls neu eingeben."
+    const-string p1, "INI imported. Windows-protected passwords cannot be decrypted. Re-enter your credentials if needed."
 
     goto/16 :goto_1
 
@@ -11156,7 +11156,7 @@
 
     if-nez p1, :cond_d
 
-    const-string p1, "Datei konnte nicht verarbeitet werden"
+    const-string p1, "Could not process file"
 
     :cond_d
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -11386,7 +11386,7 @@
 
     invoke-direct {p1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "Konfiguration nicht lesbar"
+    const-string v0, "Cannot read settings"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -11394,7 +11394,7 @@
 
     move-result-object p1
 
-    const-string v0, "Die gesch\u00fctzte Konfiguration kann nicht entschl\u00fcsselt werden. Sie wird nicht automatisch ersetzt. \u00dcber das Men\u00fc kann eine neue Einrichtung gestartet werden."
+    const-string v0, "The protected settings cannot be decrypted. They will not be overwritten automatically. You can start setup again from the menu."
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -11677,7 +11677,7 @@
 
     if-nez p1, :cond_9
 
-    const-string p1, "Konfiguration pr\u00fcfen"
+    const-string p1, "Check settings"
 
     :cond_9
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
@@ -11936,7 +11936,7 @@
     goto :goto_0
 
     :cond_1
-    const-string p2, "Mikrofonberechtigung ist f\u00fcr den Funkdienst erforderlich."
+    const-string p2, "The radio service needs microphone permission."
 
     invoke-direct {p0, p2}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 

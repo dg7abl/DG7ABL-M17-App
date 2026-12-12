@@ -279,7 +279,7 @@
 
     cmp-long p2, v1, v3
 
-    const-string v1, "Dashboard-Antwort zu gro\u00df"
+    const-string v1, "Dashboard response too large"
 
     if-gtz p2, :cond_7
 
@@ -496,7 +496,7 @@
     .line 24
     :cond_6
     :try_start_6
-    const-string p0, "Abgebrochen"
+    const-string p0, "Cancelled"
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -541,7 +541,7 @@
 
     .line 18
     :cond_8
-    const-string p0, "Kein HTML-Dashboard erhalten"
+    const-string p0, "No HTML dashboard received"
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -595,7 +595,7 @@
     :cond_a
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Dashboard ben\u00f6tigt HTTPS"
+    const-string p1, "Dashboard requires HTTPS"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

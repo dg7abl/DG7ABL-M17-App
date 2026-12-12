@@ -270,7 +270,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "PTT-Taste anlernen"
+    const-string v1, "Learn PTT button"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -279,7 +279,7 @@
     move-result-object v0
 
     .line 42
-    const-string v1, "Gew\u00fcnschte Taste einmal dr\u00fccken und loslassen. Dabei wird nicht gesendet. Ein-/Aus-, Home- und Zur\u00fcck-Tasten sind ausgeschlossen."
+    const-string v1, "Press and release the desired button once"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -288,7 +288,7 @@
     move-result-object v0
 
     .line 43
-    const-string v1, "Speichern"
+    const-string v1, "Save"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -301,7 +301,7 @@
     move-result-object v0
 
     .line 44
-    const-string v1, "Abbrechen"
+    const-string v1, "Cancel"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -422,7 +422,7 @@
 
     move-result-object p0
 
-    const-string v2, " erkannt. Jetzt loslassen."
+    const-string v2, " detected. Release now."
 
     invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -474,7 +474,7 @@
 
     move-result-object p0
 
-    const-string p1, " erkannt. Speichern, um diese Taste als PTT zu nutzen."
+    const-string p1, " detected. Save to use this button for PTT."
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -784,7 +784,7 @@
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "Hardware-PTT"
+    const-string v2, "Hardware PTT"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -795,7 +795,7 @@
     if-gez v0, :cond_0
 
     .line 34
-    const-string v0, "Keine Taste eingerichtet. Nur Tasten, die Android an die App weitergibt, k\u00f6nnen benutzt werden."
+    const-string v0, "No button configured. Only keys passed to the app by Android can be used."
 
     goto :goto_0
 
@@ -806,7 +806,7 @@
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "Gespeichert: "
+    const-string v3, "Saved: "
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -814,7 +814,7 @@
 
     move-result-object v0
 
-    const-string v2, ". Halten sendet, Loslassen beendet. Nur bei ge\u00f6ffneter App."
+    const-string v2, ". Hold to transmit, release to stop."
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -832,7 +832,7 @@
     move-result-object v0
 
     .line 35
-    const-string v1, "Taste anlernen"
+    const-string v1, "Learn button"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -845,7 +845,7 @@
     move-result-object v0
 
     .line 36
-    const-string v1, "Entfernen"
+    const-string v1, "Remove"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -858,7 +858,7 @@
     move-result-object p0
 
     .line 37
-    const-string v0, "Zur\u00fcck"
+    const-string v0, "Back"
 
     check-cast v0, Ljava/lang/CharSequence;
 

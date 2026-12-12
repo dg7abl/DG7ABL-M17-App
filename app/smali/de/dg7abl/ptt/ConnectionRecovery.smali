@@ -284,7 +284,7 @@
     .line 38
     iget-object p0, p0, Lde/dg7abl/ptt/ConnectionRecovery;->waiting:Lkotlin/jvm/functions/Function1;
 
-    const-string p1, "Warte auf Internetverbindung \u2026"
+    const-string p1, "Waiting for internet\u2026"
 
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -335,7 +335,7 @@
     if-eqz p4, :cond_0
 
     .line 33
-    const-string p3, "Netzwechsel \u00b7 Verbinde erneut \u2026"
+    const-string p3, "Network changed \u00b7 reconnecting\u2026"
 
     :cond_0
     invoke-direct {p0, p1, p2, p3}, Lde/dg7abl/ptt/ConnectionRecovery;->restart(JLjava/lang/String;)V
@@ -464,7 +464,7 @@
 
     move-result-object p1
 
-    const-string p2, " \u00b7 Neuer Versuch in "
+    const-string p2, " \u00b7 retry in "
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

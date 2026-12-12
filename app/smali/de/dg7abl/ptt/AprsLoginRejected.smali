@@ -30,7 +30,7 @@
     .locals 1
 
     .line 8
-    const-string v0, "APRS-Anmeldung nicht verifiziert \u2013 Rufzeichen/Code pr\u00fcfen"
+    const-string v0, "APRS login unverified"
 
     invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 

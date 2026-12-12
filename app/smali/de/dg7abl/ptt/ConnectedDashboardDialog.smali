@@ -365,7 +365,7 @@
     move-result-object p1
 
     .line 35
-    const-string p2, "Schlie\u00dfen"
+    const-string p2, "Close"
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -375,7 +375,7 @@
 
     move-result-object p1
 
-    const-string p2, "Aktualisieren"
+    const-string p2, "Refresh"
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -472,14 +472,14 @@
 
     if-nez v1, :cond_1
 
-    const-string v1, "Eingeloggte Stationen werden geladen \u2026"
+    const-string v1, "Loading connected stations\u2026"
 
     goto :goto_0
 
     :cond_1
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "Aktualisieren \u2026 \u00b7 letzter Abruf "
+    const-string v3, "Refreshing\u2026 \u00b7 last update "
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -523,7 +523,7 @@
 
     iget-object v2, p0, Lde/dg7abl/ptt/ConnectedDashboardDialog;->target:Lde/dg7abl/ptt/StationDashboard;
 
-    const-string v3, "DG7ABL-D-XMBE/1.5"
+    const-string v3, "DG7ABL-D-XMBE/1.6"
 
     new-instance v4, Lde/dg7abl/ptt/ConnectedDashboardDialog$$ExternalSyntheticLambda1;
 
@@ -678,7 +678,7 @@
 
     move-result-object v1
 
-    const-string v3, " eingeloggte Stationen \u00b7 "
+    const-string v3, " connected stations \u00b7 "
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -688,7 +688,7 @@
 
     move-result-object v1
 
-    const-string v2, "\nAutomatisch alle 30 s, solange ge\u00f6ffnet"
+    const-string v2, "\nRefreshes every 30 s while open"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -721,12 +721,12 @@
 
     if-nez v0, :cond_2
 
-    const-string v0, "Netzwerkfehler"
+    const-string v0, "Network error"
 
     :cond_2
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "Dashboard nicht verf\u00fcgbar \u00b7 "
+    const-string v2, "Dashboard unavailable \u00b7 "
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -739,7 +739,7 @@
     :cond_3
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v2, "Aktualisierung fehlgeschlagen \u00b7 angezeigte Daten von "
+    const-string v2, "Refresh failed \u00b7 showing data from "
 
     invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -847,13 +847,13 @@
 
     aput-object v2, v1, v6
 
-    const-string v2, "Typ"
+    const-string v2, "Type"
 
     const/4 v9, 0x2
 
     aput-object v2, v1, v9
 
-    const-string v2, "Dauer"
+    const-string v2, "Duration"
 
     const/4 v10, 0x3
 
@@ -1027,7 +1027,7 @@
 
     invoke-direct {v2, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "Keine Stationen eingeloggt"
+    const-string v3, "No stations connected"
 
     check-cast v3, Ljava/lang/CharSequence;
 

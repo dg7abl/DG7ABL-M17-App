@@ -367,7 +367,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Keine frische, genaue Position"
+    const-string p1, "No recent accurate position"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -399,7 +399,7 @@
     .line 29
     new-instance p0, Ljava/lang/StringBuilder;
 
-    const-string p1, "QRV auf "
+    const-string p1, "QRV on "
 
     invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -414,7 +414,7 @@
     return-object p0
 
     :cond_0
-    const-string p0, "QRT - kein D-STAR-Server verbunden"
+    const-string p0, "QRT - no D-STAR server connected"
 
     return-object p0
 

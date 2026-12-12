@@ -169,7 +169,7 @@
     iput-object p2, p0, Lde/dg7abl/ptt/SosSpeech;->cache:Ljava/io/File;
 
     .line 25
-    const-string v0, "Sprachausgabe wird geladen \u2026"
+    const-string v0, "Loading speech engine\u2026"
 
     iput-object v0, p0, Lde/dg7abl/ptt/SosSpeech;->problem:Ljava/lang/String;
 
@@ -441,12 +441,12 @@
     if-eqz p1, :cond_1
 
     .line 35
-    const-string p1, "Deutsche Offline-Frauenstimme ausw\u00e4hlen"
+    const-string p1, "German offline female voice"
 
     goto :goto_1
 
     :cond_1
-    const-string p1, "Android-Sprachausgabe ist nicht verf\u00fcgbar"
+    const-string p1, "Android speech synthesis unavailable"
 
     :goto_1
     iput-object p1, p0, Lde/dg7abl/ptt/SosSpeech;->problem:Ljava/lang/String;
@@ -463,7 +463,7 @@
 
     if-eqz v0, :cond_0
 
-    const-string v1, "Sprachausgabe hat zu lange gedauert"
+    const-string v1, "Speech synthesis timed out"
 
     invoke-direct {p0, v0, v1}, Lde/dg7abl/ptt/SosSpeech;->fail(Lde/dg7abl/ptt/SosSpeech$Job;Ljava/lang/String;)V
 
@@ -759,7 +759,7 @@
     invoke-virtual {v0, p0}, Landroid/speech/tts/TextToSpeech;->setPitch(F)I
 
     .line 79
-    const-string p0, "Dies ist eine lokale H\u00f6rprobe. Delta Golf sieben Alfa Bravo Lima. Position: zweiundf\u00fcnfzig Komma zwei sechs acht f\u00fcnf null Grad Nord."
+    const-string p0, "This is a local audio preview."
 
     check-cast p0, Ljava/lang/CharSequence;
 
@@ -784,7 +784,7 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "H\u00f6rprobe konnte nicht gestartet werden"
+    const-string p1, "Could not start preview"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -931,7 +931,7 @@
 
     if-ne v1, v2, :cond_1
 
-    const-string p0, "Gew\u00e4hlte Stimme ist nicht verf\u00fcgbar"
+    const-string p0, "Selected voice unavailable"
 
     invoke-interface {p3, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1016,7 +1016,7 @@
 
     if-ne p1, v2, :cond_2
 
-    const-string p1, "Sprachdatei konnte nicht erzeugt werden"
+    const-string p1, "Could not create voice file"
 
     invoke-direct {p0, v3, p1}, Lde/dg7abl/ptt/SosSpeech;->fail(Lde/dg7abl/ptt/SosSpeech$Job;Ljava/lang/String;)V
 
@@ -1028,7 +1028,7 @@
     move-object v8, p3
 
     .line 85
-    const-string p0, "Bitte zuerst eine deutsche Offline-Frauenstimme ausw\u00e4hlen"
+    const-string p0, "Install a German offline voice first"
 
     invoke-interface {v8, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 

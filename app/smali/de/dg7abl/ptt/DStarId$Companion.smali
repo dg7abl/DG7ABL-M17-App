@@ -170,7 +170,7 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "W\u00e4hle eine D-STAR-Terminal-ID."
+    const-string p1, "Select a D-STAR terminal ID."
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -230,7 +230,7 @@
     :cond_5
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Gib das Rufzeichen ohne Terminal-ID ein (3 bis 7 Zeichen)."
+    const-string p1, "Enter callsign without terminal ID (3\u20137 characters)."
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -364,7 +364,7 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Gib dein Amateurfunkrufzeichen mit 3 bis 8 Zeichen ein, z. B. DG7ABL."
+    const-string p1, "Enter your amateur radio callsign (3\u20138 characters, e.g. DG7ABL)."
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -458,7 +458,7 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Gib die D-STAR-ID als Zahl ein."
+    const-string p1, "Enter D-STAR ID as a number"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

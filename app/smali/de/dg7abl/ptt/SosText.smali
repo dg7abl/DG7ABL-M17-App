@@ -119,7 +119,7 @@
 
     aput-object v2, v1, v7
 
-    const-string v2, "f\u00fcnf"
+    const-string v2, "five"
 
     const/4 v8, 0x5
 
@@ -381,12 +381,12 @@
     if-gez p1, :cond_0
 
     .line 18
-    const-string p1, "S\u00fcd"
+    const-string p1, "South"
 
     goto :goto_0
 
     :cond_0
-    const-string p1, "Nord"
+    const-string p1, "North"
 
     goto :goto_0
 
@@ -398,7 +398,7 @@
     goto :goto_0
 
     :cond_2
-    const-string p1, "Ost"
+    const-string p1, "East"
 
     .line 19
     :goto_0
@@ -624,7 +624,7 @@
     if-ne v1, v2, :cond_2
 
     .line 13
-    const-string v1, "Schr\u00e4gstrich"
+    const-string v1, "slash"
 
     goto :goto_1
 
@@ -764,7 +764,7 @@
 
     new-instance p4, Ljava/lang/StringBuilder;
 
-    const-string v0, "Meine GPS-Position, in Dezimalgrad: "
+    const-string v0, "My GPS position in decimal degrees"
 
     invoke-direct {p4, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -790,7 +790,7 @@
 
     .line 23
     :cond_0
-    const-string p2, "GPS-Position nicht verf\u00fcgbar."
+    const-string p2, "GPS position unavailable."
 
     .line 24
     :goto_0
@@ -804,7 +804,7 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    const-string p4, "S. O. S. S. O. S. S. O. S. Hier ist "
+    const-string p4, "S. O. S. S. O. S. S. O. S. This is "
 
     invoke-direct {p1, p4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -812,7 +812,7 @@
 
     move-result-object p1
 
-    const-string p3, ". Ich bin in Not. "
+    const-string p3, ". I am in distress. "
 
     invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -822,7 +822,7 @@
 
     move-result-object p1
 
-    const-string p2, " Ich ben\u00f6tige Hilfe. Hier ist "
+    const-string p2, " I need help. This is "
 
     invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -832,7 +832,7 @@
 
     move-result-object p0
 
-    const-string p1, ". Ende der Meldung."
+    const-string p1, ". End of message."
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

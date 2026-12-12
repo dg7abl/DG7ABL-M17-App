@@ -119,7 +119,7 @@
 
     new-instance p2, Ljava/lang/StringBuilder;
 
-    const-string p3, "Dashboard nicht erreichbar \u00b7 "
+    const-string p3, "Dashboard unreachable \u00b7 "
 
     invoke-direct {p2, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

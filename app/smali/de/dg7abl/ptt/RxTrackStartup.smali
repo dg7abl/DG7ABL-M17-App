@@ -199,7 +199,7 @@
     :cond_2
     new-instance p0, Ljava/lang/StringBuilder;
 
-    const-string p2, "Ung\u00fcltiger AudioTrack-Puffer: "
+    const-string p2, "Invalid AudioTrack buffer: "
 
     invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

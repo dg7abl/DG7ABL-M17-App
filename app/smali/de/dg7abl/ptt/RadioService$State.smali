@@ -228,7 +228,7 @@
     if-eqz v1, :cond_0
 
     .line 21
-    const-string v1, "Nicht verbunden"
+    const-string v1, "Disconnected"
 
     goto :goto_0
 

@@ -325,7 +325,7 @@
     move-result-object p0
 
     .line 100
-    const-string v2, "DG7ABL MultiMApp APRS \u00b7 auch im Hintergrund"
+    const-string v2, "DG7ABL MultiMApp APRS \u00b7 including background operation"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -379,7 +379,7 @@
     .line 104
     new-instance p1, Landroid/app/Notification$Action$Builder;
 
-    const-string v0, "APRS ausschalten"
+    const-string v0, "Turn off APRS"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -656,7 +656,7 @@
 
     new-instance v1, Landroid/app/NotificationChannel;
 
-    const-string v2, "APRS-Standort\u00fcbertragung"
+    const-string v2, "APRS location sharing"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -679,7 +679,7 @@
 
     invoke-direct {v2, p0}, Lde/dg7abl/ptt/AprsLocationService$$ExternalSyntheticLambda0;-><init>(Lde/dg7abl/ptt/AprsLocationService;)V
 
-    const-string v3, "1.5"
+    const-string v3, "1.6"
 
     invoke-direct {v0, v1, v3, v2}, Lde/dg7abl/ptt/AprsBeaconController;-><init>(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 
@@ -993,7 +993,7 @@
 
     .line 72
     :try_start_1
-    const-string p2, "APRS aktiv \u00b7 \u00f6ffentliche Position jede Minute"
+    const-string p2, "APRS active \u00b7 public position every minute"
 
     invoke-direct {p0, p2}, Lde/dg7abl/ptt/AprsLocationService;->notification(Ljava/lang/String;)Landroid/app/Notification;
 
@@ -1061,7 +1061,7 @@
     .line 81
     sget-object p1, Lde/dg7abl/ptt/AprsRuntime;->INSTANCE:Lde/dg7abl/ptt/AprsRuntime;
 
-    const-string p2, "APRS konnte nicht starten \u00b7 App \u00f6ffnen und Standortfreigabe pr\u00fcfen"
+    const-string p2, "APRS could not start \u00b7 open app and check location access"
 
     invoke-virtual {p1, p2}, Lde/dg7abl/ptt/AprsRuntime;->setStatus(Ljava/lang/String;)V
 

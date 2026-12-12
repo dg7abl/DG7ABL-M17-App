@@ -604,7 +604,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Modul als Buchstaben von A bis Z eingeben."
+    const-string p1, "Enter a module letter from A to Z"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -618,7 +618,7 @@
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Reflektor-Kennung wie XLX271 oder XRF123 eingeben."
+    const-string p1, "Reflector ID such as XLX271 or DCS001"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -632,7 +632,7 @@
     :cond_2
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "UDP-Port zwischen 1 und 65535 eingeben."
+    const-string p1, "Enter a UDP port from 1 to 65535"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -646,7 +646,7 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "G\u00fcltige IP-Adresse oder Hostnamen eingeben."
+    const-string p1, "Enter a valid IP address or hostname"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

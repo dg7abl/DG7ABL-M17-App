@@ -924,7 +924,7 @@
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v13, "Senden fehlgeschlagen \u00b7 "
+    const-string v13, "Transmission failed \u00b7 "
 
     invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1157,14 +1157,14 @@
 
     if-nez v0, :cond_f
 
-    const-string v0, "Audiofehler"
+    const-string v0, "Audio error"
 
     :cond_f
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "Mikrofon nicht verf\u00fcgbar \u00b7 "
+    const-string v6, "Microphone unavailable \u00b7 "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1487,7 +1487,7 @@
 
     invoke-direct {v2, p0, v0}, Lde/dg7abl/ptt/RadioAudio$$ExternalSyntheticLambda5;-><init>(Lde/dg7abl/ptt/RadioAudio;I)V
 
-    const-string p0, "Mikrofon"
+    const-string p0, "Microphone"
 
     invoke-direct {v1, v2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
@@ -1668,7 +1668,7 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Audioausgabe \u00b7 "
+    const-string v1, "Audio output \u00b7 "
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -1676,7 +1676,7 @@
 
     move-result-object p0
 
-    const-string v0, " \u00b7 neuer Versuch in "
+    const-string v0, " \u00b7 retry in "
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1740,10 +1740,10 @@
 
     move-object/from16 v6, p0
 
-    const-string v0, "Ung\u00fcltige Mindestpuffergr\u00f6\u00dfe: "
+    const-string v0, "Invalid minimum buffer size: "
 
     .line 257
-    const-string v1, "AudioTrack erstellen"
+    const-string v1, "Create AudioTrack"
 
     const/4 v2, 0x2
 
@@ -1841,7 +1841,7 @@
     if-ne v0, v10, :cond_2a
 
     .line 273
-    const-string v1, "Startschwelle"
+    const-string v1, "Start threshold"
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_12
     .catchall {:try_start_1 .. :try_end_1} :catchall_11
@@ -2043,7 +2043,7 @@
     if-eqz v0, :cond_29
 
     .line 297
-    const-string v16, "Wiedergabestatus"
+    const-string v16, "Playback status"
 
     move/from16 v24, v12
 
@@ -2475,7 +2475,7 @@
     .line 331
     :cond_d
     :try_start_15
-    const-string v8, "Decoder zur\u00fccksetzen"
+    const-string v8, "Reset decoder"
     :try_end_15
     .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_15} :catch_7
     .catchall {:try_start_15 .. :try_end_15} :catchall_8
@@ -2579,7 +2579,7 @@
     move-result-wide v25
 
     .line 338
-    const-string v16, "AMBE dekodieren"
+    const-string v16, "Decode AMBE"
 
     .line 339
     invoke-virtual {v10}, Lde/dg7abl/ptt/VoiceBuffer$Frame;->getAmbe()[B
@@ -2788,7 +2788,7 @@
     if-eqz v10, :cond_1f
 
     .line 350
-    const-string v9, "Audiofokus"
+    const-string v9, "Audio focus"
     :try_end_1b
     .catch Ljava/lang/Exception; {:try_start_1b .. :try_end_1b} :catch_5
     .catchall {:try_start_1b .. :try_end_1b} :catchall_7
@@ -2839,7 +2839,7 @@
     monitor-exit v10
 
     .line 354
-    const-string v9, "AudioTrack schreiben"
+    const-string v9, "Write AudioTrack"
 
     if-eqz v4, :cond_19
 
@@ -2898,7 +2898,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "AudioTrack-Schreibfehler: "
+    const-string v2, "AudioTrack write error: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2924,7 +2924,7 @@
 
     .line 363
     :cond_1b
-    const-string v16, "AudioTrack starten"
+    const-string v16, "Start AudioTrack"
     :try_end_1e
     .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_1e} :catch_4
     .catchall {:try_start_1e .. :try_end_1e} :catchall_7
@@ -3127,7 +3127,7 @@
 
     .line 368
     :try_start_22
-    const-string v16, "AudioTrack auslaufen lassen"
+    const-string v16, "Drain AudioTrack"
 
     .line 369
     invoke-virtual {v1}, Landroid/media/AudioTrack;->getPlaybackHeadPosition()I
@@ -3700,7 +3700,7 @@
 
     if-nez v5, :cond_2c
 
-    const-string v5, "Audiofehler"
+    const-string v5, "Audio error"
 
     :cond_2c
     new-instance v7, Ljava/lang/StringBuilder;
@@ -4823,7 +4823,7 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 fehlende Frames: "
+    const-string v2, " \u00b7 missing frames: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4833,7 +4833,7 @@
 
     move-result-object v0
 
-    const-string v2, "\nZu sp\u00e4t: "
+    const-string v2, "\nLate: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4843,7 +4843,7 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 Duplikate: "
+    const-string v2, " \u00b7 duplicates: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4853,7 +4853,7 @@
 
     move-result-object v0
 
-    const-string v2, "\nAudio-Unterl\u00e4ufe: "
+    const-string v2, "\nAudio underruns: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4863,7 +4863,7 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 Nachpuffern: "
+    const-string v2, " \u00b7 rebuffering: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4873,7 +4873,7 @@
 
     move-result-object v0
 
-    const-string v2, "\nPufferkorrekturen: "
+    const-string v2, "\nBuffer corrections: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4885,7 +4885,7 @@
 
     move-result-object v0
 
-    const-string v2, " \u00b7 Wiedergabestarts: "
+    const-string v2, " \u00b7 playback starts: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4897,7 +4897,7 @@
 
     move-result-object v0
 
-    const-string v2, "\nAudio-Reserve: "
+    const-string v2, "\nAudio reserve: "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4917,7 +4917,7 @@
 
     move-result-object v0
 
-    const-string v1, " ms \u00b7 Netz-Ziel: "
+    const-string v1, " ms \u00b7 network target: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4929,7 +4929,7 @@
 
     move-result-object v0
 
-    const-string v1, " ms\nDecoder-Maximum: "
+    const-string v1, " ms\nDecoder maximum: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4941,7 +4941,7 @@
 
     move-result-object v0
 
-    const-string v1, " ms\nAusgabefehler: "
+    const-string v1, " ms\nOutput error: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4953,7 +4953,7 @@
 
     move-result-object v0
 
-    const-string v1, "\nLetzter Fehler: "
+    const-string v1, "\nLast error: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5139,7 +5139,7 @@
 
     invoke-direct {v1, p0}, Lde/dg7abl/ptt/RadioAudio$$ExternalSyntheticLambda3;-><init>(Lde/dg7abl/ptt/RadioAudio;)V
 
-    const-string p0, "D-STAR-Wiedergabe"
+    const-string p0, "D-STAR playback"
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
@@ -5765,7 +5765,7 @@
 
     .line 145
     :try_start_8
-    const-string v0, "DExtra-Sender nicht bereit"
+    const-string v0, "DExtra transmitter not ready"
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -5781,7 +5781,7 @@
     move-object v6, v3
 
     .line 144
-    const-string v0, "Tonfolge vor Sendestart abgebrochen"
+    const-string v0, "Tone sequence cancelled before transmission"
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -5797,7 +5797,7 @@
     move-object v6, v3
 
     .line 141
-    const-string v0, "Sender nicht bereit"
+    const-string v0, "Transmitter not ready"
 
     new-instance v1, Ljava/lang/IllegalStateException;
 

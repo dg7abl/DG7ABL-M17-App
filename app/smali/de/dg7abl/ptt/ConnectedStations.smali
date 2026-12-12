@@ -1622,7 +1622,7 @@
     :cond_d
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "Zu viele Stationen im Dashboard"
+    const-string v1, "Too many stations in dashboard"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1673,7 +1673,7 @@
     new-instance v0, Ljava/lang/IllegalStateException;
 
     .line 81
-    const-string v1, "Stationsliste nicht erkannt (Dashboard-Format ge\u00e4ndert)"
+    const-string v1, "Station list format not recognized"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1687,7 +1687,7 @@
     :cond_13
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Dashboard-Antwort zu gro\u00df"
+    const-string v1, "Dashboard response too large"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

@@ -139,7 +139,7 @@
     .line 43
     const-string v2, "User-Agent"
 
-    const-string v3, "DG7ABL-M17-App/1.5"
+    const-string v3, "DG7ABL-M17-App/1.6"
 
     invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 

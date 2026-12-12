@@ -92,7 +92,7 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Bluetooth-Suche fehlgeschlagen ("
+    const-string v1, "Bluetooth scan failed"
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -180,7 +180,7 @@
 
     if-nez p1, :cond_3
 
-    const-string p1, "BLE-Ger\u00e4t"
+    const-string p1, "BLE device"
 
     .line 134
     :cond_3

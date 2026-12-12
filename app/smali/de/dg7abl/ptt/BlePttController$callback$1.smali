@@ -112,7 +112,7 @@
     if-ne p3, v0, :cond_1
 
     .line 82
-    const-string p2, "Protokoll wird gepr\u00fcft \u2026"
+    const-string p2, "Checking protocol\u2026"
 
     invoke-static {p0, p2}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -125,7 +125,7 @@
 
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Ger\u00e4tepr\u00fcfung konnte nicht starten"
+    const-string p1, "Could not start device check"
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -193,12 +193,12 @@
 
     if-eqz p1, :cond_5
 
-    const-string p1, "Taste erkannt und getrennt / losgelassen. Speichern aktiviert die Taste."
+    const-string p1, "Button detected and disconnected / sleeping"
 
     goto :goto_2
 
     :cond_5
-    const-string p1, "Verbindung getrennt, noch kein vollst\u00e4ndiger Test. Bitte erneut verbinden."
+    const-string p1, "Disconnected before test completed. Reconnect to try again."
 
     :goto_2
     check-cast p1, Ljava/lang/CharSequence;
@@ -207,7 +207,7 @@
 
     .line 87
     :cond_6
-    const-string p1, "Taste getrennt / schl\u00e4ft \u00b7 erneuter Druck verbindet wieder"
+    const-string p1, "Button disconnected / sleeping \u00b7 reconnect"
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -248,7 +248,7 @@
     .line 106
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "PTT-Abonnement wurde abgelehnt"
+    const-string p1, "PTT subscription rejected"
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -293,17 +293,17 @@
 
     if-eqz p2, :cond_2
 
-    const-string p2, "PTT aktiv"
+    const-string p2, "PTT active"
 
     goto :goto_0
 
     :cond_2
-    const-string p2, "jetzt Tastentest \u00f6ffnen und speichern"
+    const-string p2, "open button test now and save"
 
     :goto_0
     new-instance p3, Ljava/lang/StringBuilder;
 
-    const-string v0, "Verbunden: "
+    const-string v0, "Connected: "
 
     invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -417,7 +417,7 @@
 
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Benachrichtigung konnte nicht aktiviert werden"
+    const-string p1, "Could not display notification"
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -463,7 +463,7 @@
     .line 102
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "PTT-Abonnement fehlgeschlagen"
+    const-string p1, "PTT subscription failed"
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 
@@ -476,7 +476,7 @@
     :goto_3
     invoke-static {p0}, Lde/dg7abl/ptt/BlePttController;->access$disconnect(Lde/dg7abl/ptt/BlePttController;)V
 
-    const-string p1, "Nicht unterst\u00fctzt: kein BLE-PTT-Profil FFE0/FFE1. Diese Taste ben\u00f6tigt eine andere Anbindung."
+    const-string p1, "Unsupported: no FFE0/FFE1 BLE PTT profile. This button requires another interface."
 
     invoke-static {p0, p1}, Lde/dg7abl/ptt/BlePttController;->access$update(Lde/dg7abl/ptt/BlePttController;Ljava/lang/String;)V
 

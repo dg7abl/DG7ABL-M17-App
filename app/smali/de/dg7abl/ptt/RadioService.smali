@@ -1570,7 +1570,7 @@
 
     sget-object v0, Lde/dg7abl/ptt/DprsCodec;->INSTANCE:Lde/dg7abl/ptt/DprsCodec;
 
-    const-string v5, "1.5"
+    const-string v5, "1.6"
 
     move-object v1, p3
 
@@ -1779,7 +1779,7 @@
     if-eqz p2, :cond_0
 
     .line 259
-    const-string p1, "Nicht verbunden"
+    const-string p1, "Disconnected"
 
     :cond_0
     invoke-virtual {p0, p1}, Lde/dg7abl/ptt/RadioService;->disconnect(Ljava/lang/String;)V
@@ -1941,7 +1941,7 @@
     .line 360
     new-instance p1, Landroid/app/Notification$Action$Builder;
 
-    const-string p2, "Trennen"
+    const-string p2, "Disconnect"
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -2265,7 +2265,7 @@
 
     const/4 v3, 0x0
 
-    const-string v4, "Audioausgabe"
+    const-string v4, "Audio output"
 
     const/4 v5, 0x0
 
@@ -2758,7 +2758,7 @@
 
     const/16 v17, 0x0
 
-    const-string v18, "Senden konnte nicht gestartet werden"
+    const-string v18, "Could not start transmission"
 
     invoke-static/range {v2 .. v20}, Lde/dg7abl/ptt/RadioService$State;->copy-S6IAPT4$default(Lde/dg7abl/ptt/RadioService$State;Ljava/lang/String;ZZZLde/dg7abl/ptt/DExtraEndpoint;Ljava/lang/String;Ljava/lang/String;JLde/dg7abl/ptt/RxSlowInfo;ZLjava/lang/Float;Lde/dg7abl/ptt/RadioDirection;ZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lde/dg7abl/ptt/RadioService$State;
 
@@ -3005,7 +3005,7 @@
 
     if-nez p0, :cond_1
 
-    const-string p0, "nicht verf\u00fcgbar"
+    const-string p0, "unavailable"
 
     :cond_1
     invoke-interface {v0, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3140,7 +3140,7 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v3, "SOS-Lautsprecher: "
+    const-string v3, "SOS speaker: "
 
     invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -3150,7 +3150,7 @@
 
     move-result-object v1
 
-    const-string v3, " \u00b7 Funk-Aussendung l\u00e4uft weiter"
+    const-string v3, " \u00b7 transmission continues"
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3249,7 +3249,7 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v4, "Tonfolge abgebrochen \u00b7 "
+    const-string v4, "Tone sequence cancelled \u00b7 "
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -3814,7 +3814,7 @@
 
     new-instance v3, Landroid/app/NotificationChannel;
 
-    const-string v4, "DG7ABL MultiMApp Funkbetrieb"
+    const-string v4, "DG7ABL MultiMApp radio service"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -3870,7 +3870,7 @@
 
     const/16 v20, 0x0
 
-    const-string v21, "AMBE konnte nicht geladen werden"
+    const-string v21, "Could not load AMBE"
 
     invoke-static/range {v5 .. v23}, Lde/dg7abl/ptt/RadioService$State;->copy-S6IAPT4$default(Lde/dg7abl/ptt/RadioService$State;Ljava/lang/String;ZZZLde/dg7abl/ptt/DExtraEndpoint;Ljava/lang/String;Ljava/lang/String;JLde/dg7abl/ptt/RxSlowInfo;ZLjava/lang/Float;Lde/dg7abl/ptt/RadioDirection;ZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lde/dg7abl/ptt/RadioService$State;
 
@@ -4474,7 +4474,7 @@
 
     :cond_1
     :goto_0
-    const-string p0, "Funkdienst nicht gestartet"
+    const-string p0, "Radio service not started"
 
     return-object p0
 .end method

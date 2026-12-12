@@ -85,7 +85,7 @@
     :goto_0
     new-instance p3, Ljava/lang/StringBuilder;
 
-    const-string v0, "Gesamt-Mikrofonpegel: "
+    const-string v0, "Overall microphone level: "
 
     invoke-direct {p3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

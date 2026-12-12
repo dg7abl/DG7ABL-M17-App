@@ -12,9 +12,9 @@
 
 .field public static final FLAVOR:Ljava/lang/String; = "arm64"
 
-.field public static final VERSION_CODE:I = 0x6
+.field public static final VERSION_CODE:I = 0x7
 
-.field public static final VERSION_NAME:Ljava/lang/String; = "1.5"
+.field public static final VERSION_NAME:Ljava/lang/String; = "1.6"
 
 
 # direct methods

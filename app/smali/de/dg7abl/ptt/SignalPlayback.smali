@@ -253,7 +253,7 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Tonfolge wegen Zeit\u00fcberschreitung abgebrochen"
+    const-string p1, "Tone sequence timed out"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

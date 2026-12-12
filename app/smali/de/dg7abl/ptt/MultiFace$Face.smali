@@ -111,6 +111,9 @@
 
     invoke-static {p1, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
+    invoke-static {v0}, Lde/dg7abl/ptt/EnglishFace;->localize(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+    move-result-object v0
+
     iput-object v0, p0, Lde/dg7abl/ptt/MultiFace$Face;->front:Landroid/graphics/Bitmap;
 
     .line 67
@@ -646,7 +649,7 @@
     .line 87
     const-string v0, "status"
 
-    const-string v1, "NICHT VERBUNDEN"
+    const-string v1, "DISCONNECTED"
 
     invoke-virtual {v12, v0, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1162,12 +1165,12 @@
 
     if-eqz v1, :cond_c
 
-    const-string v1, "APRS EIN"
+    const-string v1, "APRS ON"
 
     goto :goto_8
 
     :cond_c
-    const-string v1, "APRS AUS"
+    const-string v1, "APRS OFF"
 
     :goto_8
     move-object v2, v1
@@ -1223,7 +1226,7 @@
     const/4 v8, 0x0
 
     .line 103
-    const-string v2, "1.5"
+    const-string v2, "1.6"
 
     const/high16 v3, 0x443a0000    # 744.0f
 

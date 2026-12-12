@@ -177,7 +177,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "G\u00fcltigen APRS-IS-Passcode eingeben"
+    const-string p1, "Enter a valid APRS-IS passcode"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -201,7 +201,7 @@
     :cond_3
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "Rufzeichen pr\u00fcfen"
+    const-string p1, "Check callsign"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -215,7 +215,7 @@
     :cond_4
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string p1, "G\u00fcltiges APRS-Rufzeichen mit SSID 1\u201315 eingeben"
+    const-string p1, "Enter a valid APRS callsign with SSID"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

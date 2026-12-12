@@ -298,7 +298,7 @@
 
     .line 28
     :cond_2
-    const-string p0, "Handylautsprecher nicht ausw\u00e4hlbar"
+    const-string p0, "Cannot select phone speaker"
 
     new-instance p2, Ljava/lang/IllegalStateException;
 
@@ -335,7 +335,7 @@
     new-instance p0, Ljava/lang/IllegalStateException;
 
     .line 20
-    const-string p1, "Handylautsprecher nicht verf\u00fcgbar"
+    const-string p1, "Phone speaker unavailable"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -589,7 +589,7 @@
     goto :goto_0
 
     :cond_1
-    const-string p1, "Android hat den Handylautsprecher nicht geroutet"
+    const-string p1, "Android rejected the phone speaker"
 
     new-instance v1, Ljava/lang/IllegalStateException;
 
@@ -637,7 +637,7 @@
 
     if-nez p1, :cond_3
 
-    const-string p1, "Lokale Wiedergabe fehlgeschlagen"
+    const-string p1, "Local playback failed"
 
     :cond_3
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;

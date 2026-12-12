@@ -203,7 +203,7 @@
 
     aput-object v1, v0, v2
 
-    const-string v1, "Rufzeichen"
+    const-string v1, "Callsign"
 
     const-string v2, "call"
 
@@ -1068,7 +1068,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Einrichtungsstatus konnte nicht gespeichert werden"
+    const-string p1, "Could not save setup status"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1927,7 +1927,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Einstellungen konnten nicht gespeichert werden"
+    const-string p1, "Could not save settings"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

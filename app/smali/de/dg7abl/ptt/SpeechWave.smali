@@ -405,7 +405,7 @@
     :cond_0
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Nur unkomprimiertes PCM unterst\u00fctzt"
+    const-string v1, "Only uncompressed PCM supported"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -472,7 +472,7 @@
     :cond_4
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "WAV-Padding fehlt"
+    const-string v1, "Missing WAV padding"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -486,7 +486,7 @@
     :cond_5
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "WAV-Block abgeschnitten"
+    const-string v1, "Truncated WAV block"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -974,7 +974,7 @@
     :cond_10
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Sprachausgabe ist leer oder zu leise"
+    const-string v1, "Speech output empty or too short"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -996,7 +996,7 @@
     :cond_12
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Ansage muss zwischen 0,1 und 90 Sekunden lang sein"
+    const-string v1, "Announcement must be between 0.1 and 90 seconds"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1010,7 +1010,7 @@
     :cond_13
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Ung\u00fcltige PCM-Blockgr\u00f6\u00dfe"
+    const-string v1, "Invalid PCM block size"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1024,7 +1024,7 @@
     :cond_14
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "WAV-Format nicht unterst\u00fctzt"
+    const-string v1, "Unsupported WAV format"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1038,7 +1038,7 @@
     :cond_15
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Unvollst\u00e4ndiges WAV"
+    const-string v1, "Incomplete WAV"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1052,7 +1052,7 @@
     :cond_16
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Sprachausgabe liefert kein PCM-WAV"
+    const-string v1, "Speech output is not PCM"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -1066,7 +1066,7 @@
     :cond_17
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Sprachdatei fehlt oder ist zu gro\u00df"
+    const-string v1, "Voice file missing or too short"
 
     invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

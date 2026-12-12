@@ -449,7 +449,7 @@
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "Passcode konnte nicht gespeichert werden"
+    const-string p1, "Could not save passcode"
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 

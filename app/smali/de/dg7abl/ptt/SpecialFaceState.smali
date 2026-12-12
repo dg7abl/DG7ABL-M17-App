@@ -197,7 +197,7 @@
 
     if-eqz p12, :cond_1
 
-    const-string p2, "NICHT VERBUNDEN"
+    const-string p2, "DISCONNECTED"
 
     :cond_1
     and-int/lit8 p12, p11, 0x4
@@ -211,7 +211,7 @@
 
     if-eqz p12, :cond_3
 
-    const-string p4, "GPS AUS"
+    const-string p4, "GPS OFF"
 
     :cond_3
     and-int/lit8 p12, p11, 0x10

@@ -1933,7 +1933,7 @@
     .line 710
     sget-object v1, Lde/dg7abl/ptt/AprsCodec;->INSTANCE:Lde/dg7abl/ptt/AprsCodec;
 
-    const-string v2, "1.5"
+    const-string v2, "1.6"
 
     invoke-virtual {v1, v2}, Lde/dg7abl/ptt/AprsCodec;->version(Ljava/lang/String;)Ljava/lang/String;
 
@@ -1941,7 +1941,7 @@
 
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "euro.aprs2.net:14580\n\u00d6ffentliche GPS-Position jede Minute, auch bei App im Hintergrund oder ausgeschaltetem Bildschirm.\nAPRS l\u00e4uft bis zum Ausschalten weiter; in der App oder \u00fcber die APRS-Benachrichtigung beenden.\nKommentar: DG7ABL MultiMApp v"
+    const-string v3, "euro.aprs2.net:14580\nPublic GPS position every minute, including in the background or with the screen off.\nAPRS continues until you stop it in the app or via its notification.\nComment: DG7ABL MultiMApp v"
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -2007,7 +2007,7 @@
     invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 712
-    const-string v1, "APRS-Rufzeichen"
+    const-string v1, "APRS callsign"
 
     const/high16 v2, 0x41600000    # 14.0f
 
@@ -2050,7 +2050,7 @@
     invoke-virtual {v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 715
-    const-string v1, "APRS-IS-Passcode"
+    const-string v1, "APRS-IS passcode"
 
     move-object v0, p0
 
@@ -2075,12 +2075,12 @@
 
     if-nez v1, :cond_0
 
-    const-string v1, "Passcode eingeben"
+    const-string v1, "Enter passcode"
 
     goto :goto_0
 
     :cond_0
-    const-string v1, "Gespeichert \u2013 leer lassen zum Beibehalten"
+    const-string v1, "Saved \u2013 leave blank to keep"
 
     :goto_0
     check-cast v1, Ljava/lang/CharSequence;
@@ -2099,7 +2099,7 @@
     const/4 v6, 0x0
 
     .line 718
-    const-string v1, "F\u00fcr APRS bitte pr\u00e4zisen Standort freigeben. Positionen \u00e4lter als 60 s oder ungenauer als 200 m werden nicht gesendet."
+    const-string v1, "Allow precise location for APRS. Positions older than 60 seconds or less accurate than 200 m will not be sent."
 
     const/high16 v2, 0x41400000    # 12.0f
 
@@ -2145,7 +2145,7 @@
     move-result-object v0
 
     .line 720
-    const-string v1, "Abbrechen"
+    const-string v1, "Cancel"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2155,7 +2155,7 @@
 
     move-result-object v0
 
-    const-string v1, "Speichern"
+    const-string v1, "Save"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -2312,7 +2312,7 @@
     goto :goto_0
 
     :cond_0
-    const-string p4, "Bei ge\u00e4ndertem Rufzeichen Passcode neu eingeben"
+    const-string p4, "Re-enter passcode if callsign changes"
 
     new-instance p5, Ljava/lang/IllegalArgumentException;
 
@@ -2454,7 +2454,7 @@
     goto :goto_3
 
     :cond_6
-    const-string p1, "Angaben pr\u00fcfen"
+    const-string p1, "Check details"
 
     :goto_3
     check-cast p1, Ljava/lang/CharSequence;
@@ -2540,7 +2540,7 @@
 
     invoke-direct {v4, v2}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v5, "Rufzeichen"
+    const-string v5, "Callsign"
 
     check-cast v5, Ljava/lang/CharSequence;
 
@@ -2694,7 +2694,7 @@
     invoke-virtual {v5, v3}, Landroid/widget/EditText;->setSingleLine(Z)V
 
     .line 792
-    const-string v3, "Eigene ID eingeben"
+    const-string v3, "Enter your ID"
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -2741,7 +2741,7 @@
     invoke-direct {v3, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 798
-    const-string v4, "D-STAR-Anmeldung"
+    const-string v4, "D-STAR login"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -2758,13 +2758,13 @@
 
     if-eqz v4, :cond_3
 
-    const-string v4, "Wenn du das Rufzeichen \u00e4nderst, verbindet sich die App neu."
+    const-string v4, "Re-enter the passcode after changing your callsign"
 
     goto :goto_2
 
     .line 800
     :cond_3
-    const-string v4, "Gib Rufzeichen und D-STAR-ID an."
+    const-string v4, "Enter callsign and D-STAR ID"
 
     :goto_2
     check-cast v4, Ljava/lang/CharSequence;
@@ -2790,7 +2790,7 @@
     move-result-object v0
 
     .line 802
-    const-string v2, "Abbrechen"
+    const-string v2, "Cancel"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -2801,12 +2801,12 @@
     if-eqz p1, :cond_4
 
     .line 803
-    const-string v2, "Speichern und verbinden"
+    const-string v2, "Save and connect"
 
     goto :goto_3
 
     :cond_4
-    const-string v2, "Speichern"
+    const-string v2, "Save"
 
     :goto_3
     check-cast v2, Ljava/lang/CharSequence;
@@ -3216,7 +3216,7 @@
     invoke-virtual {v1, v3}, Landroid/widget/Spinner;->setSelection(I)V
 
     .line 1131
-    const-string v3, "D-STAR-Server ausw\u00e4hlen"
+    const-string v3, "Select D-STAR server"
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -3278,7 +3278,7 @@
     invoke-direct {v4, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 1139
-    const-string v2, "Server ausw\u00e4hlen"
+    const-string v2, "Select server"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3294,7 +3294,7 @@
     move-result-object v2
 
     .line 1141
-    const-string v3, "Abbrechen"
+    const-string v3, "Cancel"
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -3305,7 +3305,7 @@
     move-result-object v2
 
     .line 1142
-    const-string v3, "Speichern"
+    const-string v3, "Save"
 
     check-cast v3, Ljava/lang/CharSequence;
 
@@ -3466,7 +3466,7 @@
 
     invoke-direct {v1, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "Deutsche Offline-Stimme"
+    const-string v2, "German offline voice"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3496,7 +3496,7 @@
 
     move-result-object v2
 
-    const-string v3, ". Falls noch keine deutsche Offline-Stimme installiert ist, bitte die Sprachdaten in Android erg\u00e4nzen. Es wird keine Netzwerkstimme mit deiner Position verwendet."
+    const-string v3, ". Install a German offline voice in Android if needed. No online voice will receive your position."
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3513,7 +3513,7 @@
     move-result-object v1
 
     .line 889
-    const-string v2, "Schlie\u00dfen"
+    const-string v2, "Close"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3522,7 +3522,7 @@
     move-result-object v1
 
     .line 890
-    const-string v2, "Sprachdaten"
+    const-string v2, "Voice data"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3580,7 +3580,7 @@
     const/4 v6, 0x0
 
     .line 897
-    const-string v1, "W\u00e4hle nach der lokalen H\u00f6rprobe eine Frauenstimme. Android liefert keine verl\u00e4ssliche Geschlechtsangabe. Die Probe wird NICHT ausgesendet."
+    const-string v1, "Choose a voice after the local preview"
 
     const/high16 v2, 0x41600000    # 14.0f
 
@@ -3797,7 +3797,7 @@
 
     invoke-direct {v1, p0, v9, v13}, Lde/dg7abl/ptt/MainActivity$$ExternalSyntheticLambda61;-><init>(Lde/dg7abl/ptt/MainActivity;Ljava/util/List;Landroid/widget/Spinner;)V
 
-    const-string v2, "H\u00f6rprobe \u00b7 nur lokal"
+    const-string v2, "Local preview only"
 
     invoke-direct {p0, v2, v1}, Lde/dg7abl/ptt/MainActivity;->radioKey(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/Button;
 
@@ -3812,7 +3812,7 @@
     const/4 v6, 0x0
 
     .line 906
-    const-string v1, "SOS: drei Sekunden halten. STOP oder PTT bricht ab. Eine Aussendung erfolgt nur auf dem verbundenen D-STAR-Server; kein Leitstellen-Notruf."
+    const-string v1, "Hold SOS for three seconds. STOP or PTT cancels. Transmits only to the connected D-STAR server, not to emergency services."
 
     const/high16 v2, 0x41500000    # 13.0f
 
@@ -3843,7 +3843,7 @@
 
     invoke-direct {v1, v11}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "SOS-Frauenstimme"
+    const-string v2, "SOS female voice"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3858,7 +3858,7 @@
     move-result-object v1
 
     .line 908
-    const-string v2, "Abbrechen"
+    const-string v2, "Cancel"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3867,7 +3867,7 @@
     move-result-object v1
 
     .line 909
-    const-string v2, "Stimme \u00fcbernehmen"
+    const-string v2, "Use voice"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -3895,7 +3895,7 @@
     .line 884
     :cond_9
     :goto_4
-    const-string v1, "Ansagestimme nur au\u00dferhalb einer Sendung einstellen"
+    const-string v1, "Change voice while idle"
 
     invoke-direct {p0, v1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -3948,7 +3948,7 @@
 
     if-eqz p1, :cond_0
 
-    const-string p1, "Bitte deutsche Offline-Sprachdaten in den Android-Sprachausgabe-Einstellungen installieren"
+    const-string p1, "Install German offline voice data"
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -4022,7 +4022,7 @@
 
     if-nez p1, :cond_1
 
-    const-string p1, "H\u00f6rprobe fehlgeschlagen"
+    const-string p1, "Preview failed"
 
     :cond_1
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
@@ -4061,7 +4061,7 @@
 
     invoke-virtual {p3, p1}, Lde/dg7abl/ptt/SosSpeech;->choose(Landroid/speech/tts/Voice;)V
 
-    const-string p1, "Stimme gespeichert. F\u00fcr SOS den Knopf drei Sekunden halten."
+    const-string p1, "Voice saved. Hold SOS to transmit."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -4131,7 +4131,7 @@
     invoke-virtual {v0, v3, v4, v2, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 954
-    const-string v2, "Senden \u00b7 TX"
+    const-string v2, "Transmit \u00b7 TX"
 
     iget-object v3, p0, Lde/dg7abl/ptt/MainActivity;->transmitTone:Lde/dg7abl/ptt/ToneSettings;
 
@@ -4140,7 +4140,7 @@
     move-result-object v2
 
     .line 955
-    const-string v3, "Empfang \u00b7 RX"
+    const-string v3, "Receive \u00b7 RX"
 
     iget-object v4, p0, Lde/dg7abl/ptt/MainActivity;->receiveTone:Lde/dg7abl/ptt/ToneSettings;
 
@@ -4153,7 +4153,7 @@
 
     invoke-direct {v4, p0}, Lde/dg7abl/ptt/MainActivity$$ExternalSyntheticLambda3;-><init>(Lde/dg7abl/ptt/MainActivity;)V
 
-    const-string v5, "SOS-Frauenstimme / H\u00f6rprobe"
+    const-string v5, "SOS female voice / preview"
 
     invoke-direct {p0, v5, v4}, Lde/dg7abl/ptt/MainActivity;->radioKey(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/Button;
 
@@ -4207,7 +4207,7 @@
     move-result-object v0
 
     .line 960
-    const-string v1, "Abbrechen"
+    const-string v1, "Cancel"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -4225,7 +4225,7 @@
     move-result-object v0
 
     .line 962
-    const-string v1, "Speichern"
+    const-string v1, "Save"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -4503,7 +4503,7 @@
     invoke-virtual {p0, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 949
-    const-string p2, "H\u00f6hen"
+    const-string p2, "Treble"
 
     invoke-virtual {p3}, Lde/dg7abl/ptt/ToneSettings;->getTreble()I
 
@@ -4514,7 +4514,7 @@
     move-result-object p2
 
     .line 950
-    const-string v0, "Mitten"
+    const-string v0, "Midrange"
 
     invoke-virtual {p3}, Lde/dg7abl/ptt/ToneSettings;->getMids()I
 
@@ -4525,7 +4525,7 @@
     move-result-object v0
 
     .line 951
-    const-string v1, "Tiefen"
+    const-string v1, "Bass"
 
     invoke-virtual {p3}, Lde/dg7abl/ptt/ToneSettings;->getBass()I
 
@@ -5454,7 +5454,7 @@
     move-result-object p0
 
     .line 334
-    const-string p1, "Sendet bei Sprach-PTT eine frische GPS-A-Position im D-STAR-Datenkanal. Ortsname (QTH) bleibt parallel m\u00f6glich. Keine Position bei der 73-Tonfolge. APRS-IS ist separat; eine Weiterleitung von Reflektoren zu APRS ist nicht garantiert."
+    const-string p1, "Sends a recent GPS-A position via the D-STAR data channel during voice PTT. QTH can also be sent. No position during the 73 tone sequence. APRS-IS is separate. Reflector forwarding to APRS is not guaranteed."
 
     check-cast p1, Ljava/lang/CharSequence;
 
@@ -7315,7 +7315,7 @@
     :cond_15
     new-instance v6, Ljava/lang/StringBuilder;
 
-    const-string v7, "Anmeldung \u00b7 "
+    const-string v7, "Login \u00b7 "
 
     invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -7330,7 +7330,7 @@
     goto :goto_6
 
     :cond_16
-    const-string v1, "Anmeldung einstellen"
+    const-string v1, "Set up login"
 
     :goto_6
     check-cast v1, Ljava/lang/CharSequence;
@@ -7353,7 +7353,7 @@
 
     if-eqz v6, :cond_18
 
-    const-string v6, "SOS \u00b7 Ansage wird vorbereitet"
+    const-string v6, "SOS \u00b7 preparing announcement"
 
     :goto_7
     check-cast v6, Ljava/lang/CharSequence;
@@ -7571,12 +7571,12 @@
 
     if-eqz v1, :cond_24
 
-    const-string v1, "Trennen"
+    const-string v1, "Disconnect"
 
     goto :goto_d
 
     :cond_24
-    const-string v1, "Verbinden"
+    const-string v1, "Connect"
 
     :goto_d
     check-cast v1, Ljava/lang/CharSequence;
@@ -7747,7 +7747,7 @@
     if-ne v8, v7, :cond_2f
 
     .line 1199
-    const-string v8, "Funkstatus: Empfang"
+    const-string v8, "Radio: receiving"
 
     goto :goto_11
 
@@ -7761,13 +7761,13 @@
 
     .line 1198
     :cond_30
-    const-string v8, "Funkstatus: Senden"
+    const-string v8, "Radio: transmitting"
 
     goto :goto_11
 
     .line 1200
     :cond_31
-    const-string v8, "Funkstatus: Leerlauf"
+    const-string v8, "Radio: idle"
 
     .line 1197
     :goto_11
@@ -8074,25 +8074,25 @@
     if-eq p1, v0, :cond_43
 
     .line 1227
-    const-string v0, "PTT \u00b7 NICHT BEREIT"
+    const-string v0, "PTT \u00b7 NOT READY"
 
     goto :goto_17
 
     .line 1224
     :cond_43
-    const-string v0, "SIGNAL \u00b7 ABBRECHEN"
+    const-string v0, "SIGNAL \u00b7 CANCEL"
 
     goto :goto_17
 
     .line 1225
     :cond_44
-    const-string v0, "PTT \u00b7 SENDET"
+    const-string v0, "PTT \u00b7 TRANSMITTING"
 
     goto :goto_17
 
     .line 1226
     :cond_45
-    const-string v0, "PTT \u00b7 HALTEN"
+    const-string v0, "PTT \u00b7 HOLD"
 
     .line 1227
     :goto_17
@@ -8208,7 +8208,7 @@
 
     if-nez p1, :cond_4b
 
-    const-string v5, "Mikrofonzugriff f\u00fcr Sprach-PTT erlauben."
+    const-string v5, "Microphone access required for voice PTT"
 
     :cond_4b
     move-object p1, v5
@@ -8529,7 +8529,7 @@
     .line 1036
     sget-object v2, Lde/dg7abl/ptt/AppTechnicalInfo;->INSTANCE:Lde/dg7abl/ptt/AppTechnicalInfo;
 
-    const-string v3, "1.5"
+    const-string v3, "1.6"
 
     invoke-virtual {v2, v3}, Lde/dg7abl/ptt/AppTechnicalInfo;->text(Ljava/lang/String;)Ljava/lang/String;
 
@@ -8705,7 +8705,7 @@
 
     move-result-object p0
 
-    const-string v0, "Schlie\u00dfen"
+    const-string v0, "Close"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -8783,7 +8783,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "PTT einrichten"
+    const-string v1, "Set up PTT"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -8797,13 +8797,13 @@
 
     const/4 v2, 0x0
 
-    const-string v3, "Hardwaretaste am Telefon benutzen"
+    const-string v3, "Use phone hardware button"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x1
 
-    const-string v3, "Bluetooth-PTT"
+    const-string v3, "Bluetooth PTT"
 
     aput-object v3, v1, v2
 
@@ -8818,7 +8818,7 @@
     move-result-object p0
 
     .line 1099
-    const-string v0, "Zur\u00fcck"
+    const-string v0, "Back"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -8916,7 +8916,7 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "F\u00fcr "
+    const-string v2, "For "
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -8924,7 +8924,7 @@
 
     move-result-object v0
 
-    const-string v1, " ist keine passende Stationsliste hinterlegt."
+    const-string v1, " has no matching station list."
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -8940,7 +8940,7 @@
 
     move-result-object p0
 
-    const-string v0, "Schlie\u00dfen"
+    const-string v0, "Close"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -9169,7 +9169,7 @@
 
     if-eqz p1, :cond_6
 
-    const-string p1, "Zum Serverwechsel zuerst \u00fcber MEN\u00dc trennen."
+    const-string p1, "Disconnect via MENU before changing servers."
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -9267,7 +9267,7 @@
 
     invoke-direct {p1, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "App beenden?"
+    const-string v0, "Exit app?"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -9275,7 +9275,7 @@
 
     move-result-object p1
 
-    const-string v0, "Abbrechen"
+    const-string v0, "Cancel"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -9285,7 +9285,7 @@
 
     move-result-object p1
 
-    const-string v0, "Beenden"
+    const-string v0, "Exit"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -9482,7 +9482,7 @@
     :cond_11
     invoke-direct {p0}, Lde/dg7abl/ptt/MainActivity;->releasePtt()V
 
-    const-string p1, "Hauptansicht \u00b7 Funktionen \u00fcber MEN\u00dc oder OK"
+    const-string p1, "Main view \u00b7 functions via keypad"
 
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -9582,7 +9582,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "ALLE FUNKTIONEN"
+    const-string v1, "ALL FUNCTIONS"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -9650,19 +9650,19 @@
 
     const/16 v2, 0x9
 
-    const-string v3, "Lautst\u00e4rke"
+    const-string v3, "Volume"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0xa
 
-    const-string v3, "SOS / Optionen"
+    const-string v3, "SOS / options"
 
     aput-object v3, v1, v2
 
     const/16 v2, 0xb
 
-    const-string v3, "Beenden"
+    const-string v3, "Exit"
 
     aput-object v3, v1, v2
 
@@ -9683,7 +9683,7 @@
     move-result-object p0
 
     .line 1032
-    const-string v0, "Zur\u00fcck"
+    const-string v0, "Back"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -9846,7 +9846,7 @@
 
     move-result-object v0
 
-    const-string v1, "73 mit 75 Zeichen/min aussenden?"
+    const-string v1, "Send 73 at 75 characters/min"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -9864,7 +9864,7 @@
 
     move-result-object v0
 
-    const-string v1, "Senden"
+    const-string v1, "Transmit"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -9883,7 +9883,7 @@
     .line 1056
     :cond_1
     :goto_0
-    const-string v0, "73: keine sendebereite Verbindung"
+    const-string v0, "73: no connection ready to transmit"
 
     invoke-direct {p0, v0}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -9918,7 +9918,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "OPTIONEN"
+    const-string v1, "OPTIONS"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -9938,12 +9938,12 @@
 
     if-eqz v2, :cond_0
 
-    const-string v2, "Verbindung trennen"
+    const-string v2, "Disconnect"
 
     goto :goto_0
 
     :cond_0
-    const-string v2, "Verbinden"
+    const-string v2, "Connect"
 
     :goto_0
     const/4 v3, 0x0
@@ -9954,12 +9954,12 @@
 
     if-eqz v2, :cond_1
 
-    const-string v2, "Entmuten"
+    const-string v2, "Unmute"
 
     goto :goto_1
 
     :cond_1
-    const-string v2, "Stummschalten"
+    const-string v2, "Mute"
 
     :goto_1
     const/4 v3, 0x1
@@ -9968,7 +9968,7 @@
 
     const/4 v2, 0x2
 
-    const-string v3, "Lautst\u00e4rke"
+    const-string v3, "Volume"
 
     aput-object v3, v1, v2
 
@@ -9980,13 +9980,13 @@
 
     const/4 v2, 0x4
 
-    const-string v3, "SOS \u00b7 Stimme / H\u00f6rprobe"
+    const-string v3, "SOS \u00b7 voice / preview"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x5
 
-    const-string v3, "SOS \u00b7 Sendetaste (3 s halten)"
+    const-string v3, "SOS \u00b7 transmit (hold for 3 s)"
 
     aput-object v3, v1, v2
 
@@ -10004,7 +10004,7 @@
 
     const/16 v2, 0x8
 
-    const-string v3, "App vollst\u00e4ndig ausschalten"
+    const-string v3, "Shut down app"
 
     aput-object v3, v1, v2
 
@@ -10195,7 +10195,7 @@
     move-object v2, v3
 
     :cond_0
-    const-string v4, "Ort als QTH mitsenden"
+    const-string v4, "Send place name as QTH"
 
     invoke-static {v0, p0, v4, v2}, Lde/dg7abl/ptt/MainActivity;->specialPositionMenu$option(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/MainActivity;Ljava/lang/String;Landroid/widget/CheckBox;)V
 
@@ -10210,7 +10210,7 @@
     move-object v2, v3
 
     :cond_1
-    const-string v4, "D-PRS bei Sprach-PTT"
+    const-string v4, "D-PRS during voice PTT"
 
     invoke-static {v0, p0, v4, v2}, Lde/dg7abl/ptt/MainActivity;->specialPositionMenu$option(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/MainActivity;Ljava/lang/String;Landroid/widget/CheckBox;)V
 
@@ -10225,7 +10225,7 @@
     move-object v2, v3
 
     :cond_2
-    const-string v4, "APRS-IS \u00b7 jede Minute"
+    const-string v4, "APRS-IS \u00b7 every minute"
 
     invoke-static {v0, p0, v4, v2}, Lde/dg7abl/ptt/MainActivity;->specialPositionMenu$option(Landroid/widget/LinearLayout;Lde/dg7abl/ptt/MainActivity;Ljava/lang/String;Landroid/widget/CheckBox;)V
 
@@ -10234,7 +10234,7 @@
 
     invoke-direct {v2, v1}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    const-string v4, "APRS-Rufzeichen / Passcode"
+    const-string v4, "APRS callsign / passcode"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -10255,7 +10255,7 @@
 
     invoke-direct {v2, v1}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    const-string v4, "GPS / Standortfreigabe"
+    const-string v4, "GPS / location access"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -10290,7 +10290,7 @@
 
     move-result-object p0
 
-    const-string v0, "Zur\u00fcck"
+    const-string v0, "Back"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -10446,7 +10446,7 @@
 
     const/4 v11, 0x0
 
-    const-string v6, "SOS drei Sekunden halten. Kurzer Tipp: Stimme/H\u00f6rprobe. STOP beendet die Aussendung."
+    const-string v6, "Hold SOS for three seconds. Tap for voice and preview. STOP ends transmission."
 
     const/high16 v7, 0x41500000    # 13.0f
 
@@ -10541,7 +10541,7 @@
 
     invoke-direct {p0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "SOS \u00b7 SPRACHANSAGE"
+    const-string v1, "SOS \u00b7 VOICE MESSAGE"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10555,7 +10555,7 @@
 
     move-result-object p0
 
-    const-string v0, "Schlie\u00dfen"
+    const-string v0, "Close"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -10789,7 +10789,7 @@
 
     invoke-direct {p0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "LAUTST\u00c4RKE \u00b7 5-%-RASTEN"
+    const-string v1, "VOLUME \u00b7 5% STEPS"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -10803,7 +10803,7 @@
 
     move-result-object p0
 
-    const-string v0, "Zur\u00fcck"
+    const-string v0, "Back"
 
     check-cast v0, Ljava/lang/CharSequence;
 
@@ -11329,7 +11329,7 @@
     if-nez p2, :cond_4
 
     .line 873
-    const-string p0, "SOS abgebrochen: Funkverbindung oder Rufzeichen ge\u00e4ndert"
+    const-string p0, "SOS cancelled: radio disconnected"
 
     invoke-direct {p1, p0}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -11339,7 +11339,7 @@
     if-nez p3, :cond_5
 
     .line 874
-    const-string p0, "SOS abgebrochen: Position inzwischen veraltet. Bitte erneut ausl\u00f6sen."
+    const-string p0, "SOS cancelled: position expired"
 
     invoke-direct {p1, p0}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -11362,7 +11362,7 @@
     :cond_6
     if-nez p0, :cond_7
 
-    const-string p0, "SOS konnte nicht gestartet werden"
+    const-string p0, "Could not start SOS"
 
     invoke-direct {p1, p0}, Lde/dg7abl/ptt/MainActivity;->notice(Ljava/lang/String;)V
 
@@ -11717,7 +11717,7 @@
     .line 699
     sget-object v0, Lde/dg7abl/ptt/AprsRuntime;->INSTANCE:Lde/dg7abl/ptt/AprsRuntime;
 
-    const-string v1, "APRS konnte nicht starten \u00b7 Standortfreigabe pr\u00fcfen"
+    const-string v1, "APRS could not start \u00b7 check location access"
 
     invoke-virtual {v0, v1}, Lde/dg7abl/ptt/AprsRuntime;->setStatus(Ljava/lang/String;)V
 
@@ -11816,7 +11816,7 @@
 
     if-ne v3, v7, :cond_3
 
-    const-string v3, "GPS AUS"
+    const-string v3, "GPS OFF"
 
     goto :goto_1
 
@@ -11828,7 +11828,7 @@
     throw v0
 
     :cond_4
-    const-string v3, "GPS SUCHE"
+    const-string v3, "GPS SEARCH"
 
     goto :goto_1
 
@@ -11855,7 +11855,7 @@
 
     if-nez v3, :cond_6
 
-    const-string v3, "SENDET"
+    const-string v3, "TRANSMITTING"
 
     :cond_6
     new-instance v7, Ljava/lang/StringBuilder;
@@ -11894,7 +11894,7 @@
 
     if-nez v3, :cond_8
 
-    const-string v3, "NUR EMPFANG"
+    const-string v3, "RECEIVE ONLY"
 
     goto :goto_2
 
@@ -11907,7 +11907,7 @@
 
     if-eqz v3, :cond_9
 
-    const-string v3, "VERBUNDEN"
+    const-string v3, "CONNECTED"
 
     goto :goto_2
 
@@ -11920,12 +11920,12 @@
 
     if-eqz v3, :cond_a
 
-    const-string v3, "VERBINDE..."
+    const-string v3, "CONNECTING..."
 
     goto :goto_2
 
     :cond_a
-    const-string v3, "NICHT VERBUNDEN"
+    const-string v3, "DISCONNECTED"
 
     goto :goto_2
 
@@ -11956,7 +11956,7 @@
 
     if-nez v3, :cond_b
 
-    const-string v3, "MIKROFON FREIGEBEN: TASTE 6"
+    const-string v3, "ENABLE MICROPHONE: KEY 6"
 
     goto :goto_5
 
@@ -12013,7 +12013,7 @@
     goto :goto_5
 
     :cond_d
-    const-string v3, "7 VERBINDEN | 0 LAUTSTARKE"
+    const-string v3, "7 CONNECT | 0 VOLUME"
 
     goto :goto_5
 
@@ -12050,7 +12050,7 @@
 
     const/16 v17, 0x0
 
-    const-string v13, "Luftlinie"
+    const-string v13, "Straight-line distance"
 
     const-string v14, ""
 
@@ -12872,7 +12872,7 @@
     if-eqz v4, :cond_e
 
     .line 188
-    const-string v4, "TX-EQ: Anhebung wurde am EQ-Endanschlag (+12 dB) begrenzt."
+    const-string v4, "TX EQ: boost limited to +12 dB."
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -13146,7 +13146,7 @@
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     .line 222
-    const-string v5, "Digitalfunke \u2013 D-Emblem und Schriftzug, by DG7ABL"
+    const-string v5, "Digital radio \u2013 D emblem and controls"
 
     check-cast v5, Ljava/lang/CharSequence;
 
@@ -13231,7 +13231,7 @@
     invoke-virtual {v5, v6}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 232
-    const-string v6, "Funkstatus: Leerlauf"
+    const-string v6, "Radio: idle"
 
     check-cast v6, Ljava/lang/CharSequence;
 
@@ -13307,7 +13307,7 @@
     invoke-virtual {v5, v6}, Landroid/widget/ImageButton;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 237
-    const-string v6, "App vollst\u00e4ndig beenden, Funk und APRS ausschalten"
+    const-string v6, "Exit the app and stop radio operation"
 
     check-cast v6, Ljava/lang/CharSequence;
 
@@ -13394,7 +13394,7 @@
     invoke-virtual {v5, v6, v9, v11, v9}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 245
-    const-string v6, "Dashboard: aktuell eingeloggte Stationen"
+    const-string v6, "Dashboard: connected stations"
 
     check-cast v6, Ljava/lang/CharSequence;
 
@@ -13863,7 +13863,7 @@
 
     move/from16 v24, v2
 
-    const-string v2, "Nicht verbunden"
+    const-string v2, "Disconnected"
 
     const/high16 v3, 0x41980000    # 19.0f
 
@@ -13944,7 +13944,7 @@
 
     const/4 v7, 0x0
 
-    const-string v2, "RX \u00b7 Zuletzt empfangen"
+    const-string v2, "RX \u00b7 Last received"
 
     const/high16 v3, 0x41800000    # 16.0f
 
@@ -14079,7 +14079,7 @@
 
     invoke-direct {v3, v1}, Lde/dg7abl/ptt/MainActivity$$ExternalSyntheticLambda56;-><init>(Lde/dg7abl/ptt/MainActivity;)V
 
-    const-string v4, "Verbinden"
+    const-string v4, "Connect"
 
     invoke-direct {v1, v4, v3}, Lde/dg7abl/ptt/MainActivity;->radioKey(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/Button;
 
@@ -14092,7 +14092,7 @@
 
     invoke-direct {v3, v1}, Lde/dg7abl/ptt/MainActivity$$ExternalSyntheticLambda57;-><init>(Lde/dg7abl/ptt/MainActivity;)V
 
-    const-string v4, "Server w\u00e4hlen"
+    const-string v4, "Choose server"
 
     invoke-direct {v1, v4, v3}, Lde/dg7abl/ptt/MainActivity;->radioKey(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/Button;
 
@@ -14197,7 +14197,7 @@
 
     invoke-direct {v3, v1}, Lde/dg7abl/ptt/MainActivity$$ExternalSyntheticLambda58;-><init>(Lde/dg7abl/ptt/MainActivity;)V
 
-    const-string v4, "Anmeldung einstellen"
+    const-string v4, "Set up login"
 
     invoke-direct {v1, v4, v3}, Lde/dg7abl/ptt/MainActivity;->radioKey(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/Button;
 
@@ -14301,7 +14301,7 @@
     invoke-direct {v3, v12}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
 
     .line 318
-    const-string v4, "Ort mitsenden"
+    const-string v4, "Send location"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -14842,7 +14842,7 @@
     invoke-virtual {v2, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 408
-    const-string v3, "EMPFANGSLAUTST\u00c4RKE"
+    const-string v3, "RECEIVE VOLUME"
 
     iget v5, v1, Lde/dg7abl/ptt/MainActivity;->muted:I
 
@@ -15010,7 +15010,7 @@
     invoke-virtual {v7, v11, v10, v14, v10}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 444
-    const-string v11, "73 mit 75 Zeichen pro Minute morsen"
+    const-string v11, "Send 73 in Morse at 75 characters per minute"
 
     check-cast v11, Ljava/lang/CharSequence;
 
@@ -15055,7 +15055,7 @@
     invoke-virtual {v7, v10, v10, v10, v10}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 448
-    const-string v4, "SOS: drei Sekunden halten. Antippen f\u00fcr Stimme und lokale H\u00f6rprobe. W\u00e4hrend SOS antippen zum Abbrechen."
+    const-string v4, "Hold SOS for three seconds. Tap for voice and local preview. Tap during SOS to cancel."
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -15405,7 +15405,7 @@
     const/4 v7, 0x0
 
     .line 506
-    const-string v2, "DG7ABL MultiMApp \u00b7 1.5"
+    const-string v2, "DG7ABL MultiMApp \u00b7 1.6"
 
     const/high16 v3, 0x41300000    # 11.0f
 
@@ -15439,7 +15439,7 @@
     invoke-virtual {v0, v2, v5, v3, v4}, Landroid/widget/TextView;->setShadowLayer(FFFI)V
 
     .line 508
-    const-string v2, "Version 1.5"
+    const-string v2, "Version 1.6"
 
     check-cast v2, Ljava/lang/CharSequence;
 

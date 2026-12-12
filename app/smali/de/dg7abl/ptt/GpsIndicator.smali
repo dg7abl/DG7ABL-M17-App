@@ -115,7 +115,7 @@
     if-ne v0, v1, :cond_0
 
     .line 23
-    const-string v0, "GPS: GPS aus oder pr\u00e4ziser Standort nicht freigegeben. Tippen f\u00fcr Einstellungen."
+    const-string v0, "GPS: disabled or precise location unavailable"
 
     goto :goto_0
 
@@ -129,13 +129,13 @@
 
     .line 22
     :cond_1
-    const-string v0, "GPS: Suche nach aktuellem Positionsfix"
+    const-string v0, "GPS: searching for current position"
 
     goto :goto_0
 
     .line 21
     :cond_2
-    const-string v0, "GPS: aktueller Satellitenfix, Genauigkeit h\u00f6chstens 200 Meter"
+    const-string v0, "GPS: current satellite fix, "
 
     .line 20
     :goto_0
