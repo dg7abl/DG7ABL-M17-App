@@ -15,7 +15,22 @@ jobs:
           persist-credentials: false
       - run: |
           cd app/smali/de/dg7abl/ptt
-          ls | grep -v '\$'
-          grep -h 'const-string' *.smali | sed 's/.*const-string[^"]*//' | sort -u | grep -E '([A-Za-z]{2} [A-Za-z]|[A-Z]{5,}|\\u00)' | grep -vE '(^"android\.|^"java\.|null cannot be cast|^"L[a-z]+/)' | sed 's/^/TEXT /'
+          grep -h 'const-string' *.smali | sed 's/.*const-string[^"]*//' | sort -u | sed 's/^/TEXT /'
           cd ../../../..
-          identify assets/m17_front.png || true
+          cat > /tmp/Preview.java <<'END'
+          import javax.imageio.ImageIO;
+          import java.io.*;
+          import java.awt.image.*;
+          class Preview {
+            public static void main(String[] args) throws Exception {
+              var src=ImageIO.read(new File("assets/m17_front.png"));
+              System.out.println("SIZE "+src.getWidth()+" x "+src.getHeight());
+              var view=new BufferedImage(512,768,1);
+              view.createGraphics().drawImage(src,0,0,512,768,null);
+              ImageIO.write(view,"jpg",new File("/tmp/view.jpg"));
+            }
+          }
+          END
+          java /tmp/Preview.java
+          base64 /tmp/view.jpg | sed 's/^/VIEW /'
+          for f in lib/arm64-v8a/*.so; do strings "$f" | grep -Ei 'VERBUNDEN|VERBINDE|getrennt|fehlgeschlagen|nicht bereit|anmeldung|empfang|reflektor' || true; done
