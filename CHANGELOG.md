@@ -4,7 +4,8 @@
 
 - English radio controls, setup screens, audio settings, APRS notices, PTT guidance, accessibility labels and diagnostics.
 - Same radio layout, touch targets, reflector data and ARM64 libraries as 1.5.
-- Version code 7. A test build uses a different signing key from 1.4 and 1.5.
+- Version code 7. Uninstall 1.5 or 1.4 before installing 1.6 on the same device. Save your settings first. The signing key changed.
+- Version 1.6 was successfully tested on an Android phone.
 
 ## 1.5 · 2026-12-12
 
