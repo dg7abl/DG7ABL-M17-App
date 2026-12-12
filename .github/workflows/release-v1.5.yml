@@ -1,0 +1,36 @@
+name: Release v1.5
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.5.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e44563d20d98723459ab31a3364996eda5e1bab7
+          persist-credentials: false
+      - name: Signierte ARM64-APK prüfen und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '9bdb85e303e08e01af16129bc6e8dec9536396ddb20d1b33a07cb158fe78c22d  DG7ABL-M17-App-Android-1.5-ARM64.apk' > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat > notes.md <<'EOF'
+          **Android ab 10 · ARM64 · Versionscode 6**
+
+          Lade unter Assets die Datei `DG7ABL-M17-App-Android-1.5-ARM64.apk` herunter. Bei installierter Version 1.4 wähle **Aktualisieren**. Beide APKs sind mit demselben Schlüssel signiert.
+
+          Version 1.5 basiert auf der rekonstruierten Version 1.4. Die fotorealistische Funkgeräteansicht, M17 mit Codec2 und optionalem FARGAN-Empfang, Reflektorwahl, PTT, Dashboard und APRS bleiben erhalten.
+
+          Build und Signatur sind geprüft. Der Handytest für 1.5 steht noch aus. Kein Support.
+
+          [Bedienungsanleitung](https://github.com/dg7abl/DG7ABL-M17-App/blob/v1.5/README.md)
+          EOF
+          gh release create v1.5 DG7ABL-M17-App-Android-1.5-ARM64.apk SHA256SUMS.txt --target e44563d20d98723459ab31a3364996eda5e1bab7 --title 'DG7ABL M17 App 1.5 – Android ARM64' --notes-file notes.md
+          gh release view v1.5 --json url,assets,isDraft
