@@ -1,57 +1,41 @@
-name: English edition 1.6
+name: Publish English edition 1.6
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/english.yml']
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  release:
-    if: github.ref == 'refs/heads/main'
+  publish:
+    if: github.repository == 'dg7abl/DG7ABL-M17-App'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Verify ARM64 build
+      - name: Verify both APKs and promote 1.6 without rebuilding
         run: |
-          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          test -x "$tools/apksigner"
-          export PATH="$tools:$PATH"
-          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o apktool.jar
-          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  apktool.jar' | sha256sum -c -
-          java -jar apktool.jar b app -o raw.apk
-          zipalign -P 16 -f 4 raw.apk aligned.apk
-          keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=M17 CI'
-          apksigner sign --ks test.jks --ks-pass pass:android --out M17-ARM64-Test.apk aligned.apk
-          apksigner verify --verbose M17-ARM64-Test.apk
-          zipalign -c -P 16 4 M17-ARM64-Test.apk
-          aapt dump badging M17-ARM64-Test.apk | grep "native-code: 'arm64-v8a'"
-          aapt dump badging M17-ARM64-Test.apk | grep "versionCode='7' versionName='1.6'"
-          mv M17-ARM64-Test.apk M17-1.6-English-ARM64-Test.apk
-          sha256sum M17-1.6-English-ARM64-Test.apk > SHA256SUMS.txt
-          sha256sum -c SHA256SUMS.txt
-      - name: Publish the English test release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+          set -euo pipefail
+          gh release download v1.5 -p '*.apk'
+          gh release download v1.6 -p '*.apk'
+          echo '9bdb85e303e08e01af16129bc6e8dec9536396ddb20d1b33a07cb158fe78c22d  DG7ABL-M17-App-Android-1.5-ARM64.apk' | sha256sum -c -
+          echo '71f1baa2392e04fb4307f50bb597d50a5303eda8654e2910e3bab283a3e2fda5  M17-1.6-English-ARM64-Test.apk' | sha256sum -c -
           cat > notes.md <<'EOF'
           I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur digital voice because their usual voice modes rely on proprietary AMBE-family codecs. I also avoid TETRA because its ACELP reference codec does not offer the same freedom to reuse and share code as Codec 2. I want radio amateurs to be able to study, modify and share the speech codec they use. That is one reason I built this app around M17 and the open-source Codec 2.
 
-          **English test edition · Android 10 or later · ARM64 · Version code 7**
+          **English edition · Android 10 or later · ARM64 · Version code 7**
 
-          **Use a separate test device or emulator.** This APK uses a temporary test certificate and cannot update 1.4 or 1.5. Keep your existing installation and settings.
+          [Download 1.6 in English](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) · [Download 1.5 in German](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk)
+
+          **Installation:** Version 1.6 uses a different signing certificate and cannot update 1.4 or 1.5 in place. To keep your current installation and settings, use a separate device or emulator. The APK retains its original filename and test signature. Version 1.5 remains available for users updating from 1.4.
 
           - English setup, radio controls, accessibility labels, audio, Bluetooth PTT and APRS messages.
           - Same touch targets, radio artwork and native libraries as version 1.5.
-          - Build, alignment and signature verified. The interface and radio functions still need a phone test.
+          - Build, alignment and signature verified. On-device testing is pending.
 
-          Download `M17-1.6-English-ARM64-Test.apk` under Assets. See the [English operating guide](https://github.com/dg7abl/DG7ABL-M17-App/blob/v1.6/README.md). No support provided.
+          [English operating guide](https://github.com/dg7abl/DG7ABL-M17-App#your-first-m17-contact) · No support provided.
           EOF
-          gh release create v1.6 M17-1.6-English-ARM64-Test.apk SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" --title 'DG7ABL M17 App 1.6 – English edition (ARM64 test build)' --notes-file notes.md
-          gh release view v1.6 --json url,assets,isDraft,isPrerelease
+          gh release edit v1.6 --prerelease=false --latest --title 'DG7ABL M17 App 1.6 – English Edition (ARM64)' --notes-file notes.md
+          gh release view v1.6 --json url,isDraft,isPrerelease,assets
+          gh release view v1.5 --json url,isDraft,assets
+          gh api repos/{owner}/{repo}/releases/latest --jq .tag_name
