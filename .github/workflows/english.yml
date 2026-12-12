@@ -2,12 +2,12 @@ name: English localization
 on:
   push:
     branches: [main]
-    paths: ['tools/english.py']
+    paths: ['.github/workflows/english.yml']
 permissions:
   contents: write
 jobs:
   translate:
-    if: github.actor == 'dg7abl' || github.repository == 'dg7abl/DG7ABL-M17-App'
+    if: github.event.before == 'c9d60d975794827adb0d78e05497c6c32128d68e'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +32,8 @@ jobs:
           aapt dump badging M17-ARM64-Test.apk | grep "native-code: 'arm64-v8a'"
       - name: Verify and save translated sources
         run: |
-          aapt dump badging M17-ARM64-Test.apk | grep "versionCode='7' versionName='1.6'"
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/aapt" dump badging M17-ARM64-Test.apk | grep "versionCode='7' versionName='1.6'"
           git add app
           git diff --cached --stat | tail -5
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Localize M17 1.6 for Android and preserve radio controls'
