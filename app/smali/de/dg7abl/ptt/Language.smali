@@ -42,13 +42,15 @@
     .locals 2
     new-instance v0, Lde/dg7abl/ptt/Language;
     invoke-direct {v0, p0}, Lde/dg7abl/ptt/Language;-><init>(Landroid/app/Activity;)V
+    const-string v1, "Updates"
+    invoke-virtual {p1, v1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
     sget-boolean v1, Lde/dg7abl/ptt/Language;->german:Z
-    if-eqz v1, :toGerman
+    if-eqz v1, :labelDE
     const-string v1, "English"
-    goto :ready
-    :toGerman
+    goto :labelDone
+    :labelDE
     const-string v1, "Deutsch"
-    :ready
+    :labelDone
     invoke-virtual {p1, v1, v0}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
     return-void
 .end method
@@ -56,6 +58,28 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 4
     iget-object v0, p0, Lde/dg7abl/ptt/Language;->activity:Landroid/app/Activity;
+    const/4 v1, -0x2
+    if-ne p2, v1, :toggle
+    :try_open
+    new-instance v1, Landroid/content/Intent;
+    const-string v2, "android.intent.action.VIEW"
+    const-string v3, "https://github.com/dg7abl/DG7ABL-M17-App/releases/latest"
+    invoke-static {v3}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v3
+    invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :try_end
+    .catch Landroid/content/ActivityNotFoundException; {:try_open .. :try_end} :no_browser
+    return-void
+    :no_browser
+    move-exception v1
+    const-string v2, "github.com/dg7abl/DG7ABL-M17-App/releases"
+    const/4 v3, 0x1
+    invoke-static {v0, v2, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v1
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    return-void
+    :toggle
     invoke-static {v0}, Lde/dg7abl/ptt/Language;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     move-result-object v1
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
