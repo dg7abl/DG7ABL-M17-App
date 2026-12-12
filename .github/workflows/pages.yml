@@ -1,0 +1,70 @@
+name: M17 website
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'M17-Funkgeraet.png', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: m17-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Make a self-contained page and verify the downloads
+        run: |
+          mkdir public
+          node <<'JS'
+          const fs=require('fs'), assert=require('assert'), crypto=require('crypto');
+          const html=fs.readFileSync('docs/index.html','utf8');
+          const png=fs.readFileSync('M17-Funkgeraet.png');
+          console.log('Radio dimensions',png.readUInt32BE(16),png.readUInt32BE(20));
+          let page=html.replace(/https:\/\/raw\.githubusercontent\.com\/[^"]+png/,'data:image/png;base64,'+png.toString('base64'));
+          assert(page.includes('data:image/png;base64,'));
+          for(let [,id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="'+id+'"'));
+          for(let [,file] of html.matchAll(/href="(https:[^"]+\.apk)"/g)) {
+            const data=require('child_process').execFileSync('curl',['-fsSL',file],{maxBuffer:25000000});
+            assert(html.includes(crypto.createHash('sha256').update(data).digest('hex')));
+            console.log('Verified',file);
+          }
+          fs.writeFileSync('public/index.html',page);
+          const check=`<script>
+          const assert=x=>{if(!x)throw Error('check failed')};
+          talk();assert(state.textContent==='TX · DEMO');stopDemo();assert(state.textContent==='CONNECTED');
+          control.selectedIndex=3;control.onchange();assert(help.textContent.includes('APRS'));
+          assert(document.documentElement.scrollWidth<=innerWidth);
+          document.body.setAttribute('data-result','passed');
+          </script>`;
+          fs.writeFileSync('check.html',page.replace('</body>',check+'</body>'));
+          JS
+          for width in 375 768 1440; do
+            google-chrome --headless --disable-gpu --window-size=$width,950 --dump-dom "file://$PWD/check.html" > result.html 2> chrome.log || { tail chrome.log; exit 1; }
+            grep -q 'data-result="passed"' result.html
+            echo "Passed: $width"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DG7ABL-M17-Website
+          path: public/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - id: deployment
+        uses: actions/deploy-pages@v4
