@@ -97,7 +97,7 @@ def send(t):
     invoke-static {}, Lde/dg7abl/ptt/AprsHealth;->connecting()V''')
 s=method(s,'.method private final sendAprs(',send)
 def worker(t):
-    t=before(t,'    const-string v3, "optString(...)"','''    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+    t=after(t,'    const-string v2, "aprsCall"\n\n    invoke-virtual {p1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v2','''    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
     move-result-object v2''')
     t=before(t,'    const-string v5, "[0-9]{1,5}"','''    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
     move-result-object v3''')
