@@ -13,7 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e207bee603d947e2ef393778defc090789d73a11
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -54,5 +53,5 @@ jobs:
 
           Download `M17-1.6-English-ARM64-Test.apk` under Assets. See the [English operating guide](https://github.com/dg7abl/DG7ABL-M17-App/blob/v1.6/README.md). No support provided.
           EOF
-          gh release create v1.6 M17-1.6-English-ARM64-Test.apk SHA256SUMS.txt --prerelease --target e207bee603d947e2ef393778defc090789d73a11 --title 'DG7ABL M17 App 1.6 – English edition (ARM64 test build)' --notes-file notes.md
+          gh release create v1.6 M17-1.6-English-ARM64-Test.apk SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" --title 'DG7ABL M17 App 1.6 – English edition (ARM64 test build)' --notes-file notes.md
           gh release view v1.6 --json url,assets,isDraft,isPrerelease
