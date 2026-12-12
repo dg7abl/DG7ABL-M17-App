@@ -1,5 +1,12 @@
 # DG7ABL M17 App
 
+## 1.8 · APRS und Updates · 13.12.2026
+
+- APRS fragt bei gewähltem Android-Standort nach der Standortberechtigung. Auch im Stand sind aktuelle Positionen möglich. Fehlende Positionen werden nach fünf Sekunden erneut geprüft.
+- Taste 6 erneut öffnen, um GPS, Anmeldung und letzte Paketausgabe zu prüfen. Die Ausgabe bestätigt keine Anzeige auf aprs.fi.
+- Korrekte Rundung an Gradgrenzen und Prüfung der APRS-IS-Anmeldung für Rufzeichen und SSID.
+- MENÜ → Updates öffnet die aktuelle Version. Neuer dauerhafter Signierschlüssel ab 1.8. Vor dem Wechsel von älteren Versionen Einstellungen sichern und die alte App deinstallieren.
+
 ## 1.7 · Deutsch und Englisch · 13.12.2026
 
 - Die App startet bei deutscher Gerätesprache auf Deutsch, sonst auf Englisch. Im Menü kannst du die Sprache wechseln. Deine Auswahl bleibt gespeichert.
