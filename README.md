@@ -9,16 +9,19 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 **Android 10 or later · ARM64 (arm64-v8a)**
 
 > [!IMPORTANT]
-> **Uninstall version 1.5 before installing 1.6 on the same device.** Version 1.6 uses a different signing certificate, so Android cannot install it over 1.5 or 1.4. Save your settings first. Uninstalling the app removes its local data.
+> **Before installing 1.7, save your settings and uninstall any previous version on the same device.** The signing certificate changed. Uninstalling removes local data. The same applies when moving from 1.5 to 1.6.
+>
+> **Vor der Installation von 1.7 bitte Einstellungen sichern und die alte Version deinstallieren.** Die Signatur hat sich geändert. Lokale App-Daten gehen bei der Deinstallation verloren.
 
-**Version 1.6 was successfully tested on an Android phone.**
+**1.7 · English / Deutsch** — The app starts in German on German-language devices and English elsewhere. Switch via **0 MENU → Deutsch** or **0 MENÜ → English**. Your choice is saved. Build and signature checks passed. The 1.7 phone test is pending. Version 1.6 was successfully tested on an Android phone.
 
 | Version | Installation |
 | --- | --- |
-| [1.6 English edition — latest release](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | Install the APK after removing any existing 1.5 or 1.4 installation. |
+| [1.7 English + Deutsch — latest APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.7/DG7ABL-M17-App-1.7-EN-DE-ARM64.apk) | One bilingual APK. Install after removing the previous version. |
+| [1.6 English edition](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | Install the APK after removing any existing 1.5 or 1.4 installation. |
 | [1.5 German edition — signed APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk) | Uses the same key as 1.4. Open the APK and choose **Update** if 1.4 is installed. |
 
-Versions 1.5 and 1.6 passed build and signature checks. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
+Versions 1.5, 1.6 and 1.7 passed build and signature checks. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
 
 ## Your first M17 contact
 
@@ -50,7 +53,7 @@ The picture shows the original German interface in 1.4. In the English edition, 
 | **0 MENU / # INFO** | Open settings or view the app version and diagnostics. |
 | **Red handset** | Exit the app. |
 
-**Location privacy.** APRS starts off. If you enable position reporting, your location is sent publicly at one-minute intervals when a suitable fix is available. The position comment contains the app name. A separate QRV status identifies the reflector and module.
+**Location privacy.** APRS starts off. If you enable position reporting, your location is sent publicly at one-minute intervals when a suitable fix is available. In 1.7 the position comment contains the project URL `https://github.com/dg7abl/DG7ABL-M17-App`. The same link is clickable at the top of the APRS settings. A separate QRV status identifies the reflector and module.
 
 **Voice settings.** M17 transmits Codec 2 at 3,200 or 1,600 bit/s. Optional FARGAN playback is available for 3,200 bit/s reception. Reconnect after changing the decoder.
 
@@ -63,9 +66,9 @@ Build directly from **app/**. The 1.5 ZIP is a historical snapshot. Use JDK 17, 
 ```bash
 java -jar apktool.jar b app -o raw.apk
 zipalign -P 16 -f 4 raw.apk aligned.apk
-apksigner sign --ks "$M17_KEYSTORE" --out M17-1.6.apk aligned.apk
-apksigner verify --verbose --print-certs M17-1.6.apk
-zipalign -c -P 16 4 M17-1.6.apk
+apksigner sign --ks "$M17_KEYSTORE" --out M17-1.7.apk aligned.apk
+apksigner verify --verbose --print-certs M17-1.7.apk
+zipalign -c -P 16 4 M17-1.7.apk
 ```
 
 GitHub Actions builds a test APK on pushes to main, pull requests and manual runs. Each run uses a temporary key. Test the radio layout, settings, reflector selection, PTT, audio, dashboard and APRS on a device before relying on a build.
