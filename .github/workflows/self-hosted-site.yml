@@ -1,0 +1,113 @@
+name: Self-hosted M17 website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/self-hosted-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble portable website and verify each APK
+        run: |
+          set -euo pipefail
+          mkdir -p upload/downloads
+          cp M17-Funkgeraet.png upload/
+          node <<'NODE'
+          const fs=require('fs'), assert=require('assert'), crypto=require('crypto');
+          let page=fs.readFileSync('docs/index.html','utf8')
+            .replace('https://raw.githubusercontent.com/dg7abl/DG7ABL-M17-App/main/M17-Funkgeraet.png','M17-Funkgeraet.png')
+            .replaceAll('Direct downloads from GitHub','Direct APK downloads')
+            .replaceAll('Direkt von GitHub','Direkte APK-Downloads');
+          const sums=[];
+          for (const [,url] of page.matchAll(/href="(https:[^"]+\.apk)"/g)){
+            assert(url.startsWith('https://github.com/dg7abl/DG7ABL-M17-App/releases/download/'));
+            const name=url.split('/').pop();
+            assert(/^[a-zA-Z0-9.-]+\.apk$/.test(name));
+            const file='downloads/'+name;
+            require('child_process').execFileSync('curl',['--retry','3','-fsSL',url,'-o','upload/'+file]);
+            const hash=crypto.createHash('sha256').update(fs.readFileSync('upload/'+file)).digest('hex');
+            assert(page.includes('<code>'+hash+'</code>'));
+            sums.push(hash+'  '+file);
+            page=page.replace('href="'+url+'"','download href="'+file+'"');
+          }
+          assert.equal(sums.length,3);
+          assert(!page.includes('src="https:'));
+          fs.writeFileSync('upload/SHA256SUMS.txt',sums.join('\n')+'\n');
+          fs.writeFileSync('upload/index.html',page);
+          NODE
+          cat > ANLEITUNG.txt <<'END'
+          DG7ABL M17 · Webseite für den eigenen Server
+
+          1. ZIP entpacken. Den Inhalt von upload/ in ein leeres Webverzeichnis kopieren.
+             Für https://example.org/m17/ gehört index.html direkt in das Verzeichnis m17/.
+             Bild, SHA256SUMS.txt und downloads/ mitsamt allen drei APKs daneben belassen.
+          2. Die Adresse mit abschließendem Schrägstrich öffnen. DE/EN und die Downloads testen.
+          3. Falls der Hoster APKs blockiert, dort .apk für statische Downloads freigeben.
+             MIME-Typ: application/vnd.android.package-archive
+
+          Die Seite benötigt weder PHP noch eine Datenbank. Die APKs liegen auf deinem Server.
+          GitHub-Links zu Quellcode und Versionshinweisen bleiben extern. Bei einem vorhandenen
+          Webauftritt ein eigenes Unterverzeichnis verwenden, damit keine Startseite überschrieben wird.
+          END
+          zip -qr DG7ABL-M17-Webserver-1.7.zip upload ANLEITUNG.txt
+          unzip -tq DG7ABL-M17-Webserver-1.7.zip
+          unzip -q DG7ABL-M17-Webserver-1.7.zip -d verify
+          cd verify/upload
+          sha256sum -c SHA256SUMS.txt
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory .. >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 4 --retry-connrefused -fsS http://127.0.0.1:8765/upload/ | cmp - index.html
+          while read -r hash file; do
+            curl -fsS "http://127.0.0.1:8765/upload/$file" | sha256sum | grep "$hash"
+          done < SHA256SUMS.txt
+          node <<'NODE'
+          const fs=require('fs');
+          const check=`<script>
+          window.addEventListener('load',()=>{
+            const assert=x=>{if(!x)throw Error('check failed')};
+            assert(document.querySelector('.device img').naturalWidth===684);
+            assert(document.querySelectorAll('a[download][href^="downloads/"]').length===3);
+            for(const german of [false,true]){
+              language(german);talk();stopDemo();
+              assert(state.textContent===(german?'VERBUNDEN':'CONNECTED'));
+              assert(document.documentElement.scrollWidth<=innerWidth);
+            }
+            document.body.setAttribute('data-result','passed');
+          })
+          </script>`;
+          fs.writeFileSync('check.html',fs.readFileSync('index.html','utf8').replace('</body>',check+'</body>'));
+          NODE
+          for width in 375 768 1440; do
+            google-chrome --headless --disable-gpu --window-size=$width,950 --dump-dom http://127.0.0.1:8765/upload/check.html > ../result.html 2> ../chrome.log
+            grep -q 'data-result="passed"' ../result.html
+            echo "Passed: $width"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-zip
+          path: DG7ABL-M17-Webserver-1.7.zip
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-zip
+      - name: Attach verified website package to version 1.7
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file=DG7ABL-M17-Webserver-1.7.zip
+          gh release upload v1.7 "$file"
+          gh release view v1.7 --json assets --jq '.assets[] | select(.name=="DG7ABL-M17-Webserver-1.7.zip") | [.url,.size,.digest]'
+          sha256sum "$file"
