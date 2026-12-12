@@ -1,5 +1,12 @@
 # DG7ABL M17 App — Changelog
 
+## 1.8 · APRS and updates · 2026-12-13
+
+- Request location access from APRS settings when Android location is selected. Stationary phones can receive fresh fixes. Retry missing positions after five seconds while keeping the 60-second beacon schedule.
+- Reopen key 6 to check location, login or connection status and the last socket write. A successful write does not confirm display on aprs.fi.
+- Validate coordinates, round minutes correctly across degree boundaries and verify the APRS-IS login for the selected callsign and SSID.
+- MENU → Updates opens the latest release. Release signing requires a persistent key. Versions up to 1.7 cannot be updated in place with the new key.
+
 ## 1.7 · English and German · 2026-12-13
 
 - Start in German on German-language devices and English elsewhere. Switch languages in MENU. The app remembers your choice.
