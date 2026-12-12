@@ -1,0 +1,21 @@
+name: English localization
+on:
+  push:
+    paths: ['.github/workflows/english.yml', 'tools/english.py']
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd app/smali/de/dg7abl/ptt
+          ls | grep -v '\$'
+          grep -h 'const-string' *.smali | sed 's/.*const-string[^"]*//' | sort -u | grep -E '([A-Za-z]{2} [A-Za-z]|[A-Z]{5,}|\\u00)' | grep -vE '(^"android\.|^"java\.|null cannot be cast|^"L[a-z]+/)' | sed 's/^/TEXT /'
+          cd ../../../..
+          identify assets/m17_front.png || true
