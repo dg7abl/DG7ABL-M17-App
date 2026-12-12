@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DG7ABL M17 · Signierschlüssel</title>
+<style>body{background:#091c2c;color:#e5f4fb;font:17px/1.6 system-ui;margin:0 auto;padding:5vw;max-width:680px}h1{line-height:1.13}button{background:#68e0ce;color:#102334;padding:14px 19px;font:inherit;font-weight:700;border-radius:10px;border:0;cursor:pointer;margin:8px}button:disabled{opacity:.42;cursor:default}code,output{color:#68e0ce}li{margin:12px 0}output{display:block;overflow-wrap:anywhere}input{width:19px;height:19px}strong{color:#ffb481}</style></head>
+<body><code>DG7ABL · M17 / OFFLINE</code><h1>Dein Android-Signierschlüssel</h1>
+<p>Diese Datei erzeugt einen privaten RSA-Schlüssel direkt im Browser. Sie sendet keine Daten. Du kannst die Internetverbindung vor dem Öffnen trennen.</p>
+<p><strong>Nur einmal erzeugen.</strong> Wenn bereits ein Schlüssel für die App eingerichtet ist, verwende diesen weiter. Ein neuer Schlüssel verhindert Updates bestehender Installationen.</p>
+<ol><li>Deaktiviere die Synchronisierung der Zwischenablage. Öffne diese Datei lokal in Chrome oder Edge.<br><button id="generate">Schlüssel erzeugen</button><output id="result" aria-live="polite"></output></li>
+<li>Kopiere den Schlüssel. Speichere ihn als sicheren Eintrag im Passwortmanager und sichere diesen dauerhaft. Ohne diese Sicherung sind spätere Updates gefährdet.<br><button id="copy" disabled>Privaten Schlüssel kopieren</button><output id="status" aria-live="polite"></output></li>
+<li>Öffne in GitHub für <b>dg7abl/DG7ABL-M17-App</b> die Einstellungen, dann <b>Secrets and variables → Actions → New repository secret</b>. Name: <code>M17_SIGNING_KEY</code>. Füge den kopierten Wert unter <b>Secret</b> ein und wähle <b>Add secret</b>.</li>
+<li>Lösche den Zwischenablageverlauf und schließe diese Datei. <strong>Niemals den Schlüssel im Chat, in GitHub-Dateien oder als Screenshot teilen.</strong></li></ol>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+let secret='';
+get('generate').onclick=async()=>{
+ if(location.protocol!=='file:'){get('result').textContent='Speichere die HTML-Datei und öffne sie lokal.';return}
+ get('generate').disabled=true;
+ try{
+ const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const bytes=new Uint8Array(await crypto.subtle.exportKey('pkcs8',key.privateKey));
+ const message=new TextEncoder().encode('DG7ABL M17');
+ const signed=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,message);
+ if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key.publicKey,signed,message))throw Error();
+ secret=btoa(String.fromCharCode(...bytes));bytes.fill(0);
+ get('result').textContent='Schlüssel erzeugt und geprüft. Dieses Fenster bis zur Sicherung geöffnet lassen.';
+ get('copy').disabled=false;
+ }catch{get('result').textContent='Erzeugung fehlgeschlagen. Bitte Chrome oder Edge verwenden.';get('generate').disabled=false}
+};
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(secret);get('status').textContent='Kopiert. Jetzt im Passwortmanager sichern.'}catch{get('status').textContent='Kopieren blockiert. Erlaube das Schreiben in die Zwischenablage und versuche es erneut.'}};
+</script></body></html>
