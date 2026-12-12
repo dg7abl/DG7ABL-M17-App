@@ -1036,7 +1036,7 @@
     move-object v1, v0
 
     :cond_1
-    const-string v2, "aus"
+    const-string v2, "off"
 
     const/4 v3, 0x1
 
@@ -1050,7 +1050,7 @@
 
     if-ne v4, v3, :cond_2
 
-    const-string v4, "aktiv"
+    const-string v4, "active"
 
     goto :goto_1
 
@@ -1100,7 +1100,7 @@
 
     if-eqz p2, :cond_4
 
-    const-string v2, "ein"
+    const-string v2, "on"
 
     :cond_4
     new-instance p2, Ljava/lang/StringBuilder;
