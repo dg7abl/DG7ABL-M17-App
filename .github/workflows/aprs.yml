@@ -1,0 +1,59 @@
+name: APRS offline validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/aprs.yml', 'tools/aprs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify ARM64 build
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          test -x "$tools/apksigner"
+          export PATH="$tools:$PATH"
+          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o apktool.jar
+          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  apktool.jar' | sha256sum -c -
+          mkdir -p classes dex
+          javac --release 8 -d classes tools/aprs/*.java
+          java -ea -cp classes de.dg7abl.ptt.AprsTest
+          if grep -q 'VERSION_CODE:I = 0x8' app/smali/de/dg7abl/ptt/BuildConfig.smali; then
+            python3 tools/aprs/migrate.py
+            d8 --min-api 29 --output dex classes/de/dg7abl/ptt/AprsHealth.class
+            (cd dex && zip -q ../helper.apk classes.dex)
+            java -jar apktool.jar d -r helper.apk -o helper
+            cp helper/smali/de/dg7abl/ptt/AprsHealth.smali app/smali/de/dg7abl/ptt/
+          fi
+          java -jar apktool.jar b app -o raw.apk
+          zipalign -P 16 -f 4 raw.apk aligned.apk
+          keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=M17 CI'
+          apksigner sign --ks test.jks --ks-pass pass:android --out M17-ARM64-Test.apk aligned.apk
+          apksigner verify --verbose M17-ARM64-Test.apk
+          zipalign -c -P 16 4 M17-ARM64-Test.apk
+          aapt dump badging M17-ARM64-Test.apk | grep "native-code: 'arm64-v8a'"
+          aapt dump badging M17-ARM64-Test.apk | grep "versionCode='9' versionName='1.8'"
+          java -jar apktool.jar d -r M17-ARM64-Test.apk -o check
+          cd check/smali/de/dg7abl/ptt
+          grep -q 'AprsHealth;->verified' MultiService.smali
+          grep -q 'AprsHealth;->status' MultiActivity.smali
+          grep -q 'https://github.com/dg7abl/DG7ABL-M17-App' MultiService.smali
+          grep -q '0x0' AprsHealth.smali
+      - name: Save verified sources
+        run: |
+          git add app
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'M17 1.8: request location for APRS, handle stationary fixes and show send diagnostics'
+            git push origin HEAD:main
+          fi
+      - name: Check release setup without exposing secrets
+        env:
+          HAS_KEY: ${{ secrets.M17_SIGNING_KEY != '' }}
+        run: echo "Signing secret configured = $HAS_KEY"
