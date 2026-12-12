@@ -2,7 +2,7 @@ name: M17 website
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'M17-Funkgeraet.png', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'M17-Funkgeraet.png']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,9 +37,14 @@ jobs:
           fs.writeFileSync('public/index.html',page);
           const check=`<script>
           const assert=x=>{if(!x)throw Error('check failed')};
-          talk();assert(state.textContent==='TX · DEMO');stopDemo();assert(state.textContent==='CONNECTED');
+          language(false);talk();assert(state.textContent==='TX · DEMO');stopDemo();assert(state.textContent==='CONNECTED');
           control.selectedIndex=3;control.onchange();assert(help.textContent.includes('APRS'));
           assert(document.documentElement.scrollWidth<=innerWidth);
+          language(true);assert(document.documentElement.lang==='de');assert(state.textContent==='VERBUNDEN');
+          assert(document.querySelector('.latest a').textContent.includes('herunterladen'));
+          assert(document.documentElement.scrollWidth<=innerWidth);
+          assert(help.textContent.includes('Rufzeichen'));
+          document.getElementById('lang').click();assert(state.textContent==='CONNECTED');
           document.body.setAttribute('data-result','passed');
           </script>`;
           fs.writeFileSync('check.html',page.replace('</body>',check+'</body>'));
@@ -65,16 +70,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: DG7ABL-M17-Website
-      - name: Attach the standalone website to the English release
+      - name: Attach the standalone website to the bilingual release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp index.html DG7ABL-M17-Website.html
-          if ! gh release view v1.6 --json assets --jq '.assets[].name' | grep -Fxq DG7ABL-M17-Website.html; then
-            gh release upload v1.6 DG7ABL-M17-Website.html
+          cp index.html DG7ABL-M17-Website-1.7.html
+          if ! gh release view v1.7 --json assets --jq '.assets[].name' | grep -Fxq DG7ABL-M17-Website-1.7.html; then
+            gh release upload v1.7 DG7ABL-M17-Website-1.7.html
           fi
-          gh release view v1.6 --json assets --jq '.assets[].url'
+          gh release view v1.7 --json assets --jq '.assets[].url'
   deploy:
     needs: build
     runs-on: ubuntu-latest
