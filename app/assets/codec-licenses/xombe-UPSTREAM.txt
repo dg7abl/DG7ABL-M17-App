@@ -1,0 +1,6 @@
+xombe 0.1.0, Copyright (c) 2026 x0rro
+https://github.com/x0rro/xombe
+Pinned commit: 2f0a8e744645b51c1749a39c8a4ee581fef1f20a
+DG7ABL D* XMBE 2.0: xombe for D-STAR RX and TX. Library source license MIT.
+App/JNI integration GPL-3.0-or-later.
+Upstream patent note: patents covering methods may still be in force in some jurisdictions. No patent clearance asserted.

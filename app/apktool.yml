@@ -1,0 +1,9 @@
+version: 2.12.1
+apkFileName: DG7ABL-M17-App-Android-1.5-ARM64.apk
+doNotCompress:
+- arsc
+- dex
+- png
+- so
+- wav
+- okhttp3/internal/publicsuffix/publicsuffixes.gz

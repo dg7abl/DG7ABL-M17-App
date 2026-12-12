@@ -1,0 +1,4 @@
+DG7ABL D* XMBE 2.0
+App and JNI integration: GPL-3.0-or-later. Full application source and build files are supplied.
+RX and TX vocoder: xombe 0.1.0, Copyright (c) 2026 x0rro, MIT. See xombe-LICENSE.txt and xombe-UPSTREAM.txt.
+No mbelib-neo code or build dependency is included in this release.
