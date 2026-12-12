@@ -1,0 +1,138 @@
+name: Signed Android releases
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/signed-release.yml', 'release/version.txt']
+permissions:
+  contents: read
+concurrency: m17-signed-release
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify ARM64 build
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          test -x "$tools/apksigner"
+          export PATH="$tools:$PATH"
+          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o apktool.jar
+          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  apktool.jar' | sha256sum -c -
+          java -jar apktool.jar b app -o raw.apk
+          zipalign -P 16 -f 4 raw.apk aligned.apk
+          javac --release 8 -d classes tools/aprs/*.java
+          java -ea -cp classes de.dg7abl.ptt.AprsTest
+          aapt dump badging aligned.apk | grep "name='de.dg7abl.m17app'"
+          grep -q 'releases/latest' app/smali/de/dg7abl/ptt/Language.smali
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-for-signing
+          path: aligned.apk
+          retention-days: 1
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned-for-signing
+      - name: Prepare reproducible public Android certificate
+        run: |
+          echo "$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)" >> "$GITHUB_PATH"
+          cat > "$RUNNER_TEMP/cert.py" <<'PY'
+          import base64,os,datetime,sys,pathlib
+          from cryptography import x509
+          from cryptography.hazmat.primitives import hashes,serialization as ser
+          from cryptography.hazmat.primitives.asymmetric import rsa
+          from cryptography.x509.oid import NameOID
+          if sys.argv[1]=='offline-test':
+              key=rsa.generate_private_key(public_exponent=65537,key_size=3072)
+          else:
+              raw=base64.b64decode(''.join(os.environ['SIGNING_KEY'].split()),validate=True)
+              key=ser.load_der_private_key(raw,password=None)
+          assert isinstance(key,rsa.RSAPrivateKey) and key.key_size>=3072
+          subject=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'DG7ABL M17 Android')])
+          cert=(x509.CertificateBuilder().subject_name(subject).issuer_name(subject)
+                .public_key(key.public_key()).serial_number(170018)
+                .not_valid_before(datetime.datetime(2026,1,1))
+                .not_valid_after(datetime.datetime(2126,1,1))
+                .sign(key,hashes.SHA256()))
+          pathlib.Path(os.environ['RUNNER_TEMP'],'m17.pk8').write_bytes(key.private_bytes(ser.Encoding.DER,ser.PrivateFormat.PKCS8,ser.NoEncryption()))
+          pathlib.Path('M17-public.pem').write_bytes(cert.public_bytes(ser.Encoding.PEM))
+          PY
+      - name: Test two signatures with a disposable key and compare certificates
+        run: |
+          set -eu
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/m17.pk8"' EXIT
+          /usr/bin/python3 "$RUNNER_TEMP/cert.py" offline-test
+          cp M17-public.pem first.pem
+          SIGNING_KEY=$(base64 -w0 "$RUNNER_TEMP/m17.pk8") /usr/bin/python3 "$RUNNER_TEMP/cert.py" roundtrip
+          cmp first.pem M17-public.pem
+          for i in 1 2; do
+            apksigner sign --key "$RUNNER_TEMP/m17.pk8" --cert M17-public.pem --out "test$i.apk" aligned.apk
+            apksigner verify --print-certs "test$i.apk" > "test$i.txt"
+          done
+          cmp test1.txt test2.txt
+          echo "Certificate round trip and APK signing passed"
+      - name: Sign only with the persistent repository key
+        id: sign
+        env:
+          SIGNING_KEY: ${{ secrets.M17_SIGNING_KEY }}
+        run: |
+          set -eu
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::notice::Missing M17_SIGNING_KEY. No release produced."
+            exit 0
+          fi
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/m17.pk8"' EXIT
+          /usr/bin/python3 "$RUNNER_TEMP/cert.py" release
+          unset SIGNING_KEY
+          apksigner sign --key "$RUNNER_TEMP/m17.pk8" --cert M17-public.pem --out signed.apk aligned.apk
+          apksigner verify --verbose --print-certs signed.apk
+          zipalign -c -P 16 4 signed.apk
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Check signing identity and publish
+        if: steps.sign.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          pkg=$(aapt dump badging signed.apk | head -1)
+          version=$(echo "$pkg" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          code=$(echo "$pkg" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          if [ "$version" = "1.8" ]; then
+            test "$code" = 9
+          else
+            mkdir pinned
+            gh release download v1.8 -p M17-public.pem -D pinned
+            cmp pinned/M17-public.pem M17-public.pem
+            gh release download -p '*.apk' -D pinned
+            previous=$(aapt dump badging pinned/*.apk | sed -n "1s/.*versionCode='\([0-9]*\)'.*/\1/p")
+            test "$code" -gt "$previous"
+          fi
+          name="DG7ABL-M17-App-$version-EN-DE-ARM64.apk"
+          mv signed.apk "$name"
+          sha256sum "$name" > SHA256SUMS.txt
+          if [ "$version" = 1.8 ]; then
+            echo 'Save settings and uninstall 1.7 or earlier before installing 1.8. The signing key changed. Future releases use the same certificate. Reopen APRS (6) to check status. Stationary fixes, permission handling and login checks improved. Device and live APRS tests pending.' > notes.txt
+            echo >> notes.txt
+            echo 'Vor dem Wechsel von 1.7 oder älter Einstellungen sichern und die alte App deinstallieren. Fester Signierschlüssel ab 1.8. Taste 6 erneut öffnen für den APRS-Status. Standort im Stand, Berechtigungen und Anmeldung verbessert. Geräte- und APRS-Livetest stehen aus.' >> notes.txt
+          else
+            echo "See CHANGELOG.md for version $version. Install over 1.8 or later to retain settings." > notes.txt
+          fi
+          gh release create "v$version" "$name" SHA256SUMS.txt M17-public.pem --latest --target "$GITHUB_SHA" --title "DG7ABL M17 App $version – English / Deutsch · Android ARM64" --notes-file notes.txt
+          gh release view "v$version" --json assets,url
