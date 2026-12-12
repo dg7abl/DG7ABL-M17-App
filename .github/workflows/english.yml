@@ -1,36 +1,39 @@
 name: English localization
 on:
   push:
-    paths: ['.github/workflows/english.yml', 'tools/english.py']
     branches: [main]
-  workflow_dispatch:
+    paths: ['tools/english.py']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  audit:
+  translate:
+    if: github.actor == 'dg7abl' || github.repository == 'dg7abl/DG7ABL-M17-App'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/english.py
+      - uses: actions/setup-java@v4
         with:
-          persist-credentials: false
-      - run: |
-          cd app/smali/de/dg7abl/ptt
-          grep -h 'const-string' *.smali | sed 's/.*const-string[^"]*//' | sort -u | sed 's/^/TEXT /'
-          cd ../../../..
-          cat > /tmp/Preview.java <<'END'
-          import javax.imageio.ImageIO;
-          import java.io.*;
-          import java.awt.image.*;
-          class Preview {
-            public static void main(String[] args) throws Exception {
-              var src=ImageIO.read(new File("assets/m17_front.png"));
-              System.out.println("SIZE "+src.getWidth()+" x "+src.getHeight());
-              var view=new BufferedImage(512,768,1);
-              view.createGraphics().drawImage(src,0,0,512,768,null);
-              ImageIO.write(view,"jpg",new File("/tmp/view.jpg"));
-            }
-          }
-          END
-          java /tmp/Preview.java
-          base64 /tmp/view.jpg | sed 's/^/VIEW /'
-          for f in lib/arm64-v8a/*.so; do strings "$f" | grep -Ei 'VERBUNDEN|VERBINDE|getrennt|fehlgeschlagen|nicht bereit|anmeldung|empfang|reflektor' || true; done
+          distribution: temurin
+          java-version: '17'
+      - name: Verify ARM64 build
+        run: |
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          test -x "$tools/apksigner"
+          export PATH="$tools:$PATH"
+          curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o apktool.jar
+          echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  apktool.jar' | sha256sum -c -
+          java -jar apktool.jar b app -o raw.apk
+          zipalign -P 16 -f 4 raw.apk aligned.apk
+          keytool -genkeypair -keystore test.jks -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=M17 CI'
+          apksigner sign --ks test.jks --ks-pass pass:android --out M17-ARM64-Test.apk aligned.apk
+          apksigner verify --verbose M17-ARM64-Test.apk
+          zipalign -c -P 16 4 M17-ARM64-Test.apk
+          aapt dump badging M17-ARM64-Test.apk | grep "native-code: 'arm64-v8a'"
+      - name: Verify and save translated sources
+        run: |
+          aapt dump badging M17-ARM64-Test.apk | grep "versionCode='7' versionName='1.6'"
+          git add app
+          git diff --cached --stat | tail -5
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Localize M17 1.6 for Android and preserve radio controls'
+          git push origin HEAD:main
