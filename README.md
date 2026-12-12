@@ -1,69 +1,66 @@
-# DG7ABL M17 App 1.5
+# DG7ABL M17 App
 
-Mit der DG7ABL M17 App verbindest du dein Android-Handy über das Internet mit einem M17-Reflektor. Die Oberfläche entspricht einem Handfunkgerät. Du wählst das Modul, hörst den Funkverkehr und sendest mit der großen blauen Sprechtaste.
+I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur digital voice because their usual voice modes rely on proprietary AMBE-family codecs. I also avoid TETRA because its ACELP reference codec does not offer the same freedom to reuse and share code as Codec 2. I want radio amateurs to be able to study, modify and share the speech codec they use. That is one reason I built this app around M17 and the open-source Codec 2.
 
-**[APK 1.5 für Android herunterladen (ARM64 · 14,5 MB)](https://github.com/dg7abl/DG7ABL-M17-App/raw/refs/heads/main/DG7ABL-M17-App-Android-1.5-ARM64.apk)**
+[Digital voice codec comparison (PDF, p. 7)](https://indico.rmham.org/event/5/contributions/8/attachments/9/13/RMHAM-U%20Nerdest%20Feb%202025%20-%20K0NGA%20-%20M17.pdf#page=7) · [Codec 2 source](https://github.com/drowe67/codec2)
 
-Ab Android 10 · ARM64 (arm64-v8a) · [Änderungen](CHANGELOG.md) · Kein Support
+## Download for Android
 
-Die APK ist mit demselben Schlüssel wie Version 1.4 signiert. Öffne die heruntergeladene Datei auf dem Handy und wähle bei bestehender Installation **Aktualisieren**. Version 1.4 wurde auf dem Handy getestet. Bei 1.5 sind Build und Signatur geprüft, der Gerätetest steht noch aus.
+**Android 10 or later · ARM64 (arm64-v8a)**
 
-<details>
-<summary>SHA-256 der APK anzeigen</summary>
+| Version | Installation |
+| --- | --- |
+| [1.6 English edition — test APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | For a separate test device or emulator. The test certificate differs from 1.4 and 1.5. Keep your existing installation and settings. |
+| [1.5 German edition — signed APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk) | Uses the same key as 1.4. Open the APK and choose **Update** if 1.4 is installed. |
 
-`9bdb85e303e08e01af16129bc6e8dec9536396ddb20d1b33a07cb158fe78c22d`
+Version 1.4 was tested on a phone. Versions 1.5 and 1.6 have passed build and signature checks. On-device testing is still pending. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
 
-</details>
+## Your first M17 contact
 
-## Vom Rufzeichen zum ersten Funkgespräch
+<img align="right" src="M17-Funkgeraet.png" width="264" alt="Original German 1.4 radio face connected to M17-M17 module C, with the blue push-to-talk button below the keypad">
 
-<img align="right" src="M17-Funkgeraet.png" width="270" alt="Funkgeräteansicht der Version 1.4 mit dem verbundenen Reflektor M17-M17, Modul C, und blauer Sprechtaste">
+The app connects your Android phone to an M17 reflector over the internet. A reflector hosts several voice channels called modules. Everyone on the same reflector and module can hear your transmission.
 
-1. **Rufzeichen eintragen.** Öffne **2 CALL** und trage dein eigenes Rufzeichen ein.
-2. **Ziel wählen.** Öffne **SERVER**, wähle einen Reflektor und darunter das Modul. Voreingestellt ist **M17-M17 C**. Über **EDIT** kannst du Server, Port, CAN und Codec bearbeiten. Bestätige mit **Speichern**.
-3. **Verbinden.** Tippe auf den grünen Hörer. Sobald **VERBUNDEN** erscheint, kannst du mithören.
-4. **Sprechen.** Halte **PTT · HALTEN** während des Sprechens gedrückt. Lass die Taste zum Empfang los. Zum Senden benötigt die App Zugriff auf das Mikrofon.
+1. **Enter your callsign.** Tap **2 CALL** and enter your amateur radio callsign and, optionally, your location (QTH).
+2. **Choose a reflector.** Tap **SERVER**, select a reflector and choose a module. The default is **M17-M17 C**. The list supplies the host and port. Use **EDIT** to change the server, port, CAN or codec. Tap **Save**.
+3. **Connect.** Tap the green handset and wait for **CONNECTED**. Listen before transmitting.
+4. **Talk.** Grant microphone access. Hold the wide blue **PTT** button while speaking, then release it to listen.
 
-### Das Display lesen
+### Reading the display
 
-Die Abbildung zeigt Version 1.4. Die Bedienoberfläche ist in 1.5 unverändert. **M17-M17 C** steht für den Reflektor M17-M17 und das Modul C. Darunter erscheinen Rufzeichen und, falls verfügbar, der Standort (QTH). **VU** zeigt den Signalpegel, **VOL** die eingestellte Lautstärke. **APRS AUS** bedeutet, dass die Standortsendung abgeschaltet ist.
+The picture shows the original German interface in 1.4. In the English edition, **CONNECTED** replaces **VERBUNDEN** and **PTT · HOLD** replaces **PTT · HALTEN**. The top line shows the reflector and module. Below it you will see the callsign and QTH when available. **VU** shows audio level, **VOL** shows volume, and **APRS OFF** means location broadcasting is off.
 
 <br clear="all">
 
-## Tasten und Funktionen
+## Controls
 
-| Taste | Funktion |
+| Key | Function |
 | --- | --- |
-| **AUDIO / 3 AUDIO** | Audioausgabe und Signaltöne einstellen. M17 unterstützt Codec2 mit 3.200 oder 1.600 bit/s und optional FARGAN beim Empfang mit 3.200 bit/s. |
-| **VOL + / VOL −** und **8 MUTE** | Lautstärke ändern oder die Wiedergabe stummschalten. |
-| **4 DASH** | Das Dashboard des gewählten Reflektors in einem eigenen Fenster öffnen, sofern eine Zuordnung vorhanden ist. |
-| **6 APRS** | Eigenes APRS-Rufzeichen mit SSID und APRS-IS-Passcode einrichten. |
-| **✱ PTT** | Einstellungen der Sprechtaste öffnen. Zum Senden die breite blaue Taste verwenden. |
-| **# INFO** | App-Version und technische Informationen anzeigen. |
-| **Roter Hörer** | Die App beenden. |
+| **AUDIO / 3 AUDIO** | Select the microphone, adjust gain, tone controls and local sounds. Playback uses the built-in loudspeaker. |
+| **VOL + / VOL − / 8 MUTE** | Adjust or mute received audio. |
+| **4 DASH** | Open the selected reflector's dashboard in a separate window if a URL is available. |
+| **5 GPS** | Choose Android location services or enter coordinates manually. |
+| **6 APRS** | Configure your APRS callsign with SSID and APRS-IS passcode. |
+| **✱ PTT** | Set up touch, hardware or Bluetooth PTT. Use the blue button to talk. |
+| **0 MENU / # INFO** | Open settings or view the app version and diagnostics. |
+| **Red handset** | Exit the app. |
 
-**APRS ist beim Start ausgeschaltet.** Wenn du die APRS-Standortsendung einschaltest, wird deine Position öffentlich übermittelt. Der separate QRV-Status nennt Reflektor und Modul.
+**Location privacy.** APRS starts off. If you enable position reporting, your location is sent publicly at one-minute intervals when a suitable fix is available. The position comment contains the app name. A separate QRV status identifies the reflector and module.
 
-## Stand der Wiederherstellung
+**Voice settings.** M17 transmits Codec 2 at 3,200 or 1,600 bit/s. Optional FARGAN playback is available for 3,200 bit/s reception. Reconnect after changing the decoder.
 
-Grundlage ist die auf dem Handy getestete APK 1.4 mit SHA-256
-1c5cb3df1c98f560e27be46b151794b09f09e5fec30ee62ea7bd5f6e015d40cb.
+## Source and build
 
-Apktool-Projekt mit Smali unter app/smali/de/dg7abl/ptt. Manifest und Ressourcen liegen kompiliert vor. Die beiden nativen Bibliotheken unter app/lib/arm64-v8a stammen unverändert aus 1.4. Originale Kotlin-/Java-Quellen, Gradle-Projekt und native Quellen fehlen. Lizenzhinweise der Vorversion liegen unter app/assets/codec-licenses. Die Vollständigkeit der Lizenzunterlagen für eine Weiterverteilung ist ungeprüft.
+The project was recovered from the tested 1.4 APK. Its SHA-256 is `1c5cb3df1c98f560e27be46b151794b09f09e5fec30ee62ea7bd5f6e015d40cb`. The editable Smali sources are in [app/smali/de/dg7abl/ptt](app/smali/de/dg7abl/ptt). The manifest and resources are compiled. The original Kotlin, Java, Gradle and native source files are unavailable. The two ARM64 libraries are unchanged. See [inherited license notices](app/assets/codec-licenses). Their completeness for redistribution has not been verified.
 
-## Lokaler Build
-
-JDK 17, Apktool 2.12.1 als apktool.jar und Android SDK Build Tools 35.0.0 im PATH bereitstellen. Den privaten Keystore außerhalb des Projekts aufbewahren. Beispiel für Bash mit der Umgebungsvariable M17_KEYSTORE und interaktiver Passwortabfrage.
+Build directly from **app/**. The 1.5 ZIP is a historical snapshot. Use JDK 17, Apktool 2.12.1 as `apktool.jar` and Android SDK Build Tools 35 or newer on your PATH. Keep your private keystore outside the repository and set `M17_KEYSTORE` to its path.
 
 ```bash
 java -jar apktool.jar b app -o raw.apk
 zipalign -P 16 -f 4 raw.apk aligned.apk
-apksigner sign --ks "$M17_KEYSTORE" --out M17-1.5.apk aligned.apk
-apksigner verify --verbose --print-certs M17-1.5.apk
-zipalign -c -P 16 4 M17-1.5.apk
+apksigner sign --ks "$M17_KEYSTORE" --out M17-1.6.apk aligned.apk
+apksigner verify --verbose --print-certs M17-1.6.apk
+zipalign -c -P 16 4 M17-1.6.apk
 ```
 
-Der Workflow Android ARM64 erzeugt bei Push auf main, Pull Requests und manuellem Start eine Test-APK mit einmaligem Schlüssel. Nur auf separatem Testgerät oder Emulator ohne bestehende Installation verwenden. Updates der getesteten Version benötigen das ursprüngliche Zertifikat.
-
-Beim Gerätetest auf dem Handy Einstellungen, HFG-Vollbild, Reflektorwahl, EDIT, Audio, PTT, Dashboard und APRS prüfen. Siehe [Änderungen](CHANGELOG.md).
-
+GitHub Actions builds a test APK on pushes to main, pull requests and manual runs. Each run uses a temporary key. Test the radio layout, settings, reflector selection, PTT, audio, dashboard and APRS on a device before relying on a build.
