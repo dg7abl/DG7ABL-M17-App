@@ -7,20 +7,6 @@ on:
 permissions:
   contents: read
 jobs:
-  import-source:
-    if: github.event_name == 'push' && github.event.before == '84c3043db878fc7aa9d0afad9142855dfdb9e015'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Geprüfte Quellen einmalig in main übernehmen
-        run: |
-          echo '5824f302dcf6420976cdcc5a28ea77e425fe71bc92cd5b0bb097aa4774652d09  DG7ABL-M17-1.5-Projekt.zip' | sha256sum -c -
-          unzip -q DG7ABL-M17-1.5-Projekt.zip 'app/*' .gitignore
-          git add app .gitignore
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'M17 1.5 – Smali-Quellen, Ressourcen und ARM64-Bibliotheken'
-          git push origin HEAD:main
   apk:
     runs-on: ubuntu-latest
     steps:
@@ -31,15 +17,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'build-tools;35.0.0'
       - name: ARM64-Testbuild
         run: |
-          if [ ! -d app ]; then
-            echo '5824f302dcf6420976cdcc5a28ea77e425fe71bc92cd5b0bb097aa4774652d09  DG7ABL-M17-1.5-Projekt.zip' | sha256sum -c -
-            unzip -q DG7ABL-M17-1.5-Projekt.zip 'app/*'
-          fi
-          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          test -x "$tools/apksigner"
+          export PATH="$tools:$PATH"
           curl -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o apktool.jar
           echo '66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa  apktool.jar' | sha256sum -c -
           java -jar apktool.jar b app -o raw.apk
@@ -54,4 +36,3 @@ jobs:
           name: M17-ARM64-Test
           path: M17-ARM64-Test.apk
           if-no-files-found: error
-
