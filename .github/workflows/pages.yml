@@ -56,6 +56,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+  offline:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DG7ABL-M17-Website
+      - name: Attach the standalone website to the English release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp index.html DG7ABL-M17-Website.html
+          if ! gh release view v1.6 --json assets --jq '.assets[].name' | grep -Fxq DG7ABL-M17-Website.html; then
+            gh release upload v1.6 DG7ABL-M17-Website.html
+          fi
+          gh release view v1.6 --json assets --jq '.assets[].url'
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -63,8 +82,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - id: enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api repos/${{ github.repository }}/pages --jq '.build_type' | grep -qx workflow; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Enable Pages with GitHub Actions as the source, then run this workflow manually."
+          fi
       - id: deployment
+        if: steps.enabled.outputs.ready == 'true'
         uses: actions/deploy-pages@v4
