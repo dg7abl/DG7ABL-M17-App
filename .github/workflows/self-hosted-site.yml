@@ -26,8 +26,8 @@ jobs:
           const fs=require('fs'), assert=require('assert'), crypto=require('crypto');
           let page=fs.readFileSync('docs/index.html','utf8')
             .replace('https://raw.githubusercontent.com/dg7abl/DG7ABL-M17-App/main/M17-Funkgeraet.png','M17-Funkgeraet.png')
-            .replaceAll('Direct downloads from GitHub','Direct APK downloads')
-            .replaceAll('Direkt von GitHub','Direkte APK-Downloads');
+            .replaceAll('Direct download from GitHub','Direct APK download')
+            .replaceAll('Direkt von GitHub','Direkter APK-Download');
           const sums=[];
           for (const [,url] of page.matchAll(/href="(https:[^"]+\.apk)"/g)){
             assert(url.startsWith('https://github.com/dg7abl/DG7ABL-M17-App/releases/download/'));
@@ -40,7 +40,7 @@ jobs:
             sums.push(hash+'  '+file);
             page=page.replace('href="'+url+'"','download href="'+file+'"');
           }
-          assert.equal(sums.length,5);
+          assert.equal(sums.length,1);
           assert(!page.includes('src="https:'));
           fs.writeFileSync('upload/SHA256SUMS.txt',sums.join('\n')+'\n');
           fs.writeFileSync('upload/index.html',page);
@@ -50,12 +50,12 @@ jobs:
 
           1. ZIP entpacken. Den Inhalt von upload/ in ein leeres Webverzeichnis kopieren.
              Für https://example.org/m17/ gehört index.html direkt in das Verzeichnis m17/.
-             Bild, SHA256SUMS.txt und downloads/ mitsamt allen drei APKs daneben belassen.
+             Bild, SHA256SUMS.txt und downloads/ mitsamt der aktuellen APK daneben belassen.
           2. Die Adresse mit abschließendem Schrägstrich öffnen. DE/EN und die Downloads testen.
           3. Falls der Hoster APKs blockiert, dort .apk für statische Downloads freigeben.
              MIME-Typ: application/vnd.android.package-archive
 
-          Die Seite benötigt weder PHP noch eine Datenbank. Die APKs liegen auf deinem Server.
+          Die Seite benötigt weder PHP noch eine Datenbank. Die APK liegt auf deinem Server.
           GitHub-Links zu Quellcode und Versionshinweisen bleiben extern. Bei einem vorhandenen
           Webauftritt ein eigenes Unterverzeichnis verwenden, damit keine Startseite überschrieben wird.
           END
@@ -77,7 +77,7 @@ jobs:
           window.addEventListener('load',()=>{
             const assert=x=>{if(!x)throw Error('check failed')};
             assert(document.querySelector('.device img').naturalWidth===684);
-            assert(document.querySelectorAll('a[download][href^="downloads/"]').length===5);
+            assert(document.querySelectorAll('a[download][href^="downloads/"]').length===1);
             for(const german of [false,true]){
               language(german);talk();stopDemo();
               assert(state.textContent===(german?'VERBUNDEN':'CONNECTED'));
