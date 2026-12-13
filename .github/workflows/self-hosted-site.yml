@@ -115,9 +115,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           file=DG7ABL-M17-Webserver-1.9.zip
-          if ! gh release view v1.9 --json assets --jq '.assets[].name' | grep -Fxq "$file"; then
-            gh release upload v1.9 "$file"
-          fi
+          gh release upload v1.9 "$file" --clobber
           git add docs/index.html
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish the verified bilingual 1.9 web page'
