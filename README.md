@@ -6,6 +6,8 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 **[Website ZIP for your server / Webseite für den eigenen Server](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.9/DG7ABL-M17-Webserver-1.9.zip)** · Extract the ZIP and copy the contents of `upload/` to your web directory. Includes only the latest APK, the radio image, a German/English guide and offline PTT demo.
 
+For TETRA over Brew, see the separate [DG7ABL M17/Tetra App release](https://github.com/dg7abl/DG7ABL-M17-Tetra-App/releases/tag/v1.10). Both apps can be installed together.
+
 ## Download for Android
 
 **Android 10 or later · ARM64 (arm64-v8a)**
