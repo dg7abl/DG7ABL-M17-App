@@ -4,7 +4,7 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 [Digital voice codec comparison (PDF, p. 7)](https://indico.rmham.org/event/5/contributions/8/attachments/9/13/RMHAM-U%20Nerdest%20Feb%202025%20-%20K0NGA%20-%20M17.pdf#page=7) · [Codec 2 source](https://github.com/drowe67/codec2)
 
-**[Website ZIP for your server / Webseite für den eigenen Server](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.9/DG7ABL-M17-Webserver-1.9.zip)** · Extract the ZIP and copy the contents of `upload/` to your web directory. Includes all five APKs, the radio image, a German/English guide and offline PTT demo.
+**[Website ZIP for your server / Webseite für den eigenen Server](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.9/DG7ABL-M17-Webserver-1.9.zip)** · Extract the ZIP and copy the contents of `upload/` to your web directory. Includes only the latest APK, the radio image, a German/English guide and offline PTT demo.
 
 ## Download for Android
 
