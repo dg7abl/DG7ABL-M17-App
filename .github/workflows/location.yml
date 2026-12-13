@@ -1,0 +1,18 @@
+name: Location checks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/location.yml','tools/location/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          strings -e S app/lib/arm64-v8a/libmultimode.so | grep -Ei 'g.ltig|eingabe|qth|standort|latitude|longitude|invalid text|text input|ungueltig|fehler|deutsch|nicht |verbunden|ung.ltige' | head -80 || true
+          grep -inEr 'texteingabe|invalid text|invalid input|ung.ltige eingabe|text input' app/smali/de/ | head -20 || true
+          grep -n '1\.8"' app/smali/de/dg7abl/ptt/*.smali | cut -c1-120 | head -30 || true
