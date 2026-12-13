@@ -1,5 +1,11 @@
 # DG7ABL M17 App
 
+## 1.9 · Sprache und QTH · 13.12.2026
+
+- Englisch ist voreingestellt. Eine ausdrücklich gewählte deutsche Oberfläche bleibt erhalten.
+- Unter 2 CALL den vollständigen Ort eingeben. Nur für die Funkübertragung werden Umlaute und Akzente umgeschrieben und maximal 15 ASCII-Zeichen übernommen.
+- Direkt über die offizielle Version 1.8 installieren.
+
 ## 1.8 · APRS und Updates · 13.12.2026
 
 - APRS fragt bei gewähltem Android-Standort nach der Standortberechtigung. Auch im Stand sind aktuelle Positionen möglich. Fehlende Positionen werden nach fünf Sekunden erneut geprüft.

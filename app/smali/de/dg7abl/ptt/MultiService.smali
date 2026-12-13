@@ -1313,7 +1313,7 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, Lde/dg7abl/ptt/MultiNative;->nConfigure(Ljava/lang/String;)V
+    invoke-static {p0}, Lde/dg7abl/ptt/MultiNative;->configureStation(Ljava/lang/String;)V
 
     invoke-static {p1}, Lde/dg7abl/ptt/MultiNative;->nToggle(I)Z
 
@@ -2043,7 +2043,7 @@
 
     move-result-object v0
 
-    const-string v3, " vers DG7ABLM17 1.8\r\n"
+    const-string v3, " vers DG7ABLM17 1.9\r\n"
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3593,7 +3593,7 @@
 
     move-result-object v3
 
-    const-string v5, "DG7ABL M17 App 1.8"
+    const-string v5, "DG7ABL M17 App 1.9"
 
     check-cast v5, Ljava/lang/CharSequence;
 

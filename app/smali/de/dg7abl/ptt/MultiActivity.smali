@@ -5625,6 +5625,9 @@
     move-result-object p1
 
     :cond_c
+    sget-boolean v0, Lde/dg7abl/ptt/Language;->german:Z
+    invoke-static {p1, v0}, Lde/dg7abl/ptt/StationText;->explain(Ljava/lang/String;Z)Ljava/lang/String;
+    move-result-object p1
     invoke-direct {p0, p1}, Lde/dg7abl/ptt/MultiActivity;->show(Ljava/lang/String;)V
 
     :cond_d
@@ -9243,7 +9246,7 @@
 
     invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v2, "DG7ABL M17 App 1.8"
+    const-string v2, "DG7ABL M17 App 1.9"
 
     check-cast v2, Ljava/lang/CharSequence;
 
@@ -10252,7 +10255,7 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v0}, Lde/dg7abl/ptt/MultiNative;->nConfigure(Ljava/lang/String;)V
+    invoke-static {v0}, Lde/dg7abl/ptt/MultiNative;->configureStation(Ljava/lang/String;)V
 
     iget-object v0, p0, Lde/dg7abl/ptt/MultiActivity;->settings:Lde/dg7abl/ptt/MultiSettings;
 
@@ -10400,7 +10403,7 @@
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1}, Lde/dg7abl/ptt/MultiNative;->nConfigure(Ljava/lang/String;)V
+    invoke-static {v1}, Lde/dg7abl/ptt/MultiNative;->configureStation(Ljava/lang/String;)V
 
     invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
@@ -10630,7 +10633,7 @@
 
     invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "DG7ABL M17 App 1.8"
+    const-string v1, "DG7ABL M17 App 1.9"
 
     check-cast v1, Ljava/lang/CharSequence;
 
@@ -11819,7 +11822,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p1}, Lde/dg7abl/ptt/MultiNative;->nConfigure(Ljava/lang/String;)V
+    invoke-static {p1}, Lde/dg7abl/ptt/MultiNative;->configureStation(Ljava/lang/String;)V
 
     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 

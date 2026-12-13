@@ -1933,7 +1933,7 @@
     .line 710
     sget-object v1, Lde/dg7abl/ptt/AprsCodec;->INSTANCE:Lde/dg7abl/ptt/AprsCodec;
 
-    const-string v2, "1.8"
+    const-string v2, "1.9"
 
     invoke-virtual {v1, v2}, Lde/dg7abl/ptt/AprsCodec;->version(Ljava/lang/String;)Ljava/lang/String;
 
@@ -8587,7 +8587,7 @@
     .line 1036
     sget-object v2, Lde/dg7abl/ptt/AppTechnicalInfo;->INSTANCE:Lde/dg7abl/ptt/AppTechnicalInfo;
 
-    const-string v3, "1.8"
+    const-string v3, "1.9"
 
     invoke-virtual {v2, v3}, Lde/dg7abl/ptt/AppTechnicalInfo;->text(Ljava/lang/String;)Ljava/lang/String;
 
@@ -15532,7 +15532,7 @@
     const/4 v7, 0x0
 
     .line 506
-    const-string v2, "DG7ABL MultiMApp \u00b7 1.8"
+    const-string v2, "DG7ABL MultiMApp \u00b7 1.9"
 
     const/high16 v3, 0x41300000    # 11.0f
 
@@ -15566,7 +15566,7 @@
     invoke-virtual {v0, v2, v5, v3, v4}, Landroid/widget/TextView;->setShadowLayer(FFFI)V
 
     .line 508
-    const-string v2, "Version 1.8"
+    const-string v2, "Version 1.9"
 
     check-cast v2, Ljava/lang/CharSequence;
 

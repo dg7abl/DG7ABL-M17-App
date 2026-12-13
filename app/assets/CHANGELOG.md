@@ -1,5 +1,11 @@
 # DG7ABL M17 App — Changelog
 
+## 1.9 · English default and QTH · 2026-12-13
+
+- Start in English unless German was explicitly selected in 0 MENU.
+- Under 2 CALL, enter a full place name. The radio copy converts umlauts and accents and uses at most 15 ASCII characters. Local settings keep the full name.
+- Install over the official 1.8 release without uninstalling.
+
 ## 1.8 · APRS and updates · 2026-12-13
 
 - Request location access from APRS settings when Android location is selected. Stationary phones can receive fresh fixes. Retry missing positions after five seconds while keeping the 60-second beacon schedule.

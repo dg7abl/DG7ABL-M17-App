@@ -23,13 +23,9 @@
 
 .method public static init(Landroid/content/Context;)V
     .locals 3
-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
-    move-result-object v0
-    invoke-virtual {v0}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
-    move-result-object v0
+    # English unless a user explicitly saved Deutsch.
+    const/4 v0, 0x0
     const-string v1, "de"
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-    move-result v0
     invoke-static {p0}, Lde/dg7abl/ptt/Language;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     move-result-object v2
     invoke-interface {v2, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -1584,10 +1580,10 @@
     .locals 1
     sget-boolean v0, Lde/dg7abl/ptt/Language;->german:Z
     if-eqz v0, :english
-    const-string v0, "QTH / Ort \u00b7 max. 15 ASCII-Zeichen"
+    const-string v0, "QTH / Ort (optional). Funk: erste 15 ASCII-Zeichen, z. B. Koeln."
     return-object v0
     :english
-    const-string v0, "QTH / location \u00b7 up to 15 ASCII characters"
+    const-string v0, "QTH / town (optional). Radio: first 15 ASCII characters, e.g. Koeln."
     return-object v0
 .end method
 
@@ -1661,10 +1657,10 @@
     .locals 1
     sget-boolean v0, Lde/dg7abl/ptt/Language;->german:Z
     if-eqz v0, :english
-    const-string v0, "DG7ABL M17 App 1.8\nAndroid ARM64 \u00b7 Kein Support!\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: FARGAN optional f\u00fcr 3200 bit/s\nAu\u00dfenlautsprecher, VOL und Mute\nPTT halten; roter H\u00f6rer beendet die App\nAPRS-Kommentar: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS-Status: QRV: Reflektor Modul\nAPRS nach App-Start aus, eigenes Call zun\u00e4chst leer\n\nM17 Unterl\u00e4ufe: "
+    const-string v0, "DG7ABL M17 App 1.9\nAndroid ARM64 \u00b7 Kein Support!\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: FARGAN optional f\u00fcr 3200 bit/s\nAu\u00dfenlautsprecher, VOL und Mute\nPTT halten; roter H\u00f6rer beendet die App\nAPRS-Kommentar: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS-Status: QRV: Reflektor Modul\nAPRS nach App-Start aus, eigenes Call zun\u00e4chst leer\n\nM17 Unterl\u00e4ufe: "
     return-object v0
     :english
-    const-string v0, "DG7ABL M17 App 1.8\nAndroid ARM64 \u00b7 No support\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: optional FARGAN at 3200 bit/s\nLoudspeaker, volume and mute\nHold PTT to talk. Red handset exits the app.\nAPRS comment: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS status: QRV: reflector module\nAPRS starts off. Callsign initially blank.\n\nM17 underruns: "
+    const-string v0, "DG7ABL M17 App 1.9\nAndroid ARM64 \u00b7 No support\n\nM17 TX: Codec2 3200 / 1600 bit/s\nM17 RX: optional FARGAN at 3200 bit/s\nLoudspeaker, volume and mute\nHold PTT to talk. Red handset exits the app.\nAPRS comment: https://github.com/dg7abl/DG7ABL-M17-App\nAPRS status: QRV: reflector module\nAPRS starts off. Callsign initially blank.\n\nM17 underruns: "
     return-object v0
 .end method
 

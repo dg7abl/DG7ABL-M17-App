@@ -591,3 +591,26 @@
 
     return-object p0
 .end method
+
+# Only the serialized radio configuration is shortened. The settings JSON is untouched.
+.method public static configureStation(Ljava/lang/String;)V
+    .locals 5
+    new-instance v0, Lorg/json/JSONObject;
+    invoke-direct {v0, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string v1, "qth"
+    const-string v2, ""
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    sget-boolean v3, Lde/dg7abl/ptt/Language;->german:Z
+    invoke-static {v2, v3}, Lde/dg7abl/ptt/StationText;->radioQth(Ljava/lang/String;Z)Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v4
+    if-nez v4, :send
+    invoke-virtual {v0, v1, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+    move-result-object p0
+    :send
+    invoke-static {p0}, Lde/dg7abl/ptt/MultiNative;->nConfigure(Ljava/lang/String;)V
+    return-void
+.end method
