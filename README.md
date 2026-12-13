@@ -4,27 +4,28 @@ I recommend avoiding D-STAR, DMR, Yaesu System Fusion (YSF) and NXDN for amateur
 
 [Digital voice codec comparison (PDF, p. 7)](https://indico.rmham.org/event/5/contributions/8/attachments/9/13/RMHAM-U%20Nerdest%20Feb%202025%20-%20K0NGA%20-%20M17.pdf#page=7) · [Codec 2 source](https://github.com/drowe67/codec2)
 
-**[Website ZIP for your server / Webseite für den eigenen Server](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.8/DG7ABL-M17-Webserver-1.8.zip)** · Extract the ZIP and copy the contents of `upload/` to your web directory. Includes all four APKs, the radio image, a German/English guide and offline PTT demo.
+**[Website ZIP for your server / Webseite für den eigenen Server](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.9/DG7ABL-M17-Webserver-1.9.zip)** · Extract the ZIP and copy the contents of `upload/` to your web directory. Includes all five APKs, the radio image, a German/English guide and offline PTT demo.
 
 ## Download for Android
 
 **Android 10 or later · ARM64 (arm64-v8a)**
 
 > [!IMPORTANT]
-> **Moving from 1.7 or earlier? Save your settings first and uninstall the old app before installing 1.8.** Uninstalling removes local data. Starting with 1.8, use **0 MENU → Updates** to open the latest release. Install newer official APKs over 1.8 without uninstalling.
+> **Moving from 1.7 or earlier? Save your settings first and uninstall the old app before installing 1.9.** Uninstalling removes local data. Starting with 1.8, use **0 MENU → Updates** to open the latest release. Install newer official APKs over 1.8 without uninstalling.
 >
 > **Beim Wechsel von 1.7 oder älter zuerst Einstellungen sichern und die alte App deinstallieren.** Bei der Deinstallation gehen lokale Daten verloren. Ab 1.8 öffnet **0 MENÜ → Updates** das aktuelle Release. Neuere offizielle APKs direkt über 1.8 installieren.
 
-**1.8 · English / Deutsch** — The app starts in German on German-language devices and English elsewhere. Switch via **0 MENU → Deutsch** or **0 MENÜ → English**. Your choice is saved. Build and signature checks passed. The 1.8 phone and live APRS test is pending. Version 1.6 was successfully tested on an Android phone.
+**1.9 · English / Deutsch** — English is the default unless you previously selected German. Switch via **0 MENU → Deutsch** or **0 MENÜ → English**. Your choice is saved. Build and signature checks passed. The 1.9 phone and live APRS test is pending. Version 1.6 was successfully tested on an Android phone.
 
 | Version | Installation |
 | --- | --- |
-| [1.8 English + Deutsch — latest APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.8/DG7ABL-M17-App-1.8-EN-DE-ARM64.apk) | Persistent release signature, APRS diagnostics and Updates button. |
+| [1.9 English + Deutsch — latest APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.9/DG7ABL-M17-App-1.9-EN-DE-ARM64.apk) | Install over official 1.8. English default and QTH input fixes. |
+| [1.8 English + Deutsch](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.8/DG7ABL-M17-App-1.8-EN-DE-ARM64.apk) | Persistent release signature, APRS diagnostics and Updates button. |
 | [1.7 English + Deutsch](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.7/DG7ABL-M17-App-1.7-EN-DE-ARM64.apk) | One bilingual APK. Install after removing the previous version. |
 | [1.6 English edition](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.6/M17-1.6-English-ARM64-Test.apk) | Install the APK after removing any existing 1.5 or 1.4 installation. |
 | [1.5 German edition — signed APK](https://github.com/dg7abl/DG7ABL-M17-App/releases/download/v1.5/DG7ABL-M17-App-Android-1.5-ARM64.apk) | Uses the same key as 1.4. Open the APK and choose **Update** if 1.4 is installed. |
 
-Versions 1.5, 1.6, 1.7 and 1.8 passed build and signature checks. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
+Versions 1.5, 1.6, 1.7, 1.8 and 1.9 passed build and signature checks. [Release notes and checksums](https://github.com/dg7abl/DG7ABL-M17-App/releases) · [Changelog](CHANGELOG.md) · No support provided.
 
 ## Your first M17 contact
 
@@ -32,7 +33,7 @@ Versions 1.5, 1.6, 1.7 and 1.8 passed build and signature checks. [Release notes
 
 The app connects your Android phone to an M17 reflector over the internet. A reflector hosts several voice channels called modules. Everyone on the same reflector and module can hear your transmission.
 
-1. **Enter your callsign.** Tap **2 CALL** and enter your amateur radio callsign and, optionally, your location (QTH).
+1. **Enter your callsign.** Tap **2 CALL** and enter your amateur radio callsign and, optionally, your location (QTH). The full name stays in settings. For radio transmission, Göttingen becomes Goettingen and the result is limited to 15 ASCII characters.
 2. **Choose a reflector.** Tap **SERVER**, select a reflector and choose a module. The default is **M17-M17 C**. The list supplies the host and port. Use **EDIT** to change the server, port, CAN or codec. Tap **Save**.
 3. **Connect.** Tap the green handset and wait for **CONNECTED**. Listen before transmitting.
 4. **Talk.** Grant microphone access. Hold the wide blue **PTT** button while speaking, then release it to listen.
@@ -71,9 +72,9 @@ Build directly from **app/**. The 1.5 ZIP is a historical snapshot. Use JDK 17, 
 ```bash
 java -jar apktool.jar b app -o raw.apk
 zipalign -P 16 -f 4 raw.apk aligned.apk
-apksigner sign --ks "$M17_KEYSTORE" --out M17-1.8.apk aligned.apk
-apksigner verify --verbose --print-certs M17-1.8.apk
-zipalign -c -P 16 4 M17-1.8.apk
+apksigner sign --ks "$M17_KEYSTORE" --out M17-1.9.apk aligned.apk
+apksigner verify --verbose --print-certs M17-1.9.apk
+zipalign -c -P 16 4 M17-1.9.apk
 ```
 
 Use the APK from Releases. The Android ARM64 test workflow uses a temporary certificate. Signed Android releases require a persistent private key. Future release builds compare the public certificate with the one from 1.8 and check that the version code increases.
